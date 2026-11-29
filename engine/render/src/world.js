@@ -32,6 +32,7 @@ export const BEACH = [-4800, 0, 1400];    // 1970: Florence, Oregon, the explodi
 export const SUNOL = [-11000, 0, 27000];   // 1981 Sunol, California (Bosco the dog mayor): Main Street along x (road z 6..14), boardwalks z 3..6 / 14..17 (y 0.17), western false-front rows z -10..3 and z 17..30, plaza x -6..6 with a wooden stage (top y 0.9, z -7..-2), 3D hydrant x 9 z 5.4, big oak x -72 z -2
 export const SYRUP = [-11000, 0, 36000];   // 2011-12 Quebec, the great maple syrup heist: reserve warehouse x -20..20 z -40..0 (doorway x -4..4), barrel blocks inside, yard + road z 30..36, sugar shack x -70 z -14
 export const ZOO = [-11000, 0, 45000];   // 2026 Edinburgh Zoo, Sir Nils Olav (the penguin general): parade path along x (z 2..9, y 0.14), Penguins Rock enclosure behind a low wall z -0.4..0 (gap x -2..2), pool x -14..10 z -18..-6, statue plinth x 7 z 1.2 (top y 1.0), dais x -16..-10 z 9.5..13 (top y 0.45), gate arch at x 40, sandstone houses z -44..-34
+export const DEX = [-11000, 0, 54000];   // 1790s Newburyport (Lord Timothy Dexter): High Street along x (cobbles z 6..14), yard of 40 statue columns x 24..56 z 17..32, mansion z 34..46, wharf z -14..1 + ship z -19, harbour to -z; ISLAND dock at x 600..820
 export const OCEAN = [8000, 0, 0];        // sea starts at x = 8000; New York skyline at x = 12500
 const RY = 2000;
 export const ROOM = { office: [0, RY, 0], bank: [200, RY, 0], living: [400, RY, 0], interro: [600, RY, 0], showroom: [800, RY, 0], oval: [1000, RY, 0], motel: [1200, RY, 0] };
@@ -849,6 +850,99 @@ export class World {
       for (let i = 0; i < 12; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); const a = (i / 12) * Math.PI * 2; m.scale(360 + (i % 3) * 90, 90 + (i % 4) * 35, 260); m.translate(sx + Math.cos(a) * 760, -2, sz + Math.sin(a) * 760); b.add(m, L("zoHill" + (i % 3), ["#4a7a44", "#5a8a4a", "#6a8a56"][i % 3])); }
       b2.build(R, false, true);
     }
+    // ---- DEX (Lord Timothy Dexter, x -11000 z 54000, beyond the global grass): 1790s Newburyport, Massachusetts + a West Indies island dock.
+    //      Land z > 3 (grass y 0.10), seawall z 1..3, harbour water y -0.5 to -z. High Street along x: cobbles z 6..14 (y 0.14), brick sidewalks
+    //      z 3..6 / 14..17 (y 0.17). Dexter's yard x 24..56 z 17.5..32 behind a white picket fence (gate x 38..42) with 40 statue columns (top y 2.6) in
+    //      4 rows z 20/23.5/27/30.5 x 26 + 3.1 i; his white mansion x 28..52 z 34..46 with a cupola. Colonial houses z 18..30 at x -120..18 and 62..140.
+    //      Wharf deck x -40..40 z -14..1 (top y 0.30), brick warehouses + coal heaps x -40..-24, a three-masted ship at x 0 z -19 (deck y 2.0).
+    //      ISLAND at x 600..820: sand y 0.10 (no grass), palms, a pier x 686..698 z -30..1 (top y 0.30), a second ship at x 670 z -19, molasses vats
+    //      + boiling shed around x 720 z 14, market stall x 650 z 10.
+    {
+      const [sx, , sz] = DEX, L = (k, c) => lam(k, () => ({ color: c })), b2 = new Batch();
+      const grass = lam("dxGrass", () => ({ map: GT.fieldTex("dxGrass", "#7aa04e") })), sand = lam("dxSand", () => ({ map: GT.fieldTex("dxSand", "#ecd8a0") }));
+      b.add(quadUp(sx - 1500, sx + 560, sz + 3, sz + 1500, 0.10, 60), grass); b.add(quadUp(sx + 840, sx + 1500, sz + 3, sz + 1500, 0.10, 30), grass);
+      b.add(quadUp(sx + 560, sx + 840, sz + 1, sz + 1500, 0.10, 30), sand);
+      b.add(boxGeo(sx - 1500, -2, sz + 1, sx + 560, 0.10, sz + 3, 40), lam("dxWall", () => ({ map: GT.fieldTex("dxWall", "#8a8478") })));
+      b.add(boxGeo(sx + 840, -2, sz + 1, sx + 1500, 0.10, sz + 3, 20), lam("dxWall", () => ({ map: GT.fieldTex("dxWall", "#8a8478") })));
+      b.add(boxGeo(sx + 560, -2, sz - 4, sx + 840, 0.10, sz + 1, 10), sand);
+      b.add(quadUp(sx - 160, sx + 160, sz + 6, sz + 14, 0.14, 30), lam("dxCobble", () => ({ map: PT.cobbleTex() })));
+      const brickW = lam("dxBrickW", () => ({ map: GT.fieldTex("dxBrickW", "#b8705a") }));
+      b.add(boxGeo(sx - 160, 0.10, sz + 3, sx + 160, 0.17, sz + 6, 20), brickW); b.add(boxGeo(sx - 160, 0.10, sz + 14, sx + 160, 0.17, sz + 17, 20), brickW);
+      // wharf: plank deck on pilings, mooring posts, barrels and crates
+      const deckM = lam("dxDeck", () => ({ map: planksHD() })), pile = L("dxPile", "#5a4632"), dark = L("dxDark", "#3a2a1e");
+      const wharf = (x0, x1, z0, z1) => { b.add(boxGeo(sx + x0, -0.2, sz + z0, sx + x1, 0.30, sz + z1, 8), deckM); for (let x = x0; x <= x1; x += 3) { b.add(cyl(0.18, 0.2, 3, 6, sx + x, -1.2, sz + z0 + 0.1), pile); } for (let x = x0 + 1; x < x1; x += 6) b.add(cyl(0.14, 0.16, 0.7, 8, sx + x, 0.6, sz + z0 + 0.35), dark); };
+      wharf(-40, 40, -14, 1); wharf(686, 698, -30, 1);
+      const barrelM = L("dxBarrel", "#9a6a3a"), hoop = L("dxHoop", "#3a3a3e"), crateM = L("dxCrate", "#b8925a");
+      const barrel = (x, z, y = 0.30) => { b.add(cyl(0.32, 0.28, 0.85, 10, sx + x, y + 0.425, sz + z), barrelM); for (const dy of [0.15, 0.7]) b.add(cyl(0.335, 0.335, 0.06, 10, sx + x, y + dy, sz + z), hoop); };
+      const crate = (x, z, s = 0.8, y = 0.30) => { b.add(boxGeo(sx + x - s / 2, y, sz + z - s / 2, sx + x + s / 2, y + s, sz + z + s / 2, 1), crateM); b.add(boxGeo(sx + x - s / 2 - 0.01, y + s * 0.45, sz + z - s / 2 - 0.01, sx + x + s / 2 + 0.01, y + s * 0.55, sz + z + s / 2 + 0.01, 1), dark); };
+      for (const [x, z] of [[-20, -2], [-19.2, -2.6], [-20.4, -3.3], [12, -1.5], [12.8, -2.2], [26, -4], [26.7, -4.6], [30, -9]]) barrel(x, z);
+      for (const [x, z, s] of [[-16, -4, 1.0], [-15, -4.2, 0.8], [16, -3, 1.0], [17.1, -3.2, 0.9], [22, -8, 1.0], [5, -2, 0.8]]) crate(x, z, s);
+      for (const [x, z] of [[703, 6], [703.8, 6.5], [680, 8]]) barrel(x, z, 0.10); for (const [x, z, s] of [[690, 4, 1.0], [691.1, 4.3, 0.8]]) crate(x, z, s, 0.10);
+      // brick warehouses + coal heaps at the west end of the wharf
+      const brick = lam("dxBrick", () => ({ map: GT.plasterTex("brick", "#8a4a3a") })), slate = L("dxSlate", "#4a4e58"), winD = L("dxWinD", "#2a2e38"), trim = L("dxTrim", "#f2efe6");
+      for (const [x0, x1, h] of [[-40, -31, 8], [-30, -22, 6.5]]) { b.add(boxGeo(sx + x0, 0.3, sz - 13, sx + x1, 0.3 + h, sz - 5, 3), brick); const r = new THREE.CylinderGeometry(4.6, 4.6, x1 - x0 + 0.4, 3); r.rotateZ(Math.PI / 2); r.scale(1, 0.45, 1); r.translate(sx + (x0 + x1) / 2, 0.3 + h + 1.0, sz - 9); b.add(r, slate);
+        for (let w = x0 + 1; w < x1 - 1; w += 2.4) for (const y of [1.4, 4.2]) if (y < h - 1.5) b.add(boxGeo(sx + w, 0.3 + y, sz - 5, sx + w + 1.2, 0.3 + y + 1.6, sz - 4.94, 1), winD);
+        b.add(boxGeo(sx + (x0 + x1) / 2 - 1.3, 0.3, sz - 5, sx + (x0 + x1) / 2 + 1.3, 3.2, sz - 4.92, 1), dark); }
+      const coal = [L("dxCoal0", "#2a2a30"), L("dxCoal1", "#3a3a42")];
+      for (const [x, z, r] of [[-35, -2.5, 2.0], [-30.5, -1.6, 1.4], [-26, -2.8, 1.7]]) { const c = new THREE.ConeGeometry(r, r * 0.9, 9); c.translate(sx + x, 0.3 + r * 0.45, sz + z); b.add(c, coal[Math.round(r * 2) % 2]); }
+      // ships: hull, bow, masts, yards, furled + set sails
+      const hullM = L("dxHull", "#3a2a22"), hullS = L("dxHullS", "#e8d8a8"), sail = L("dxSail", "#f4ecd8"), mastM = L("dxMast", "#6a4a30");
+      const ship = (x, z, L0 = 30) => { const h0 = -0.8, h1 = 2.0, w = 3.0, X = sx + x, Z = sz + z;
+        b.add(boxGeo(X - L0 / 2, h0, Z - w, X + L0 / 2, h1, Z + w, 4), hullM); b.add(boxGeo(X - L0 / 2 - 0.02, 1.2, Z - w - 0.02, X + L0 / 2 + 0.02, 1.5, Z + w + 0.02, 4), hullS);
+        const bow = new THREE.CylinderGeometry(0, w, 6, 4, 1); bow.rotateZ(-Math.PI / 2); bow.rotateX(Math.PI / 4); bow.scale(1, (h1 - h0) / (2 * w) * 1.41, 1.41); bow.translate(X + L0 / 2 + 3, (h0 + h1) / 2, Z); b.add(bow, hullM);
+        b.add(boxGeo(X - L0 / 2, h1, Z - w, X - L0 / 2 + 5, h1 + 1.4, Z + w, 1), hullM); b.add(beam(V(X + L0 / 2 + 5, h1 + 0.5, Z), V(X + L0 / 2 + 11, h1 + 3.2, Z), 0.25, 0.25), mastM);
+        for (const [mx, mh] of [[-9, 15], [1, 19], [10, 16]]) { b.add(cyl(0.22, 0.32, mh, 8, X + mx, h1 + mh / 2, Z), mastM);
+          for (const [yy, yw, sh] of [[0.38, 0.8, 0.26], [0.62, 0.62, 0.22], [0.84, 0.44, 0.15]]) { const Y = h1 + mh * yy, hw = yw * 7; b.add(boxGeo(X + mx - 0.1, Y - 0.1, Z - hw, X + mx + 0.1, Y + 0.1, Z + hw, 1), mastM);
+            b.add(boxGeo(X + mx + 0.15, Y - mh * sh, Z - hw * 0.94, X + mx + 0.3, Y - 0.1, Z + hw * 0.94, 1), sail); } } };
+      ship(0, -19); ship(670, -19, 26);
+      // colonial houses along High Street: clapboard, gable roofs, shutters, chimneys
+      const houseC = ["#f2efe6", "#a8b8c8", "#e0c070", "#a84a3a", "#c8d0b8", "#e8e0d0"].map((c, i) => L("dxHouse" + i, c)), shut = L("dxShut", "#2f5a46"), winM = L("dxWin", "#3a4a5a");
+      const house = (x0, x1, z0, h, k, face = 1) => { const z1 = z0 + 9 * face, zf = face > 0 ? z0 : z0; b.add(boxGeo(sx + x0, 0, sz + Math.min(z0, z1), sx + x1, h, sz + Math.max(z0, z1), 3), houseC[k % 6]);
+        const r = new THREE.CylinderGeometry(5.4, 5.4, x1 - x0 + 0.6, 3); r.rotateZ(Math.PI / 2); r.scale(1, 0.55, 1); r.translate(sx + (x0 + x1) / 2, h + 1.45, sz + (z0 + z1) / 2); b.add(r, slate);
+        const fz = sz + zf - 0.06 * face;
+        for (let w = x0 + 1.2; w < x1 - 1.6; w += 2.6) for (const y of [1.3, 4.0]) { if (y > h - 2) continue; if (y < 2 && Math.abs(w - (x0 + x1) / 2) < 1.4) continue; b.add(boxGeo(sx + w, y, fz - 0.03, sx + w + 1.1, y + 1.6, fz + 0.03, 1), winM); b.add(boxGeo(sx + w - 0.45, y, fz - 0.05, sx + w - 0.1, y + 1.6, fz + 0.05, 1), shut); b.add(boxGeo(sx + w + 1.2, y, fz - 0.05, sx + w + 1.55, y + 1.6, fz + 0.05, 1), shut); }
+        b.add(boxGeo(sx + (x0 + x1) / 2 - 0.6, 0.17, fz - 0.05, sx + (x0 + x1) / 2 + 0.6, 2.3, fz + 0.05, 1), L("dxDoor" + (k % 3), ["#2f5a46", "#7a2a22", "#2a3a5a"][k % 3]));
+        b.add(boxGeo(sx + x0 + 1.5, h - 0.5, sz + z0 + 3 * face - 0.5, sx + x0 + 2.5, h + 3.4, sz + z0 + 3 * face + 0.5, 1), brick); };
+      let k = 0; for (let x = -130; x < 16; x += 12.5, k++) house(x, x + 11, 18, 6.5 + (k % 3) * 1.2, k);
+      for (let x = 62; x < 150; x += 12.5, k++) house(x, x + 11, 18, 6.5 + (k % 3) * 1.2, k);
+      // Dexter's yard: picket fence, 40 statue columns, the mansion with a cupola, an eagle on top
+      const white = L("dxWhite", "#f6f4ee"), lawn = lam("dxLawn", () => ({ map: GT.fieldTex("dxLawn", "#86b05a") }));
+      b.add(quadUp(sx + 24, sx + 56, sz + 17.2, sz + 34, 0.12, 6), lawn);
+      for (let x = 24; x <= 56; x += 0.32) { if (x > 38 && x < 42) continue; b2.add(boxGeo(sx + x, 0.1, sz + 17.25, sx + x + 0.12, 1.0, sz + 17.33, 1), white); }
+      for (const y of [0.35, 0.8]) for (const [a0, a1] of [[24, 38], [42, 56]]) b2.add(boxGeo(sx + a0, y, sz + 17.33, sx + a1, y + 0.08, sz + 17.4, 1), white);
+      b.add(boxGeo(sx + 39.7, 0.12, sz + 17.4, sx + 40.3, 0.15, sz + 34, 2), L("dxPathY", "#d8c8a0"));
+      const colM = L("dxCol", "#efeadc"), baseM = L("dxColB", "#c8c0ac");
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 10; i++) { const x = 26 + i * 3.1 + (i >= 5 ? 0.6 : -0.6), z = 20 + r * 3.5; b.add(boxGeo(sx + x - 0.4, 0.1, sz + z - 0.4, sx + x + 0.4, 0.5, sz + z + 0.4, 1), baseM); b.add(cyl(0.2, 0.24, 2.0, 10, sx + x, 1.5, sz + z), colM); b.add(boxGeo(sx + x - 0.35, 2.5, sz + z - 0.35, sx + x + 0.35, 2.6, sz + z + 0.35, 1), baseM); }
+      b.add(boxGeo(sx + 28, 0, sz + 34, sx + 52, 10, sz + 46, 3), white); { const r = new THREE.ConeGeometry(17.5, 4.5, 4); r.rotateY(Math.PI / 4); r.scale(1, 1, 12.5 / 24); r.translate(sx + 40, 12.25, sz + 40); b.add(r, slate); }
+      b.add(boxGeo(sx + 38, 13.5, sz + 38, sx + 42, 16.0, sz + 42, 1), white); { const d = new THREE.SphereGeometry(2.2, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2); d.translate(sx + 40, 16, sz + 40); b.add(d, L("dxDome", "#d8b040")); }
+      for (let w = 29.2; w < 51; w += 2.7) for (const y of [1.4, 5.6]) { if (y < 3 && Math.abs(w + 0.55 - 40) < 2.2) continue; b.add(boxGeo(sx + w, y, sz + 33.94, sx + w + 1.1, y + 2.2, sz + 34, 1), winM); b.add(boxGeo(sx + w - 0.45, y, sz + 33.9, sx + w - 0.12, y + 2.2, sz + 34, 1), shut); b.add(boxGeo(sx + w + 1.22, y, sz + 33.9, sx + w + 1.55, y + 2.2, sz + 34, 1), shut); }
+      b.add(boxGeo(sx + 39, 0.12, sz + 33.9, sx + 41, 3.0, sz + 34, 1), L("dxDoorM", "#2f5a46"));
+      b.add(boxGeo(sx + 36, 0.1, sz + 31.6, sx + 44, 0.5, sz + 34, 1), baseM); for (const x of [36.5, 38.5, 41.5, 43.5]) b.add(cyl(0.22, 0.26, 4.5, 10, sx + x, 2.75, sz + 32.0), colM);
+      { const tw = L("dxTable", "#6a4228"); b.add(boxGeo(sx + 41.9, 1.17, sz + 32.2, sx + 43.1, 1.25, sz + 33.0, 1), tw); for (const dx of [42.0, 43.0]) for (const dz of [32.3, 32.9]) b.add(boxGeo(sx + dx - 0.04, 0.5, sz + dz - 0.04, sx + dx + 0.04, 1.17, sz + dz + 0.04, 1), tw); }
+      b.add(boxGeo(sx + 35.8, 5.0, sz + 31.4, sx + 44.2, 5.5, sz + 34, 1), white); { const p = new THREE.CylinderGeometry(4.6, 4.6, 2.8, 3); p.rotateX(Math.PI / 2); p.rotateZ(Math.PI / 2); p.scale(1, 0.36, 1); p.translate(sx + 40, 6.3, sz + 32.6); b.add(p, white); }
+      // elms along the street, more trees behind, hills far inland
+      const bark = L("dxBark", "#5a4232"), leafM = ["#4a7a36", "#5a8a3a", "#3a6a34"].map((c, i) => L("dxLeaf" + i, c));
+      const elm = (x, z, s, kk) => { b.add(cyl(0.25 * s, 0.4 * s, 3.6 * s, 7, x, 1.8 * s, z), bark); for (let q = 0; q < 5; q++) { const c = new THREE.IcosahedronGeometry(1.9 * s, 1); c.scale(1.25, 0.85, 1.25); c.translate(x + Math.cos(q * 1.9 + kk) * 1.7 * s, (4.6 + (q % 3) * 0.7) * s, z + Math.sin(q * 1.9 + kk) * 1.5 * s); b.add(c, leafM[(kk + q) % 3]); } };
+      for (let x = -120; x <= 150; x += 14) { if (x > 18 && x < 60) continue; elm(sx + x, sz + 16.2, 1.0, Math.abs(x) % 3); }
+      for (const x of [21, 59]) elm(sx + x, sz + 25, 1.2, 1);
+      let n = 0; for (let i = 0; n < 240 && i < 3000; i++) { const x = -300 + hh(i, 91) * 560, z = 40 + hh(i, 92) * 260; if (x > 16 && x < 64 && z < 60) continue; n++; elm(sx + x, sz + z, 0.9 + hh(i, 93) * 0.5, i % 3); }
+      for (let i = 0; i < 8; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(320 + (i % 3) * 90, 70 + (i % 4) * 30, 220); m.translate(sx - 700 + i * 260, -2, sz + 700 + (i % 2) * 120); b.add(m, L("dxHill" + (i % 3), ["#5a8a4a", "#6a9a52", "#4a7a44"][i % 3])); }
+      // ISLAND: palms, boiling shed with molasses vats, market stall, green volcanic hills
+      const palmT = L("dxPalmT", "#8a6a48"), frond = [L("dxFrond0", "#3a9a3a"), L("dxFrond1", "#4aaa44")];
+      const palm = (x, z, s, kk) => { let px = x, py = 0, lean = 0.12 + (kk % 3) * 0.06; for (let q = 0; q < 6; q++) { const nx = px + Math.cos(kk) * lean * s, ny = py + 1.2 * s; b.add(beam(V(px, py, sz + z), V(nx, ny, sz + z + Math.sin(kk) * lean * s), 0.34 * s - q * 0.025 * s, 0.34 * s - q * 0.025 * s), palmT); px = nx; py = ny; lean *= 1.25; }
+        for (let f = 0; f < 7; f++) { const a = (f / 7) * Math.PI * 2 + kk; const c = new THREE.ConeGeometry(0.5 * s, 3.4 * s, 4); c.rotateZ(Math.PI / 2 - 0.45); c.rotateY(a); c.translate(px + Math.cos(a) * 1.5 * s, py - 0.35 * s, sz + z - Math.sin(a) * 1.5 * s); b.add(c, frond[f % 2]); } };
+      for (const [x, z, s] of [[sx + 662, 6, 1.1], [sx + 712, 3, 1.0], [sx + 740, 8, 1.2], [sx + 676, 20, 1.0], [sx + 760, 24, 1.1], [sx + 636, 14, 1.2], [sx + 702, 30, 0.9]]) palm(x, z, s, Math.round(x) % 5);
+      for (let i = 0; i < 40; i++) palm(sx + 580 + hh(i, 71) * 240, 40 + hh(i, 72) * 120, 0.9 + hh(i, 73) * 0.4, i % 5);
+      const thatch = L("dxThatch", "#c8a860"), post = L("dxPost", "#7a5a3a"), vatM = L("dxVat", "#9a5a2a"), mol = L("dxMolasses", "#3a1a0a");
+      for (const [dx, dz] of [[-4, -3], [4, -3], [-4, 3], [4, 3]]) b.add(cyl(0.12, 0.14, 3.2, 6, sx + 720 + dx, 1.7, sz + 14 + dz), post);
+      { const r = new THREE.ConeGeometry(6.6, 2.6, 4); r.rotateY(Math.PI / 4); r.scale(1, 1, 0.85); r.translate(sx + 720, 4.5, sz + 14); b.add(r, thatch); }
+      for (const [dx, dz] of [[-2, 0], [1.5, -1], [2, 1.8]]) { b.add(cyl(1.0, 0.9, 1.1, 14, sx + 720 + dx, 0.65, sz + 14 + dz), vatM); b.add(cyl(0.92, 0.92, 0.02, 14, sx + 720 + dx, 1.16, sz + 14 + dz), mol); }
+      for (const [dx, dz] of [[-2.3, 0.6], [1.0, -1.6]]) b.add(boxGeo(sx + 720 + dx - 0.15, 0.1, sz + 14 + dz - 0.15, sx + 720 + dx + 0.15, 0.4, sz + 14 + dz + 0.15, 1), L("dxFire", "#e86a2a"));
+      for (const [dx, dz] of [[-1.5, -1], [1.5, -1], [-1.5, 1], [1.5, 1]]) b.add(cyl(0.08, 0.1, 2.4, 6, sx + 650 + dx, 1.3, sz + 10 + dz), post);
+      b.add(boxGeo(sx + 648, 2.5, sz + 8.6, sx + 652, 2.62, sz + 11.4, 1), L("dxAwn", "#d8483a")); b.add(boxGeo(sx + 648.4, 0.1, sz + 8.8, sx + 651.6, 0.95, sz + 9.6, 1), crateM);
+      for (let i = 0; i < 6; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(160 + (i % 3) * 60, 90 + (i % 2) * 60, 140); m.translate(sx + 500 + i * 120, -2, sz + 380 + (i % 2) * 80); b.add(m, L("dxIsle" + (i % 2), ["#3a8a3a", "#4a9a40"][i % 2])); }
+      b2.build(R, false, true);
+    }
     b.build(R, true, true);
     // New York skyline far across the ocean (flat painted card)
     const sk = new THREE.Mesh(new THREE.PlaneGeometry(3200, 800), new THREE.MeshBasicMaterial({ map: PT.skylineTex(), transparent: true, fog: true, depthWrite: false }));
@@ -906,7 +1000,8 @@ export class World {
     const sea = new THREE.PlaneGeometry(8000, 8000); sea.rotateX(-Math.PI / 2); sea.translate(OCEAN[0] + 3500, -0.5, OCEAN[2]);
     const strait = new THREE.PlaneGeometry(6000, 3000); strait.rotateX(-Math.PI / 2); strait.translate(PIG[0], 0.07, PIG[2] + 38 + 1500);
     const bsea = new THREE.PlaneGeometry(6000, 3000); bsea.rotateX(-Math.PI / 2); bsea.translate(BEACH[0], 0.08, BEACH[2] - 8 - 1500);
-    for (const g of [river, sea, strait, bsea]) { const w = new THREE.Mesh(g, m); w.receiveShadow = true; this.root.add(w); }
+    const dsea = new THREE.PlaneGeometry(6000, 3000); dsea.rotateX(-Math.PI / 2); dsea.translate(DEX[0], -0.5, DEX[2] + 1 - 1500);
+    for (const g of [river, sea, strait, bsea, dsea]) { const w = new THREE.Mesh(g, m); w.receiveShadow = true; this.root.add(w); }
   }
 
   // ---------------- indoor sets (no ceilings; walls never cast shadows so the sun lights the floor) ----------------

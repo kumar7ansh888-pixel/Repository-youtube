@@ -1,0 +1,938 @@
+[
+ {
+  "word": "He",
+  "raw": "He",
+  "start": 0.346,
+  "end": 0.526
+ },
+ {
+  "word": "faked",
+  "raw": "faked",
+  "start": 0.526,
+  "end": 0.887
+ },
+ {
+  "word": "his",
+  "raw": "his",
+  "start": 0.887,
+  "end": 1.067
+ },
+ {
+  "word": "own",
+  "raw": "own",
+  "start": 1.067,
+  "end": 1.248
+ },
+ {
+  "word": "death",
+  "raw": "death\u2026",
+  "start": 1.248,
+  "end": 1.428
+ },
+ {
+  "word": "to",
+  "raw": "to",
+  "start": 1.428,
+  "end": 1.609
+ },
+ {
+  "word": "watch",
+  "raw": "watch",
+  "start": 1.609,
+  "end": 1.789
+ },
+ {
+  "word": "his",
+  "raw": "his",
+  "start": 1.789,
+  "end": 1.969
+ },
+ {
+  "word": "funeral",
+  "raw": "funeral.",
+  "start": 1.969,
+  "end": 2.511
+ },
+ {
+  "word": "About",
+  "raw": "About",
+  "start": 2.978,
+  "end": 3.411
+ },
+ {
+  "word": "three",
+  "raw": "three",
+  "start": 3.411,
+  "end": 3.627
+ },
+ {
+  "word": "thousand",
+  "raw": "thousand",
+  "start": 3.627,
+  "end": 4.06
+ },
+ {
+  "word": "people",
+  "raw": "people",
+  "start": 4.06,
+  "end": 4.277
+ },
+ {
+  "word": "showed",
+  "raw": "showed",
+  "start": 4.277,
+  "end": 4.71
+ },
+ {
+  "word": "up",
+  "raw": "up.",
+  "start": 4.71,
+  "end": 4.926
+ },
+ {
+  "word": "Because",
+  "raw": "Because",
+  "start": 5.319,
+  "end": 5.855
+ },
+ {
+  "word": "this",
+  "raw": "this",
+  "start": 5.855,
+  "end": 6.123
+ },
+ {
+  "word": "guy",
+  "raw": "guy",
+  "start": 6.123,
+  "end": 6.391
+ },
+ {
+  "word": "got",
+  "raw": "got",
+  "start": 6.391,
+  "end": 6.658
+ },
+ {
+  "word": "rich",
+  "raw": "rich\u2026",
+  "start": 6.658,
+  "end": 6.926
+ },
+ {
+  "word": "by",
+  "raw": "by",
+  "start": 6.926,
+  "end": 7.194
+ },
+ {
+  "word": "being",
+  "raw": "being",
+  "start": 7.194,
+  "end": 7.462
+ },
+ {
+  "word": "dumb",
+  "raw": "dumb.",
+  "start": 7.462,
+  "end": 7.73
+ },
+ {
+  "word": "He",
+  "raw": "He",
+  "start": 8.021,
+  "end": 8.211
+ },
+ {
+  "word": "bought",
+  "raw": "bought",
+  "start": 8.211,
+  "end": 8.401
+ },
+ {
+  "word": "money",
+  "raw": "money",
+  "start": 8.401,
+  "end": 8.78
+ },
+ {
+  "word": "everybody",
+  "raw": "everybody",
+  "start": 8.78,
+  "end": 9.73
+ },
+ {
+  "word": "called",
+  "raw": "called",
+  "start": 9.73,
+  "end": 10.109
+ },
+ {
+  "word": "worthless",
+  "raw": "worthless.",
+  "start": 10.109,
+  "end": 10.489
+ },
+ {
+  "word": "Then",
+  "raw": "Then",
+  "start": 10.893,
+  "end": 11.063
+ },
+ {
+  "word": "the",
+  "raw": "the",
+  "start": 11.063,
+  "end": 11.233
+ },
+ {
+  "word": "government",
+  "raw": "government",
+  "start": 11.233,
+  "end": 11.743
+ },
+ {
+  "word": "paid",
+  "raw": "paid",
+  "start": 11.743,
+  "end": 11.912
+ },
+ {
+  "word": "it",
+  "raw": "it",
+  "start": 11.912,
+  "end": 12.082
+ },
+ {
+  "word": "back",
+  "raw": "back.",
+  "start": 12.082,
+  "end": 12.252
+ },
+ {
+  "word": "Jackpot",
+  "raw": "Jackpot.",
+  "start": 12.519,
+  "end": 13.018
+ },
+ {
+  "word": "Someone",
+  "raw": "Someone",
+  "start": 13.451,
+  "end": 13.949
+ },
+ {
+  "word": "joked",
+  "raw": "joked,",
+  "start": 13.949,
+  "end": 14.446
+ },
+ {
+  "word": "Send",
+  "raw": "\"Send",
+  "start": 14.446,
+  "end": 14.695
+ },
+ {
+  "word": "coal",
+  "raw": "coal",
+  "start": 14.695,
+  "end": 14.944
+ },
+ {
+  "word": "to",
+  "raw": "to",
+  "start": 14.944,
+  "end": 15.193
+ },
+ {
+  "word": "a",
+  "raw": "a",
+  "start": 15.193,
+  "end": 15.442
+ },
+ {
+  "word": "coal",
+  "raw": "coal",
+  "start": 15.442,
+  "end": 15.691
+ },
+ {
+  "word": "town",
+  "raw": "town.\"",
+  "start": 15.691,
+  "end": 15.939
+ },
+ {
+  "word": "He",
+  "raw": "He",
+  "start": 16.274,
+  "end": 16.512
+ },
+ {
+  "word": "did",
+  "raw": "did.",
+  "start": 16.512,
+  "end": 16.761
+ },
+ {
+  "word": "The",
+  "raw": "The",
+  "start": 17.187,
+  "end": 17.414
+ },
+ {
+  "word": "miners",
+  "raw": "miners",
+  "start": 17.414,
+  "end": 17.869
+ },
+ {
+  "word": "went",
+  "raw": "went",
+  "start": 17.869,
+  "end": 18.096
+ },
+ {
+  "word": "on",
+  "raw": "on",
+  "start": 18.096,
+  "end": 18.323
+ },
+ {
+  "word": "strike",
+  "raw": "strike.",
+  "start": 18.323,
+  "end": 18.551
+ },
+ {
+  "word": "Sold",
+  "raw": "Sold",
+  "start": 18.832,
+  "end": 19.123
+ },
+ {
+  "word": "out",
+  "raw": "out.",
+  "start": 19.123,
+  "end": 19.415
+ },
+ {
+  "word": "His",
+  "raw": "His",
+  "start": 20.524,
+  "end": 20.743
+ },
+ {
+  "word": "rivals",
+  "raw": "rivals",
+  "start": 20.743,
+  "end": 21.181
+ },
+ {
+  "word": "told",
+  "raw": "told",
+  "start": 21.181,
+  "end": 21.4
+ },
+ {
+  "word": "him",
+  "raw": "him,",
+  "start": 21.4,
+  "end": 21.62
+ },
+ {
+  "word": "Sell",
+  "raw": "\"Sell",
+  "start": 21.62,
+  "end": 21.839
+ },
+ {
+  "word": "bed",
+  "raw": "bed",
+  "start": 21.839,
+  "end": 22.058
+ },
+ {
+  "word": "warmers",
+  "raw": "warmers",
+  "start": 22.058,
+  "end": 22.496
+ },
+ {
+  "word": "in",
+  "raw": "in",
+  "start": 22.496,
+  "end": 22.715
+ },
+ {
+  "word": "the",
+  "raw": "the",
+  "start": 22.715,
+  "end": 22.934
+ },
+ {
+  "word": "tropics",
+  "raw": "tropics.\"",
+  "start": 22.934,
+  "end": 23.373
+ },
+ {
+  "word": "The",
+  "raw": "The",
+  "start": 23.373,
+  "end": 23.592
+ },
+ {
+  "word": "islands",
+  "raw": "islands",
+  "start": 24.02,
+  "end": 24.446
+ },
+ {
+  "word": "used",
+  "raw": "used",
+  "start": 24.446,
+  "end": 24.884
+ },
+ {
+  "word": "them",
+  "raw": "them",
+  "start": 24.884,
+  "end": 25.103
+ },
+ {
+  "word": "to",
+  "raw": "to",
+  "start": 25.103,
+  "end": 25.323
+ },
+ {
+  "word": "scoop",
+  "raw": "scoop",
+  "start": 25.323,
+  "end": 25.542
+ },
+ {
+  "word": "molasses",
+  "raw": "molasses.",
+  "start": 25.542,
+  "end": 26.199
+ },
+ {
+  "word": "Rich",
+  "raw": "Rich",
+  "start": 26.532,
+  "end": 26.729
+ },
+ {
+  "word": "again",
+  "raw": "again.",
+  "start": 26.729,
+  "end": 27.121
+ },
+ {
+  "word": "So",
+  "raw": "So",
+  "start": 27.506,
+  "end": 27.694
+ },
+ {
+  "word": "he",
+  "raw": "he",
+  "start": 27.694,
+  "end": 27.882
+ },
+ {
+  "word": "shipped",
+  "raw": "shipped",
+  "start": 27.882,
+  "end": 28.259
+ },
+ {
+  "word": "wool",
+  "raw": "wool",
+  "start": 28.259,
+  "end": 28.447
+ },
+ {
+  "word": "mittens",
+  "raw": "mittens\u2026",
+  "start": 28.447,
+  "end": 28.824
+ },
+ {
+  "word": "to",
+  "raw": "to",
+  "start": 28.824,
+  "end": 29.012
+ },
+ {
+  "word": "the",
+  "raw": "the",
+  "start": 29.012,
+  "end": 29.2
+ },
+ {
+  "word": "tropics",
+  "raw": "tropics.",
+  "start": 29.2,
+  "end": 29.577
+ },
+ {
+  "word": "Traders",
+  "raw": "Traders",
+  "start": 29.938,
+  "end": 30.382
+ },
+ {
+  "word": "bought",
+  "raw": "bought",
+  "start": 30.382,
+  "end": 30.604
+ },
+ {
+  "word": "them",
+  "raw": "them",
+  "start": 30.604,
+  "end": 30.826
+ },
+ {
+  "word": "all",
+  "raw": "all\u2026",
+  "start": 30.826,
+  "end": 31.048
+ },
+ {
+  "word": "for",
+  "raw": "for",
+  "start": 31.048,
+  "end": 31.27
+ },
+ {
+  "word": "Siberia",
+  "raw": "Siberia.",
+  "start": 31.27,
+  "end": 31.937
+ },
+ {
+  "word": "He",
+  "raw": "He",
+  "start": 32.274,
+  "end": 32.487
+ },
+ {
+  "word": "shipped",
+  "raw": "shipped",
+  "start": 32.487,
+  "end": 32.914
+ },
+ {
+  "word": "crates",
+  "raw": "crates",
+  "start": 32.914,
+  "end": 33.34
+ },
+ {
+  "word": "of",
+  "raw": "of",
+  "start": 33.34,
+  "end": 33.553
+ },
+ {
+  "word": "stray",
+  "raw": "stray",
+  "start": 33.553,
+  "end": 33.767
+ },
+ {
+  "word": "cats",
+  "raw": "cats.",
+  "start": 33.767,
+  "end": 33.98
+ },
+ {
+  "word": "The",
+  "raw": "The",
+  "start": 34.33,
+  "end": 34.585
+ },
+ {
+  "word": "islands",
+  "raw": "islands",
+  "start": 34.585,
+  "end": 35.095
+ },
+ {
+  "word": "had",
+  "raw": "had",
+  "start": 35.095,
+  "end": 35.35
+ },
+ {
+  "word": "rats",
+  "raw": "rats.",
+  "start": 35.35,
+  "end": 35.605
+ },
+ {
+  "word": "Sold",
+  "raw": "Sold",
+  "start": 35.605,
+  "end": 35.86
+ },
+ {
+  "word": "out",
+  "raw": "out.",
+  "start": 35.86,
+  "end": 36.115
+ },
+ {
+  "word": "He",
+  "raw": "He",
+  "start": 36.485,
+  "end": 36.654
+ },
+ {
+  "word": "started",
+  "raw": "started",
+  "start": 36.654,
+  "end": 36.993
+ },
+ {
+  "word": "calling",
+  "raw": "calling",
+  "start": 36.993,
+  "end": 37.332
+ },
+ {
+  "word": "himself",
+  "raw": "himself",
+  "start": 37.332,
+  "end": 37.671
+ },
+ {
+  "word": "Lord",
+  "raw": "\"Lord.\"",
+  "start": 37.671,
+  "end": 37.84
+ },
+ {
+  "word": "He",
+  "raw": "He",
+  "start": 37.84,
+  "end": 38.009
+ },
+ {
+  "word": "filled",
+  "raw": "filled",
+  "start": 38.009,
+  "end": 38.213
+ },
+ {
+  "word": "his",
+  "raw": "his",
+  "start": 38.721,
+  "end": 38.89
+ },
+ {
+  "word": "yard",
+  "raw": "yard",
+  "start": 38.89,
+  "end": 39.06
+ },
+ {
+  "word": "with",
+  "raw": "with",
+  "start": 39.06,
+  "end": 39.229
+ },
+ {
+  "word": "forty",
+  "raw": "forty",
+  "start": 39.229,
+  "end": 39.568
+ },
+ {
+  "word": "wooden",
+  "raw": "wooden",
+  "start": 39.568,
+  "end": 39.907
+ },
+ {
+  "word": "statues",
+  "raw": "statues\u2026",
+  "start": 39.907,
+  "end": 40.246
+ },
+ {
+  "word": "including",
+  "raw": "including",
+  "start": 40.246,
+  "end": 40.754
+ },
+ {
+  "word": "himself",
+  "raw": "himself.",
+  "start": 40.754,
+  "end": 41.093
+ },
+ {
+  "word": "Then",
+  "raw": "Then",
+  "start": 42.092,
+  "end": 42.388
+ },
+ {
+  "word": "he",
+  "raw": "he",
+  "start": 42.388,
+  "end": 42.684
+ },
+ {
+  "word": "wrote",
+  "raw": "wrote",
+  "start": 42.684,
+  "end": 42.98
+ },
+ {
+  "word": "a",
+  "raw": "a",
+  "start": 42.98,
+  "end": 43.147
+ },
+ {
+  "word": "book",
+  "raw": "book\u2026",
+  "start": 43.692,
+  "end": 43.989
+ },
+ {
+  "word": "with",
+  "raw": "with",
+  "start": 43.989,
+  "end": 44.285
+ },
+ {
+  "word": "zero",
+  "raw": "zero",
+  "start": 44.285,
+  "end": 44.877
+ },
+ {
+  "word": "punctuation",
+  "raw": "punctuation.",
+  "start": 44.877,
+  "end": 45.766
+ },
+ {
+  "word": "Readers",
+  "raw": "Readers",
+  "start": 46.098,
+  "end": 46.511
+ },
+ {
+  "word": "complained",
+  "raw": "complained.",
+  "start": 46.511,
+  "end": 47.13
+ },
+ {
+  "word": "So",
+  "raw": "So",
+  "start": 47.497,
+  "end": 47.713
+ },
+ {
+  "word": "the",
+  "raw": "the",
+  "start": 47.713,
+  "end": 47.93
+ },
+ {
+  "word": "next",
+  "raw": "next",
+  "start": 47.93,
+  "end": 48.147
+ },
+ {
+  "word": "edition",
+  "raw": "edition",
+  "start": 48.147,
+  "end": 48.797
+ },
+ {
+  "word": "added",
+  "raw": "added",
+  "start": 48.797,
+  "end": 49.231
+ },
+ {
+  "word": "a",
+  "raw": "a",
+  "start": 49.231,
+  "end": 49.448
+ },
+ {
+  "word": "whole",
+  "raw": "whole",
+  "start": 49.448,
+  "end": 49.665
+ },
+ {
+  "word": "page",
+  "raw": "page\u2026",
+  "start": 49.665,
+  "end": 49.882
+ },
+ {
+  "word": "of",
+  "raw": "of",
+  "start": 49.882,
+  "end": 50.098
+ },
+ {
+  "word": "just",
+  "raw": "just",
+  "start": 50.098,
+  "end": 50.315
+ },
+ {
+  "word": "punctuation",
+  "raw": "punctuation.",
+  "start": 50.315,
+  "end": 50.966
+ },
+ {
+  "word": "Let",
+  "raw": "\"Let",
+  "start": 51.223,
+  "end": 51.448
+ },
+ {
+  "word": "them",
+  "raw": "them",
+  "start": 51.448,
+  "end": 51.674
+ },
+ {
+  "word": "pepper",
+  "raw": "pepper",
+  "start": 51.674,
+  "end": 52.126
+ },
+ {
+  "word": "it",
+  "raw": "it\u2026",
+  "start": 52.126,
+  "end": 52.352
+ },
+ {
+  "word": "and",
+  "raw": "and",
+  "start": 52.352,
+  "end": 52.578
+ },
+ {
+  "word": "salt",
+  "raw": "salt",
+  "start": 52.578,
+  "end": 52.803
+ },
+ {
+  "word": "it",
+  "raw": "it\u2026",
+  "start": 52.803,
+  "end": 53.029
+ },
+ {
+  "word": "as",
+  "raw": "as",
+  "start": 53.029,
+  "end": 53.255
+ },
+ {
+  "word": "they",
+  "raw": "they",
+  "start": 53.255,
+  "end": 53.481
+ },
+ {
+  "word": "please",
+  "raw": "please.\"",
+  "start": 53.481,
+  "end": 53.707
+ },
+ {
+  "word": "Some",
+  "raw": "Some",
+  "start": 54.201,
+  "end": 54.349
+ },
+ {
+  "word": "people",
+  "raw": "people",
+  "start": 54.349,
+  "end": 54.575
+ },
+ {
+  "word": "wonder",
+  "raw": "wonder",
+  "start": 54.575,
+  "end": 55.027
+ },
+ {
+  "word": "who'd",
+  "raw": "who'd",
+  "start": 55.027,
+  "end": 55.252
+ },
+ {
+  "word": "cry",
+  "raw": "cry",
+  "start": 55.252,
+  "end": 55.478
+ },
+ {
+  "word": "at",
+  "raw": "at",
+  "start": 55.478,
+  "end": 55.704
+ },
+ {
+  "word": "their",
+  "raw": "their",
+  "start": 55.704,
+  "end": 55.93
+ },
+ {
+  "word": "funeral",
+  "raw": "funeral.",
+  "start": 55.93,
+  "end": 56.607
+ },
+ {
+  "word": "Lord",
+  "raw": "Lord",
+  "start": 57.034,
+  "end": 57.285
+ },
+ {
+  "word": "Dexter",
+  "raw": "Dexter",
+  "start": 57.285,
+  "end": 57.786
+ },
+ {
+  "word": "didn't",
+  "raw": "didn't",
+  "start": 57.786,
+  "end": 58.036
+ },
+ {
+  "word": "wonder",
+  "raw": "wonder.",
+  "start": 58.036,
+  "end": 58.537
+ }
+]
