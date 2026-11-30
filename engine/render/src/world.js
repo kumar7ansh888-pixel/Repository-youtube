@@ -33,6 +33,7 @@ export const SUNOL = [-11000, 0, 27000];   // 1981 Sunol, California (Bosco the 
 export const SYRUP = [-11000, 0, 36000];   // 2011-12 Quebec, the great maple syrup heist: reserve warehouse x -20..20 z -40..0 (doorway x -4..4), barrel blocks inside, yard + road z 30..36, sugar shack x -70 z -14
 export const ZOO = [-11000, 0, 45000];   // 2026 Edinburgh Zoo, Sir Nils Olav (the penguin general): parade path along x (z 2..9, y 0.14), Penguins Rock enclosure behind a low wall z -0.4..0 (gap x -2..2), pool x -14..10 z -18..-6, statue plinth x 7 z 1.2 (top y 1.0), dais x -16..-10 z 9.5..13 (top y 0.45), gate arch at x 40, sandstone houses z -44..-34
 export const DEX = [-11000, 0, 54000];   // 1790s Newburyport (Lord Timothy Dexter): High Street along x (cobbles z 6..14), yard of 40 statue columns x 24..56 z 17..32, mansion z 34..46, wharf z -14..1 + ship z -19, harbour to -z; ISLAND dock at x 600..820
+export const BLEN = [-11000, 0, 63000];   // 2019 Blenheim Palace (the gold toilet "America"): Great Court gravel x -32..32 z 0..62, main block z -24..0 with portico (steps top y 0.9), wings x +-32..42, drive + gate piers z 104; LOO bathroom at local x 200 (toilet x 200 z -2.9), COURT room at x -200, workshop at x -120
 export const OCEAN = [8000, 0, 0];        // sea starts at x = 8000; New York skyline at x = 12500
 const RY = 2000;
 export const ROOM = { office: [0, RY, 0], bank: [200, RY, 0], living: [400, RY, 0], interro: [600, RY, 0], showroom: [800, RY, 0], oval: [1000, RY, 0], motel: [1200, RY, 0] };
@@ -296,6 +297,7 @@ export class World {
     this.buildStatic();
     this.buildWater();
     this.buildRooms();
+    this.buildLoo();
     this.pools = {};
     this.cast = new Cast(R);
     this.ready = Promise.resolve();
@@ -943,6 +945,88 @@ export class World {
       for (let i = 0; i < 6; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(160 + (i % 3) * 60, 90 + (i % 2) * 60, 140); m.translate(sx + 500 + i * 120, -2, sz + 380 + (i % 2) * 80); b.add(m, L("dxIsle" + (i % 2), ["#3a8a3a", "#4a9a40"][i % 2])); }
       b2.build(R, false, true);
     }
+    // ---- BLEN (gold toilet "America", x -11000 z 63000, beyond the global grass): an English baroque palace + its Great Court.
+    //      Grass y 0.10. Great Court gravel x -32..32 z 0..62 (y 0.12); drive x -5..5 z 62..140 (y 0.12); gate piers at x +-6.5 z 104
+    //      (gate leaves are story cards), iron railings z 104 x +-7..+-60. Main block x -32..32 z -24..0 (h 16), portico steps x -12..12 z 0..3.4
+    //      (top y 0.9), six columns z 2.4, front door x -1.6..1.6. Wings x +-32..+-42 z -24..50, corner pavilions x +-30..+-44 z 48..60.
+    //      Bathroom (LOO) at local x 200: floor y 0.12 x 196.5..203.5 z -3.4..3; toilet (goldloo prop) at x 200 z -2.9; pipe stub there.
+    //      Courtroom at local x -200, workshop at local x -120.
+    {
+      const [sx, , sz] = BLEN, L = (k, c) => lam(k, () => ({ color: c })), b2 = new Batch();
+      const grass = lam("blGrass", () => ({ map: GT.fieldTex("blGrass", "#7aa64e") })), grav = lam("blGravel", () => ({ map: PT.gravelTex() }));
+      b.add(quadUp(sx - 1500, sx + 1500, sz - 1500, sz + 1500, 0.10, 60), grass);
+      b.add(quadUp(sx - 32, sx + 32, sz + 0, sz + 62, 0.12, 12), grav); b.add(quadUp(sx - 5, sx + 5, sz + 62, sz + 160, 0.12, 16), grav);
+      const stone = lam("blStone", () => ({ map: GT.plasterTex("blStone", "#dcc08a") })), stoneD = L("blStoneD", "#c4a46c"), winM = L("blWin", "#2e3646"), roofM = L("blRoof", "#6a6e78"), doorM = L("blDoor", "#4a2e1e"), goldT = L("blGoldTrim", "#d8a838");
+      // main block + attic + roof
+      b.add(boxGeo(sx - 32, 0, sz - 24, sx + 32, 16, sz + 0, 4), stone); b.add(boxGeo(sx - 32.3, 15.6, sz - 24.3, sx + 32.3, 16.4, sz + 0.3, 4), stoneD);
+      for (let x = -31.5; x <= 31.5; x += 1.0) b2.add(boxGeo(sx + x - 0.12, 16.4, sz + 0.05, sx + x + 0.12, 17.3, sz + 0.3, 1), stoneD);
+      b.add(boxGeo(sx - 32.3, 17.3, sz - 0.1, sx + 32.3, 17.6, sz + 0.35, 4), stoneD);
+      { const r = new THREE.CylinderGeometry(13, 13, 63, 3); r.rotateZ(Math.PI / 2); r.scale(1, 0.32, 1); r.translate(sx, 16.4 + 2.0, sz - 12); b.add(r, roofM); }
+      for (const x of [-20, 20]) { b.add(boxGeo(sx + x - 4, 0, sz - 22, sx + x + 4, 22, sz - 14, 3), stone); const p = new THREE.ConeGeometry(5.8, 4, 4); p.rotateY(Math.PI / 4); p.translate(sx + x, 24, sz - 18); b.add(p, roofM); const s = new THREE.SphereGeometry(0.7, 10, 8); s.translate(sx + x, 26.4, sz - 18); b.add(s, goldT); }
+      // windows on the main front (two rows) and the portico
+      for (let x = -30; x <= 28; x += 3.4) { if (Math.abs(x + 0.9) < 12.5) continue; for (const y of [2.2, 8.2]) { b.add(boxGeo(sx + x, y, sz - 0.06, sx + x + 1.8, y + 3.6, sz + 0.06, 1), winM); b.add(boxGeo(sx + x - 0.2, y + 3.6, sz - 0.1, sx + x + 2.0, y + 4.0, sz + 0.12, 1), stoneD); } }
+      for (const x of [-9.5, -5.6, 3.8, 7.7]) for (const y of [2.2, 8.2]) b.add(boxGeo(sx + x, y, sz - 0.06, sx + x + 1.8, y + 3.6, sz + 0.06, 1), winM);
+      b.add(boxGeo(sx - 1.6, 0.9, sz - 0.06, sx + 1.6, 6.0, sz + 0.07, 1), doorM); b.add(boxGeo(sx - 2.0, 6.0, sz - 0.1, sx + 2.0, 6.6, sz + 0.12, 1), stoneD);
+      for (let i = 0; i < 3; i++) b.add(boxGeo(sx - 12 - i * 0.4, 0, sz + 0, sx + 12 + i * 0.4, 0.9 - i * 0.3, sz + 3.4 + i * 0.5, 2), stoneD);
+      for (let x = -10; x <= 10; x += 4) { b.add(cyl(0.62, 0.72, 11.6, 14, sx + x, 0.9 + 5.8, sz + 2.4), stone); b.add(boxGeo(sx + x - 0.85, 0.9, sz + 1.55, sx + x + 0.85, 1.3, sz + 3.25, 1), stoneD); b.add(boxGeo(sx + x - 0.85, 12.3, sz + 1.55, sx + x + 0.85, 12.7, sz + 3.25, 1), stoneD); }
+      b.add(boxGeo(sx - 12, 12.7, sz - 0.1, sx + 12, 14.2, sz + 3.5, 2), stoneD);
+      { const pts = [[-12.4, 0], [12.4, 0], [0, 4.2]]; const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))); const g = new THREE.ExtrudeGeometry(s, { depth: 3.6, bevelEnabled: false }); g.translate(sx, 14.2, sz - 0.1); b.add(g, stone); }
+      for (const [x, y] of [[0, 18.6], [-12, 14.6], [12, 14.6]]) { const s = new THREE.SphereGeometry(0.6, 10, 8); s.translate(sx + x, y, sz + 1.8); b.add(s, goldT); b.add(cyl(0.3, 0.45, 0.8, 8, sx + x, y - 0.7, sz + 1.8), stoneD); }
+      // wings enclosing the court + corner pavilions
+      for (const sgn of [-1, 1]) { const xi = 32 * sgn, xo = 42 * sgn, x0 = Math.min(xi, xo), x1 = Math.max(xi, xo);
+        b.add(boxGeo(sx + x0, 0, sz - 24, sx + x1, 10, sz + 48, 4), stone); b.add(boxGeo(sx + x0 - 0.3, 9.6, sz - 24, sx + x1 + 0.3, 10.4, sz + 48, 4), stoneD);
+        { const r = new THREE.CylinderGeometry(6, 6, 72, 3); r.rotateX(Math.PI / 2); r.rotateZ(Math.PI / 2 * 0); r.scale(1, 1, 1); const g = new THREE.CylinderGeometry(5.6, 5.6, 72, 3); g.rotateX(Math.PI / 2); g.rotateZ(-Math.PI / 2); g.scale(1, 0.4, 1); g.translate(sx + (x0 + x1) / 2, 10.4 + 1.2, sz + 12); b.add(g, roofM); }
+        const xf = sx + xi - 0.06 * sgn; for (let z = -2; z < 46; z += 3.2) for (const y of [1.8, 6.0]) { b.add(boxGeo(Math.min(xf, xf - 0.1 * sgn), y, sz + z, Math.max(xf, xf - 0.1 * sgn) + 0.12, y + 2.8, sz + z + 1.6, 1), winM); }
+        for (let z = 2; z < 46; z += 3.2) b.add(cyl(0.35, 0.4, 8.6, 10, sx + xi - 1.2 * sgn, 4.3, sz + z + 0.8 + 1.6), stone);
+        b.add(boxGeo(sx + Math.min(30 * sgn, 44 * sgn), 0, sz + 48, sx + Math.max(30 * sgn, 44 * sgn), 15, sz + 60, 3), stone);
+        const p = new THREE.ConeGeometry(10, 4.5, 4); p.rotateY(Math.PI / 4); p.scale(1, 1, 0.86); p.translate(sx + 37 * sgn, 17.25, sz + 54); b.add(p, roofM);
+        for (const y of [2.0, 7.5]) for (const z of [49.5, 53.2, 56.9]) b.add(boxGeo(sx + 30 * sgn - 0.06, y, sz + z, sx + 30 * sgn + 0.06, y + 3.2, sz + z + 1.6, 1), winM);
+        for (const y of [2.0, 7.5]) for (const x of [32.5, 36.2, 39.9]) b.add(boxGeo(sx + (sgn > 0 ? x : -x - 1.6), y, sz + 59.94, sx + (sgn > 0 ? x + 1.6 : -x), y + 3.2, sz + 60.06, 1), winM); }
+      // drive: lawn borders, clipped cones, urns; gate piers + iron railings at z 104
+      const hedge = L("blHedge", "#3f6e34"), iron = L("blIron", "#23252c");
+      for (let z = 66; z <= 100; z += 6) for (const x of [-8, 8]) { const c = new THREE.ConeGeometry(0.9, 2.6, 10); c.translate(sx + x, 1.4, sz + z); b.add(c, hedge); }
+      for (const x of [-6.5, 6.5]) { b.add(boxGeo(sx + x - 0.8, 0, sz + 103.2, sx + x + 0.8, 4.4, sz + 104.8, 1), stoneD); b.add(boxGeo(sx + x - 1.0, 4.4, sz + 103.0, sx + x + 1.0, 4.8, sz + 105.0, 1), stone); const s = new THREE.SphereGeometry(0.6, 12, 8); s.translate(sx + x, 5.4, sz + 104); b.add(s, goldT); }
+      for (const sgn of [-1, 1]) { for (let x = 7.4; x <= 60; x += 0.22) b2.add(boxGeo(sx + sgn * x - 0.03, 0.1, sz + 103.97, sx + sgn * x + 0.03, 2.0, sz + 104.03, 1), iron);
+        for (const y of [0.4, 1.8]) b2.add(boxGeo(sx + Math.min(sgn * 7.3, sgn * 60), y, sz + 103.95, sx + Math.max(sgn * 7.3, sgn * 60), y + 0.06, sz + 104.05, 1), iron); }
+      // trees: avenue along the drive beyond the gate, clumps around the park, hills far away
+      const bark = L("blBark", "#5a4232"), leafM = ["#4a7a36", "#5a8a3a", "#3a6a34"].map((c, i) => L("blLeaf" + i, c));
+      const oak = (x, z, s, kk) => { b.add(cyl(0.3 * s, 0.45 * s, 4 * s, 7, x, 2 * s, z), bark); for (let q = 0; q < 5; q++) { const c = new THREE.IcosahedronGeometry(2.3 * s, 1); c.scale(1.2, 0.85, 1.2); c.translate(x + Math.cos(q * 1.9 + kk) * 2 * s, (5.2 + (q % 3) * 0.8) * s, z + Math.sin(q * 1.9 + kk) * 1.8 * s); b.add(c, leafM[(kk + q) % 3]); } };
+      for (let z = 112; z <= 300; z += 12) for (const x of [-11, 11]) oak(sx + x, sz + z, 1.0, (z / 12) % 3);
+      let n = 0; for (let i = 0; n < 220 && i < 3000; i++) { const x = -400 + hh(i, 81) * 800, z = -260 + hh(i, 82) * 600; if (x > -60 && x < 60 && z > -40 && z < 125) continue; if (Math.abs(x) < 16 && z > 100) continue; if (x > 150 && x < 250 && z > -20 && z < 20) continue; if (x > -250 && x < -90 && z > -20 && z < 20) continue; n++; oak(sx + x, sz + z, 0.9 + hh(i, 83) * 0.6, i % 3); }
+      for (let i = 0; i < 8; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(320 + (i % 3) * 90, 60 + (i % 4) * 25, 220); m.translate(sx - 900 + i * 260, -2, sz - 800 - (i % 2) * 120); b.add(m, L("blHill" + (i % 3), ["#5a8a4a", "#6a9a52", "#4a7a44"][i % 3])); }
+      // ---- LOO: the bathroom at local x 200 (walls cast no shadows so the sun lights the room; no ceiling)
+      { const X = sx + 200, Z = sz, y = 0.12, wallP = lam("blWallP", () => ({ map: PT.wallpaperRed() })), panel = lam("blPanel", () => ({ map: PT.panelTex() })), floorM = lam("blFloor", () => ({ map: marbleTex() }));
+        b.add(quadUp(X - 3.5, X + 3.5, Z - 3.4, Z + 3, y, 3), floorM);
+        b2.add(boxGeo(X - 3.8, 0, Z - 3.7, X + 3.8, 4.2, Z - 3.4, 2), wallP); b2.add(boxGeo(X - 3.8, 0, Z - 3.4, X - 3.5, 4.2, Z + 3, 2), wallP); b2.add(boxGeo(X + 3.5, 0, Z - 3.4, X + 3.8, 4.2, Z + 3, 2), wallP);
+        b2.add(boxGeo(X - 3.5, y, Z - 3.42, X + 3.5, 1.2, Z - 3.34, 2), panel); b2.add(boxGeo(X - 3.52, y, Z - 3.4, X - 3.44, 1.2, Z + 3, 2), panel); b2.add(boxGeo(X + 3.44, y, Z - 3.4, X + 3.52, 1.2, Z + 3, 2), panel);
+        b2.add(boxGeo(X - 3.5, 1.2, Z - 3.44, X + 3.5, 1.28, Z - 3.3, 1), goldT); b2.add(boxGeo(X - 3.5, 3.9, Z - 3.44, X + 3.5, 4.2, Z - 3.3, 1), L("blCornice", "#f2ead6"));
+        b.add(quad(V(X - 3.44, 1.6, Z + 1.6), V(X - 3.44, 1.6, Z - 0.6), V(X - 3.44, 3.6, Z - 0.6), V(X - 3.44, 3.6, Z + 1.6)), lam("blWinL", () => ({ color: "#d8e8f4", emissive: "#6a8090" })));
+        b2.add(boxGeo(X + 3.36, y, Z - 1.4, X + 3.46, 2.4, Z + 0.2, 1), doorM); b2.add(boxGeo(X + 3.32, 2.4, Z - 1.55, X + 3.5, 2.55, Z + 0.35, 1), goldT);
+        b2.add(boxGeo(X - 1.0, 1.7, Z - 3.34, X + 1.0, 3.2, Z - 3.28, 1), goldT); b2.add(boxGeo(X - 0.85, 1.85, Z - 3.29, X + 0.85, 3.05, Z - 3.25, 1), L("blMirror", "#a8c4d8"));
+        const pipe = L("blPipe", "#b87333"); b.add(cyl(0.05, 0.05, 0.62, 10, X, y + 0.31, Z - 3.3), pipe); b.add(cyl(0.05, 0.05, 0.1, 10, X, y + 0.62, Z - 3.34, Math.PI / 2), pipe); b.add(cyl(0.075, 0.075, 0.04, 10, X, y + 0.62, Z - 3.29, Math.PI / 2), L("blPipeEnd", "#6a4020"));
+        b.add(boxGeo(X - 0.5, y, Z - 3.3, X + 0.5, y + 0.02, Z - 2.3, 1), L("blPlinth", "#2a2a30"));
+        for (const x of [-2.2, 2.2]) { b.add(cyl(0.04, 0.06, 1.0, 8, X + x, y + 0.5, Z - 0.6), goldT); const s = new THREE.SphereGeometry(0.07, 8, 6); s.translate(X + x, y + 1.02, Z - 0.6); b.add(s, goldT); }
+        // a grand corridor outside the bathroom door (x 203.5..215): marble floor, columns, portraits
+        b.add(quadUp(X + 3.8, X + 16, Z - 3.4, Z + 3, y, 3), floorM); b2.add(boxGeo(X + 3.8, 0, Z - 3.7, X + 16, 4.2, Z - 3.4, 2), wallP);
+        for (const x of [6, 10, 14]) { b.add(cyl(0.3, 0.34, 4.0, 12, X + x, 2.1, Z - 2.9), L("blMarbleC", "#efe8da")); b2.add(boxGeo(X + x + 1.0, 1.6, Z - 3.39, X + x + 2.6, 3.4, Z - 3.33, 1), goldT); b2.add(boxGeo(X + x + 1.12, 1.72, Z - 3.34, X + x + 2.48, 3.28, Z - 3.3, 1), L("blPaint" + (x % 3), ["#5a3a2a", "#3a4a5a", "#4a5a3a"][x % 3])); } }
+      // ---- COURT: courtroom at local x -200: panelled walls, the judge's bench, the dock, a lectern
+      { const X = sx - 200, Z = sz, y = 0.12, panel = lam("blPanel", () => ({ map: PT.panelTex() })), wood = L("blCWood", "#6a4228"), green = L("blCGreen", "#2f5a46"), planks = lam("blPlanks", () => ({ map: planksHD() }));
+        b.add(quadUp(X - 7, X + 7, Z - 6, Z + 6, y, 3), planks);
+        b2.add(boxGeo(X - 7.3, 0, Z - 6.3, X + 7.3, 5, Z - 6, 2), panel); b2.add(boxGeo(X - 7.3, 0, Z - 6, X - 7, 5, Z + 6, 2), panel); b2.add(boxGeo(X + 7, 0, Z - 6, X + 7.3, 5, Z + 6, 2), panel);
+        b.add(boxGeo(X - 4, y, Z - 6, X + 4, y + 0.7, Z - 3.2, 1), wood); b.add(boxGeo(X - 3.5, y + 0.7, Z - 3.6, X + 3.5, y + 1.9, Z - 3.2, 1), wood); b.add(boxGeo(X - 3.6, y + 1.9, Z - 3.7, X + 3.6, y + 2.0, Z - 3.1, 1), green);
+        b.add(boxGeo(X - 0.5, y + 0.7, Z - 5.2, X + 0.5, y + 2.6, Z - 4.7, 1), L("blThrone", "#7a1a22"));
+        b.add(boxGeo(X + 3.2, y, Z - 0.6, X + 6.2, y + 0.4, Z + 1.8, 1), wood); for (const [a, c] of [[[3.2, -0.6], [6.2, -0.5]], [[3.2, 1.7], [6.2, 1.8]], [[3.2, -0.6], [3.3, 1.8]]]) b.add(boxGeo(X + a[0], y + 0.4, Z + a[1], X + c[0], y + 1.3, Z + c[1], 1), wood);
+        b.add(boxGeo(X - 4.0, y, Z + 0.4, X - 3.0, y + 1.15, Z + 1.0, 1), wood); b.add(boxGeo(X - 4.1, y + 1.15, Z + 0.3, X - 2.9, y + 1.22, Z + 1.1, 1), green);
+        for (let i = 0; i < 3; i++) b.add(boxGeo(X - 5, y, Z + 2.6 + i * 1.1, X + 2, y + 0.45, Z + 3.0 + i * 1.1, 1), wood); }
+      // ---- WORKSHOP at local x -120: concrete floor, block walls, a workbench (top y 0.92 at z -1.6) under a lamp
+      { const X = sx - 120, Z = sz, y = 0.12, conc = lam("blConc", () => ({ map: GT.plasterTex("blConc", "#9a9a98") })), block = lam("blBlock", () => ({ map: GT.plasterTex("blBlock", "#b8b4aa") })), wood = L("blBench", "#8a6440");
+        b.add(quadUp(X - 5, X + 5, Z - 4, Z + 4, y, 3), conc);
+        b2.add(boxGeo(X - 5.3, 0, Z - 4.3, X + 5.3, 3.4, Z - 4, 2), block); b2.add(boxGeo(X - 5.3, 0, Z - 4, X - 5, 3.4, Z + 4, 2), block);
+        b.add(boxGeo(X - 2.2, y + 0.84, Z - 2.4, X + 2.2, y + 0.92, Z - 0.8, 1), wood); for (const dx of [-2.0, 2.0]) for (const dz of [-2.2, -1.0]) b.add(boxGeo(X + dx - 0.06, y, Z + dz - 0.06, X + dx + 0.06, y + 0.84, Z + dz + 0.06, 1), wood);
+        b2.add(boxGeo(X - 2.4, 1.4, Z - 3.99, X + 2.4, 2.8, Z - 3.95, 1), L("blPegB", "#c8a070")); for (let i = 0; i < 7; i++) b2.add(boxGeo(X - 2.0 + i * 0.66, 1.6 + (i % 2) * 0.3, Z - 3.94, X - 1.84 + i * 0.66, 2.5, Z - 3.88, 1), L("blTool" + (i % 3), ["#3a3a40", "#c8302a", "#8a8a90"][i % 3]));
+        b.add(cyl(0.3, 0.05, 0.25, 12, X, 2.6, Z - 1.6), L("blLamp", "#2a6a3a")); }
+      b2.build(R, false, true);
+    }
     b.build(R, true, true);
     // New York skyline far across the ocean (flat painted card)
     const sk = new THREE.Mesh(new THREE.PlaneGeometry(3200, 800), new THREE.MeshBasicMaterial({ map: PT.skylineTex(), transparent: true, fog: true, depthWrite: false }));
@@ -1004,6 +1088,20 @@ export class World {
     for (const g of [river, sea, strait, bsea, dsea]) { const w = new THREE.Mesh(g, m); w.receiveShadow = true; this.root.add(w); }
   }
 
+  // the gold toilet "America" (shown with props: { goldloo: true }), faces +z at LOO; a plain white one with props: { whiteloo: true }
+  buildLoo() {
+    const mk = (key, col, em) => { const g = new THREE.Group(), b = new Batch(), M = lam(key, () => ({ color: col, emissive: em })), X = BLEN[0] + 200, Z = BLEN[2] - 2.9, y = 0.12;
+      b.add(cyl(0.13, 0.17, 0.30, 18, X, y + 0.15, Z), M);
+      { const c = new THREE.CylinderGeometry(0.235, 0.15, 0.18, 22); c.scale(1, 1, 1.28); c.translate(X, y + 0.38, Z + 0.04); b.add(c, M); }
+      { const t = new THREE.TorusGeometry(0.205, 0.038, 8, 26); t.rotateX(-Math.PI / 2); t.scale(1, 1, 1.28); t.translate(X, y + 0.475, Z + 0.04); b.add(t, M); }
+      { const d = new THREE.CircleGeometry(0.19, 22); d.rotateX(-Math.PI / 2); d.scale(1, 1, 1.28); d.translate(X, y + 0.43, Z + 0.04); b.add(d, lam(key + "W", () => ({ color: "#6ab0d8", emissive: "#204a6a" }))); }
+      b.add(boxGeo(X - 0.21, y + 0.5, Z - 0.29, X + 0.21, y + 0.98, Z - 0.25, 1), M);
+      b.add(boxGeo(X - 0.26, y + 0.52, Z - 0.45, X + 0.26, y + 0.94, Z - 0.27, 1), M); b.add(boxGeo(X - 0.28, y + 0.94, Z - 0.47, X + 0.28, y + 0.99, Z - 0.25, 1), M);
+      b.add(boxGeo(X - 0.24, y + 0.84, Z - 0.27, X - 0.12, y + 0.87, Z - 0.2, 1), M);
+      b.add(cyl(0.05, 0.05, 0.4, 10, X, y + 0.66, Z - 0.66, Math.PI / 2), M);
+      b.build(g, true, true); g.visible = false; this.root.add(g); this.rooms[key] = g; };
+    mk("goldloo", "#f2c232", "#7a5208"); mk("whiteloo", "#f4f4f2", "#30302e");
+  }
   // ---------------- indoor sets (no ceilings; walls never cast shadows so the sun lights the floor) ----------------
   buildRooms() {
     const R = this.root, M = this.M;

@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Hook,Bangers,200,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,3,0,1,12,8,8,40,40,190,1
+Style: Cap,Poppins,112,&H0000D4FF,&H00FFFFFF,&H00111111,&H64000000,1,0,0,0,100,100,0,0,1,8,5,2,60,60,470,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.55,Hook,,0,0,0,,{\fscx60\fscy60\t(0,180,\fscx100\fscy100)}{\c&H3AE8FF&}SOLID GOLD\N{\c&H3A48F0&\fs224}TOILET STOLEN!
+Dialogue: 0,0:00:00.30,0:00:01.81,Cap,,0,0,0,,{\k2}{\k50}Thieves {\k25}stole {\k25}a {\k49}toilet…
+Dialogue: 0,0:00:01.81,0:00:03.44,Cap,,0,0,0,,{\k2}{\k25}made {\k25}of {\k50}solid {\k60}gold.
+Dialogue: 0,0:00:03.44,0:00:04.06,Cap,,0,0,0,,{\k2}{\k21}Not {\k21}gold {\k19}paint.
+Dialogue: 0,0:00:04.06,0:00:04.81,Cap,,0,0,0,,{\k2}{\k21}Real {\k52}gold.
+Dialogue: 0,0:00:04.81,0:00:05.54,Cap,,0,0,0,,{\k2}{\k18}And {\k18}it {\k35}flushed.
+Dialogue: 0,0:00:05.54,0:00:06.78,Cap,,0,0,0,,{\k2}{\k18}An {\k37}artist {\k18}made {\k49}it,
+Dialogue: 0,0:00:06.78,0:00:08.51,Cap,,0,0,0,,{\k2}{\k26}and {\k52}named {\k93}it…
+Dialogue: 0,0:00:08.51,0:00:09.54,Cap,,0,0,0,,{\k2}{\k101}America.
+Dialogue: 0,0:00:09.54,0:00:10.71,Cap,,0,0,0,,{\k2}{\k20}Then {\k19}a {\k39}fancy {\k37}English
+Dialogue: 0,0:00:10.71,0:00:12.24,Cap,,0,0,0,,{\k2}{\k39}palace {\k58}installed {\k54}it.
+Dialogue: 0,0:00:12.24,0:00:12.92,Cap,,0,0,0,,{\k2}{\k65}Yes.
+Dialogue: 0,0:00:12.92,0:00:14.23,Cap,,0,0,0,,{\k2}{\k22}The {\k44}palace {\k22}where {\k42}Winston
+Dialogue: 0,0:00:14.23,0:00:15.33,Cap,,0,0,0,,{\k2}{\k44}Churchill {\k22}was {\k43}born.
+Dialogue: 0,0:00:15.33,0:00:16.57,Cap,,0,0,0,,{\k2}{\k62}Visitors {\k21}could {\k21}book {\k19}three
+Dialogue: 0,0:00:16.57,0:00:17.19,Cap,,0,0,0,,{\k2}{\k60}minutes…
+Dialogue: 0,0:00:17.19,0:00:18.69,Cap,,0,0,0,,{\k2}{\k21}on {\k21}the {\k41}golden {\k65}throne.
+Dialogue: 0,0:00:18.69,0:00:19.80,Cap,,0,0,0,,{\k2}{\k16}One {\k48}visitor {\k32}used {\k14}his
+Dialogue: 0,0:00:19.80,0:00:20.44,Cap,,0,0,0,,{\k2}{\k16}three {\k46}minutes…
+Dialogue: 0,0:00:20.44,0:00:22.14,Cap,,0,0,0,,{\k2}{\k32}very {\k137}carefully.
+Dialogue: 0,0:00:22.42,0:00:23.30,Cap,,0,0,0,,{\k2}{\k18}He {\k18}took {\k18}a {\k33}selfie
+Dialogue: 0,0:00:23.30,0:00:24.47,Cap,,0,0,0,,{\k2}{\k18}with {\k18}the {\k79}toilet.
+Dialogue: 0,0:00:24.47,0:00:25.72,Cap,,0,0,0,,{\k2}{\k18}Then {\k18}he {\k72}photographed {\k16}the
+Dialogue: 0,0:00:25.72,0:00:26.83,Cap,,0,0,0,,{\k2}{\k18}lock {\k18}on {\k18}the {\k55}door.
+Dialogue: 0,0:00:26.83,0:00:27.64,Cap,,0,0,0,,{\k2}{\k27}Next {\k52}morning,
+Dialogue: 0,0:00:27.64,0:00:28.45,Cap,,0,0,0,,{\k2}{\k54}before {\k25}dawn…
+Dialogue: 0,0:00:28.45,0:00:29.53,Cap,,0,0,0,,{\k2}{\k27}cars {\k27}smash {\k27}through {\k25}the
+Dialogue: 0,0:00:29.53,0:00:30.28,Cap,,0,0,0,,{\k2}{\k72}gates.
+Dialogue: 0,0:00:30.28,0:00:31.32,Cap,,0,0,0,,{\k2}{\k102}Sledgehammers.
+Dialogue: 0,0:00:31.32,0:00:31.80,Cap,,0,0,0,,{\k2}{\k46}Crowbars.
+Dialogue: 0,0:00:31.80,0:00:33.49,Cap,,0,0,0,,{\k2}{\k24}In {\k48}under {\k24}five {\k70}minutes…
+Dialogue: 0,0:00:33.49,0:00:34.26,Cap,,0,0,0,,{\k2}{\k24}it's {\k51}gone.
+Dialogue: 0,0:00:34.26,0:00:35.21,Cap,,0,0,0,,{\k2}{\k19}They {\k38}ripped {\k19}it {\k17}straight
+Dialogue: 0,0:00:35.21,0:00:36.16,Cap,,0,0,0,,{\k2}{\k19}out {\k19}of {\k19}the {\k36}pipes…
+Dialogue: 0,0:00:36.16,0:00:37.30,Cap,,0,0,0,,{\k2}{\k19}so {\k38}water {\k38}gushed {\k17}through
+Dialogue: 0,0:00:37.30,0:00:38.25,Cap,,0,0,0,,{\k2}{\k19}the {\k74}palace.
+Dialogue: 0,0:00:38.25,0:00:39.33,Cap,,0,0,0,,{\k2}{\k17}And {\k17}the {\k71}toilet?
+Dialogue: 0,0:00:39.33,0:00:39.61,Cap,,0,0,0,,{\k2}{\k27}Wait,
+Dialogue: 0,0:00:39.61,0:00:40.86,Cap,,0,0,0,,{\k2}{\k29}it {\k29}gets {\k65}worse.
+Dialogue: 0,0:00:40.86,0:00:42.26,Cap,,0,0,0,,{\k2}{\k21}It {\k21}was {\k41}never {\k56}found.
+Dialogue: 0,0:00:42.26,0:00:43.28,Cap,,0,0,0,,{\k2}{\k51}Prosecutors {\k25}believe {\k13}it {\k11}was
+Dialogue: 0,0:00:43.28,0:00:43.66,Cap,,0,0,0,,{\k2}{\k26}chopped {\k11}up…
+Dialogue: 0,0:00:43.66,0:00:44.92,Cap,,0,0,0,,{\k2}{\k13}and {\k13}sold {\k13}as {\k86}gold.
+Dialogue: 0,0:00:45.18,0:00:45.90,Cap,,0,0,0,,{\k2}{\k36}In {\k34}court,
+Dialogue: 0,0:00:45.90,0:00:48.12,Cap,,0,0,0,,{\k2}{\k86}the {\k65}selfie {\k36}guy {\k34}was
+Dialogue: 0,0:00:48.12,0:00:49.10,Cap,,0,0,0,,{\k2}{\k96}asked:
+Dialogue: 0,0:00:49.10,0:00:50.22,Cap,,0,0,0,,{\k2}{\k19}what {\k19}was {\k19}it {\k52}like?
+Dialogue: 0,0:00:50.22,0:00:51.04,Cap,,0,0,0,,{\k2}{\k27}His {\k53}review?
+Dialogue: 0,0:00:51.04,0:00:51.87,Cap,,0,0,0,,{\k2}{\k81}Splendid.
+Dialogue: 0,0:00:51.87,0:00:53.39,Cap,,0,0,0,,{\k2}{\k27}So {\k27}guard {\k27}your {\k70}bathroom.
+Dialogue: 0,0:00:53.39,0:00:54.45,Cap,,0,0,0,,{\k2}{\k43}Because {\k21}one {\k21}night {\k19}in
+Dialogue: 0,0:00:54.45,0:00:55.63,Cap,,0,0,0,,{\k2}{\k116}England…
