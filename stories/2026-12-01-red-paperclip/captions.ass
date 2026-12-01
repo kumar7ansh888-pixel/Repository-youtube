@@ -1,0 +1,62 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Hook,Bangers,200,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,3,0,1,12,8,8,40,40,190,1
+Style: Cap,Poppins,112,&H0000D4FF,&H00FFFFFF,&H00111111,&H64000000,1,0,0,0,100,100,0,0,1,8,5,2,60,60,470,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.55,Hook,,0,0,0,,{\fscx60\fscy60\t(0,180,\fscx100\fscy100)}{\c&H3AE8FF&}ONE PAPERCLIP\N{\c&H3A48F0&\fs224}= A HOUSE?!
+Dialogue: 0,0:00:00.30,0:00:01.74,Cap,,0,0,0,,{\k2}{\k21}He {\k41}traded {\k21}one {\k60}paperclip…
+Dialogue: 0,0:00:01.74,0:00:02.80,Cap,,0,0,0,,{\k2}{\k21}for {\k21}a {\k62}house.
+Dialogue: 0,0:00:02.80,0:00:03.46,Cap,,0,0,0,,{\k2}{\k22}One {\k43}tiny,
+Dialogue: 0,0:00:03.46,0:00:03.69,Cap,,0,0,0,,{\k2}{\k20}red,
+Dialogue: 0,0:00:03.69,0:00:05.29,Cap,,0,0,0,,{\k2}{\k67}useless {\k91}paperclip.
+Dialogue: 0,0:00:05.29,0:00:06.28,Cap,,0,0,0,,{\k2}{\k20}He {\k40}posted {\k38}online:
+Dialogue: 0,0:00:06.28,0:00:08.02,Cap,,0,0,0,,{\k2}{\k20}Trade {\k20}me {\k59}something {\k74}better.
+Dialogue: 0,0:00:08.02,0:00:09.41,Cap,,0,0,0,,{\k2}{\k39}Someone {\k59}offered {\k20}a {\k18}pen…
+Dialogue: 0,0:00:09.41,0:00:10.81,Cap,,0,0,0,,{\k2}{\k40}shaped {\k20}like {\k20}a {\k60}fish.
+Dialogue: 0,0:00:10.81,0:00:12.04,Cap,,0,0,0,,{\k2}{\k24}The {\k25}pen {\k49}became {\k22}a
+Dialogue: 0,0:00:12.04,0:00:13.40,Cap,,0,0,0,,{\k2}{\k49}handmade {\k85}doorknob.
+Dialogue: 0,0:00:13.40,0:00:14.87,Cap,,0,0,0,,{\k2}{\k25}The {\k49}doorknob {\k49}became {\k22}a
+Dialogue: 0,0:00:14.87,0:00:16.03,Cap,,0,0,0,,{\k2}{\k49}camping {\k65}stove.
+Dialogue: 0,0:00:16.03,0:00:17.06,Cap,,0,0,0,,{\k2}{\k21}The {\k21}stove {\k41}became {\k19}a
+Dialogue: 0,0:00:17.06,0:00:17.88,Cap,,0,0,0,,{\k2}{\k80}generator…
+Dialogue: 0,0:00:17.88,0:00:21.13,Cap,,0,0,0,,{\k2}{\k21}and {\k82}firefighters {\k126}confiscated {\k93}it.
+Dialogue: 0,0:00:21.31,0:00:21.66,Cap,,0,0,0,,{\k2}{\k12}Got {\k12}it {\k10}back…
+Dialogue: 0,0:00:21.66,0:00:22.25,Cap,,0,0,0,,{\k2}{\k24}traded {\k12}it {\k12}for {\k10}a
+Dialogue: 0,0:00:22.25,0:00:22.76,Cap,,0,0,0,,{\k2}{\k49}party:
+Dialogue: 0,0:00:22.76,0:00:24.05,Cap,,0,0,0,,{\k2}{\k32}an {\k65}empty {\k30}keg,
+Dialogue: 0,0:00:24.05,0:00:25.03,Cap,,0,0,0,,{\k2}{\k32}a {\k33}beer {\k30}IOU,
+Dialogue: 0,0:00:25.03,0:00:26.29,Cap,,0,0,0,,{\k2}{\k32}a {\k32}neon {\k59}sign.
+Dialogue: 0,0:00:26.29,0:00:27.77,Cap,,0,0,0,,{\k2}{\k21}A {\k63}comedian {\k42}swapped {\k19}a
+Dialogue: 0,0:00:27.77,0:00:28.40,Cap,,0,0,0,,{\k2}{\k61}snowmobile…
+Dialogue: 0,0:00:28.40,0:00:29.50,Cap,,0,0,0,,{\k2}{\k21}for {\k21}that {\k65}party.
+Dialogue: 0,0:00:29.50,0:00:31.05,Cap,,0,0,0,,{\k2}{\k22}The {\k67}snowmobile {\k44}became {\k20}a
+Dialogue: 0,0:00:31.05,0:00:31.94,Cap,,0,0,0,,{\k2}{\k22}trip {\k22}to {\k22}a {\k20}town
+Dialogue: 0,0:00:31.94,0:00:32.98,Cap,,0,0,0,,{\k2}{\k45}called {\k58}Yahk.
+Dialogue: 0,0:00:32.98,0:00:34.06,Cap,,0,0,0,,{\k2}{\k23}Then {\k23}a {\k59}truck.
+Dialogue: 0,0:00:34.06,0:00:35.66,Cap,,0,0,0,,{\k2}{\k24}Then {\k24}a {\k48}record {\k62}deal.
+Dialogue: 0,0:00:35.66,0:00:36.62,Cap,,0,0,0,,{\k2}{\k24}Then {\k24}a {\k24}year {\k22}of
+Dialogue: 0,0:00:36.62,0:00:37.46,Cap,,0,0,0,,{\k2}{\k24}free {\k58}rent.
+Dialogue: 0,0:00:37.46,0:00:38.53,Cap,,0,0,0,,{\k2}{\k18}Then {\k18}an {\k53}afternoon {\k16}with
+Dialogue: 0,0:00:38.53,0:00:39.61,Cap,,0,0,0,,{\k2}{\k36}Alice {\k71}Cooper.
+Dialogue: 0,0:00:39.61,0:00:39.81,Cap,,0,0,0,,{\k2}{\k18}Then…
+Dialogue: 0,0:00:39.81,0:00:41.02,Cap,,0,0,0,,{\k2}{\k20}it {\k20}gets {\k78}weirder.
+Dialogue: 0,0:00:41.02,0:00:42.58,Cap,,0,0,0,,{\k2}{\k22}He {\k45}traded {\k45}Alice {\k43}Cooper…
+Dialogue: 0,0:00:42.58,0:00:44.22,Cap,,0,0,0,,{\k2}{\k22}for {\k22}a {\k22}snow {\k95}globe.
+Dialogue: 0,0:00:44.46,0:00:46.33,Cap,,0,0,0,,{\k2}{\k29}His {\k29}fans {\k29}were {\k99}furious.
+Dialogue: 0,0:00:46.33,0:00:47.39,Cap,,0,0,0,,{\k2}{\k21}But {\k21}an {\k42}actor {\k19}who
+Dialogue: 0,0:00:47.39,0:00:48.65,Cap,,0,0,0,,{\k2}{\k42}collects {\k21}snow {\k42}globes {\k19}paid
+Dialogue: 0,0:00:48.65,0:00:50.09,Cap,,0,0,0,,{\k2}{\k21}with {\k21}a {\k42}movie {\k58}role.
+Dialogue: 0,0:00:50.09,0:00:51.77,Cap,,0,0,0,,{\k2}{\k24}And {\k24}a {\k48}tiny {\k70}Canadian
+Dialogue: 0,0:00:51.77,0:00:52.97,Cap,,0,0,0,,{\k2}{\k24}town {\k48}traded {\k24}a {\k22}whole
+Dialogue: 0,0:00:52.97,0:00:53.21,Cap,,0,0,0,,{\k2}{\k22}house…
+Dialogue: 0,0:00:53.21,0:00:54.35,Cap,,0,0,0,,{\k2}{\k24}for {\k24}that {\k65}role.
+Dialogue: 0,0:00:54.35,0:00:55.82,Cap,,0,0,0,,{\k2}{\k62}Fourteen {\k83}trades.
+Dialogue: 0,0:00:55.82,0:00:56.84,Cap,,0,0,0,,{\k2}{\k20}And {\k20}it {\k20}all {\k39}started
+Dialogue: 0,0:00:56.84,0:00:57.79,Cap,,0,0,0,,{\k2}{\k93}when…

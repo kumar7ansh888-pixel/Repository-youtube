@@ -1,0 +1,102 @@
+--- engine/render/src/world.js	2026-12-01 11:30:52.011273256 +0530
++++ /home/claude/work/2026-12-01-red-paperclip/render/src/world.js	2026-12-01 10:54:05.572088739 +0530
+@@ -34,6 +34,7 @@
+ export const ZOO = [-11000, 0, 45000];   // 2026 Edinburgh Zoo, Sir Nils Olav (the penguin general): parade path along x (z 2..9, y 0.14), Penguins Rock enclosure behind a low wall z -0.4..0 (gap x -2..2), pool x -14..10 z -18..-6, statue plinth x 7 z 1.2 (top y 1.0), dais x -16..-10 z 9.5..13 (top y 0.45), gate arch at x 40, sandstone houses z -44..-34
+ export const DEX = [-11000, 0, 54000];   // 1790s Newburyport (Lord Timothy Dexter): High Street along x (cobbles z 6..14), yard of 40 statue columns x 24..56 z 17..32, mansion z 34..46, wharf z -14..1 + ship z -19, harbour to -z; ISLAND dock at x 600..820
+ export const BLEN = [-11000, 0, 63000];   // 2019 Blenheim Palace (the gold toilet "America"): Great Court gravel x -32..32 z 0..62, main block z -24..0 with portico (steps top y 0.9), wings x +-32..42, drive + gate piers z 104; LOO bathroom at local x 200 (toilet x 200 z -2.9), COURT room at x -200, workshop at x -120
++export const CLIP = [-11000, 0, 72000];   // 2005-06 one red paperclip: prairie town Main Street along x (road z 6..14), THE HOUSE at the origin (porch z -6..-3.4), fire hall x 14..28 z 17+, box truck on the highway x 200..208 z 3.6..6
+ export const OCEAN = [8000, 0, 0];        // sea starts at x = 8000; New York skyline at x = 12500
+ const RY = 2000;
+ export const ROOM = { office: [0, RY, 0], bank: [200, RY, 0], living: [400, RY, 0], interro: [600, RY, 0], showroom: [800, RY, 0], oval: [1000, RY, 0], motel: [1200, RY, 0] };
+@@ -945,6 +946,91 @@
+       for (let i = 0; i < 6; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(160 + (i % 3) * 60, 90 + (i % 2) * 60, 140); m.translate(sx + 500 + i * 120, -2, sz + 380 + (i % 2) * 80); b.add(m, L("dxIsle" + (i % 2), ["#3a8a3a", "#4a9a40"][i % 2])); }
+       b2.build(R, false, true);
+     }
++    // ---- CLIP (one red paperclip, x -11000 z 72000, beyond the global grass): a summer prairie town (Kipling, Saskatchewan style).
++    //      Prairie grass y 0.10. Main Street along x (asphalt z 6..14 y 0.14) from x -300 east to x +900 (the highway), sidewalks z 3..6 / 14..17 (y 0.17)
++    //      for x -90..90. THE HOUSE at the origin: two storeys x -5..5 z -14..-6 (eaves y 6.2, gable ridge along x to y 8.4), porch x -4..4 z -6..-3.4
++    //      (floor y 0.5, roof y 3.0), path x -0.8..0.8 z -3.4..3, lawn y 0.12 x -10..10 z -18..3, white picket fence z 2.6 (gap x -1..1).
++    //      Garden table x 7 z -1 (top y 0.76). Neighbour bungalows at x -32, -18, 20, 34, 50. South side: general store x -40..-26, cafe x -24..-12,
++    //      red brick FIRE HALL x 14..28 z 17..29 (two garage doors facing -z), post office x 32..44. Red grain elevator x -78 z -36, water tower x 90 z -44.
++    //      Box truck parked on the north shoulder of the highway at x 200..208.4 z 3.6..6. Wheat fields beyond the town.
++    {
++      const [sx, , sz] = CLIP, L = (k, c) => lam(k, () => ({ color: c }));
++      b.add(quadUp(sx - 1500, sx + 1500, sz - 1500, sz + 1500, 0.10, 60), lam("clGrass", () => ({ map: GT.fieldTex("clGrass", "#a6b45a") })));
++      for (const [x0, x1, z0, z1] of [[-400, -100, -400, -60], [110, 600, -500, -70], [-500, -110, 40, 400], [120, 700, 40, 420]]) b.add(quadUp(sx + x0, sx + x1, sz + z0, sz + z1, 0.12, 30), lam("clWheat", () => ({ map: GT.fieldTex("clWheat", "#dcc062") })));
++      b.add(quadUp(sx - 300, sx + 900, sz + 6, sz + 14, 0.14, 40), lam("clRoad", () => ({ map: GT.fieldTex("clRoad", "#5c5a58") })));
++      for (let x = -300; x < 900; x += 6) b.add(boxGeo(sx + x, 0.14, sz + 9.9, sx + x + 3, 0.147, sz + 10.1, 1), L("clDash", "#f0d860"));
++      const walk = lam("clWalk", () => ({ map: GT.fieldTex("clWalk", "#c8c4bc") }));
++      b.add(boxGeo(sx - 90, 0, sz + 3, sx + 90, 0.17, sz + 6, 12), walk); b.add(boxGeo(sx - 90, 0, sz + 14, sx + 90, 0.17, sz + 17, 12), walk);
++      // THE HOUSE
++      const lawn = lam("clLawn", () => ({ map: GT.fieldTex("clLawn", "#7aa84a") }));
++      b.add(quadUp(sx - 10, sx + 10, sz - 18, sz + 2.9, 0.12, 6), lawn);
++      b.add(quadUp(sx - 0.8, sx + 0.8, sz - 3.4, sz + 3, 0.135, 2), L("clPath", "#d8d0c0"));
++      const hw = L("clHouse", "#f2e2a8"), trim = L("clTrim", "#fbf8f0"), roof = L("clRoof", "#b83a2e"), win = L("clWin", "#3a5a78"), door = L("clDoor", "#2f6a4a");
++      b.add(boxGeo(sx - 5, 0, sz - 14, sx + 5, 6.2, sz - 6, 4), hw);
++      { const r = new THREE.CylinderGeometry(5.0, 5.0, 10.8, 3); r.rotateZ(Math.PI / 2); r.rotateX(-Math.PI / 2); r.scale(1, 0.46, 1.0); r.translate(sx, 6.2 + 5.0 * 0.23, sz - 10); b.add(r, roof); }
++      b.add(boxGeo(sx - 5.2, 6.1, sz - 14.2, sx + 5.2, 6.3, sz - 5.8, 2), trim);
++      b.add(boxGeo(sx - 0.6, 0.5, sz - 6.02, sx + 0.6, 2.7, sz - 5.95, 1), door);
++      for (const wx of [-3.6, 2.0]) { b.add(boxGeo(sx + wx, 1.1, sz - 6.03, sx + wx + 1.6, 2.6, sz - 5.95, 1), win); b.add(boxGeo(sx + wx - 0.12, 1.0, sz - 6.06, sx + wx + 1.72, 1.1, sz - 5.9, 1), trim); }
++      for (const wx of [-3.8, -0.6, 2.6]) { b.add(boxGeo(sx + wx, 3.8, sz - 6.03, sx + wx + 1.2, 5.3, sz - 5.95, 1), win); b.add(boxGeo(sx + wx - 0.1, 3.7, sz - 6.06, sx + wx + 1.3, 3.8, sz - 5.9, 1), trim); }
++      for (const wz of [-12.6, -9.0]) for (const s of [-1, 1]) { b.add(boxGeo(sx + s * 5 - 0.04, 1.2, sz + wz, sx + s * 5 + 0.04, 2.6, sz + wz + 1.4, 1), win); b.add(boxGeo(sx + s * 5 - 0.04, 3.8, sz + wz, sx + s * 5 + 0.04, 5.2, sz + wz + 1.4, 1), win); }
++      b.add(boxGeo(sx - 4.2, 0, sz - 6, sx + 4.2, 0.5, sz - 3.4, 2), L("clPorch", "#b8a688")); for (let i = 0; i < 3; i++) b.add(boxGeo(sx - 1, 0, sz - 3.4 + i * 0.25, sx + 1, 0.5 - (i + 1) * 0.16, sz - 3.15 + i * 0.25, 1), L("clStep", "#a89678"));
++      b.add(boxGeo(sx - 4.4, 3.0, sz - 6, sx + 4.4, 3.16, sz - 3.2, 2), roof);
++      for (const px of [-4.0, -1.3, 1.3, 4.0]) b.add(boxGeo(sx + px - 0.09, 0.5, sz - 3.6, sx + px + 0.09, 3.0, sz - 3.42, 1), trim);
++      b.add(boxGeo(sx - 4.0, 1.25, sz - 3.55, sx - 1.3, 1.32, sz - 3.45, 1), trim); b.add(boxGeo(sx + 1.3, 1.25, sz - 3.55, sx + 4.0, 1.32, sz - 3.45, 1), trim);
++      b.add(boxGeo(sx + 2.6, 6.6, sz - 11.2, sx + 3.4, 9.0, sz - 10.4, 1), L("clChim", "#8a3a2a"));
++      // picket fence along z 2.6 (gap x -1..1)
++      const pick = L("clPick", "#fbf8f0");
++      for (const [a, c] of [[-10, -1], [1, 10]]) { b.add(boxGeo(sx + a, 0.45, sz + 2.56, sx + c, 0.53, sz + 2.62, 4), pick); b.add(boxGeo(sx + a, 0.75, sz + 2.56, sx + c, 0.83, sz + 2.62, 4), pick);
++        for (let x = a; x <= c; x += 0.32) b.add(boxGeo(sx + x - 0.04, 0.1, sz + 2.62, sx + x + 0.04, 1.0, sz + 2.68, 1), pick); }
++      // garden table (top y 0.76) + two chairs
++      const tbl = L("clTbl", "#b08050"); b.add(boxGeo(sx + 6.2, 0.70, sz - 1.6, sx + 7.8, 0.76, sz - 0.4, 1), tbl);
++      for (const dx of [6.35, 7.65]) for (const dz of [-1.45, -0.55]) b.add(boxGeo(sx + dx - 0.04, 0.12, sz + dz - 0.04, sx + dx + 0.04, 0.70, sz + dz + 0.04, 1), tbl);
++      // neighbour bungalows north of the street
++      const wallC = ["#9ac0d8", "#e8b8a0", "#c8d8a8", "#e8e0c8", "#d0a8c8"], roofC = ["#4a4a58", "#6a3a2a", "#2f4a6a", "#5a5a3a", "#7a2a2a"];
++      const bung = (x, k) => { const w = 4.5, z0 = -13, z1 = -5; b.add(quadUp(sx + x - 6.4, sx + x + 6.4, sz - 18, sz + 2.9, 0.12, 4), lawn);
++        b.add(boxGeo(sx + x - w, 0, sz + z0, sx + x + w, 3.2, sz + z1, 2), L("clB" + k, wallC[k]));
++        { const r = new THREE.CylinderGeometry(4.6, 4.6, 9.6, 3); r.rotateZ(Math.PI / 2); r.rotateX(-Math.PI / 2); r.scale(1, 0.42, 1.0); r.translate(sx + x, 3.2 + 4.6 * 0.21, sz - 9); b.add(r, L("clBR" + k, roofC[k])); }
++        b.add(boxGeo(sx + x - 0.5, 0, sz + z1 - 0.02, sx + x + 0.5, 2.1, sz + z1 + 0.05, 1), door);
++        for (const wx of [-3.2, 1.6]) b.add(boxGeo(sx + x + wx, 1.0, sz + z1 - 0.02, sx + x + wx + 1.5, 2.2, sz + z1 + 0.05, 1), win); };
++      [-32, -18, 20, 34, 50].forEach((x, k) => bung(x, k));
++      // south side: shops + the red brick fire hall (fronts face -z at z 17)
++      const shop = (x0, x1, h, col, k) => { b.add(boxGeo(sx + x0, 0, sz + 17, sx + x1, h, sz + 29, 3), L("clS" + k, col)); b.add(boxGeo(sx + x0, h, sz + 16.9, sx + x1, h + 1.2, sz + 17.2, 2), L("clS" + k, col));
++        b.add(boxGeo(sx + x0, h + 1.2, sz + 16.8, sx + x1, h + 1.35, sz + 17.3, 2), trim);
++        const w = x1 - x0, dx = sx + x0 + w * 0.5; b.add(boxGeo(dx - 0.6, 0.17, sz + 16.95, dx + 0.6, 2.4, sz + 17.02, 1), L("clSD", "#5a3a22"));
++        for (const wx of [x0 + 0.8, x1 - 0.8 - Math.min(2.6, w * 0.3)]) b.add(boxGeo(sx + wx, 0.8, sz + 16.95, sx + wx + Math.min(2.6, w * 0.3), 2.5, sz + 17.02, 1), win);
++        b.add(boxGeo(sx + x0 + 0.2, 2.75, sz + 14.6, sx + x1 - 0.2, 2.85, sz + 17, 2), L("clAwn" + (k % 3), ["#c8303a", "#3a7a4a", "#2a4a8a"][k % 3])); };
++      shop(-40, -26, 4.4, "#d8a860", 0); shop(-24, -12, 4.0, "#7aa0b8", 1); shop(-10, 8, 4.8, "#e8d8b0", 2); shop(32, 44, 4.2, "#8a5a7a", 3); shop(46, 60, 4.0, "#6a9a6a", 4);
++      { const brick = lam("clBrick", () => ({ map: GT.plasterTex("clBrick", "#a8402e") })), x0 = 14, x1 = 28;
++        b.add(boxGeo(sx + x0, 0, sz + 17, sx + x1, 6.4, sz + 29, 3), brick); b.add(boxGeo(sx + x0 - 0.1, 6.4, sz + 16.9, sx + x1 + 0.1, 6.7, sz + 29.1, 2), trim);
++        for (const gx of [15.2, 21.6]) { b.add(boxGeo(sx + gx, 0.14, sz + 16.94, sx + gx + 5.2, 4.2, sz + 17.0, 1), L("clGarage", "#e8e4dc")); for (let r = 0; r < 6; r++) b.add(boxGeo(sx + gx, 0.5 + r * 0.62, sz + 16.92, sx + gx + 5.2, 0.54 + r * 0.62, sz + 16.95, 1), L("clGarL", "#b8b4ac")); }
++        b.add(boxGeo(sx + x0 + 5, 7.0, sz + 22, sx + x0 + 7, 9.8, sz + 24, 1), brick); }
++      // telephone poles along the south sidewalk, street lamps along the north one
++      const post = L("clPost", "#6a4a2a"), lampM = L("clLamp", "#3a3a40");
++      for (let x = -84; x <= 84; x += 21) { b.add(cyl(0.12, 0.15, 8, 6, sx + x, 4, sz + 16.7), post); b.add(boxGeo(sx + x - 1.2, 7.2, sz + 16.6, sx + x + 1.2, 7.35, sz + 16.8, 1), post); }
++      for (let x = 200; x <= 880; x += 40) { b.add(cyl(0.12, 0.15, 8, 6, sx + x, 4, sz + 16.5), post); b.add(boxGeo(sx + x - 1.2, 7.2, sz + 16.4, sx + x + 1.2, 7.35, sz + 16.6, 1), post); }
++      for (let x = -80; x <= 80; x += 24) if (Math.abs(x) > 12) { b.add(cyl(0.06, 0.08, 4.4, 6, sx + x + 3, 2.2, sz + 3.4), lampM); b.add(boxGeo(sx + x + 2.7, 4.4, sz + 3.1, sx + x + 3.3, 4.6, sz + 3.7, 1), L("clLampH", "#f4ecc8")); }
++      // grain elevator (red, the prairie skyline) + annex, water tower
++      { const red = L("clElev", "#b8382e"), gx = sx - 78, gz = sz - 36;
++        b.add(boxGeo(gx - 5, 0, gz - 5, gx + 5, 22, gz + 5, 3), red);
++        { const r = new THREE.CylinderGeometry(3.6, 3.6, 10.6, 3); r.rotateZ(Math.PI / 2); r.rotateX(-Math.PI / 2); r.scale(1, 0.5, 1.0); r.translate(gx, 22 + 1.8, gz); b.add(r, L("clElevR", "#6a6a72")); }
++        b.add(boxGeo(gx - 2.2, 22, gz - 2.2, gx + 2.2, 28, gz + 2.2, 2), red); b.add(boxGeo(gx - 2.5, 28, gz - 2.5, gx + 2.5, 29, gz + 2.5, 1), L("clElevR", "#6a6a72"));
++        b.add(boxGeo(gx + 5, 0, gz - 4, gx + 14, 9, gz + 4, 2), red); b.add(boxGeo(gx - 5.1, 18.5, gz + 4.9, gx + 5.1, 20.5, gz + 5.15, 1), L("clElevW", "#f4efe4")); }
++      { const wt = L("clTower", "#c8ccd0"), tx = sx + 90, tz = sz - 44; for (const [a, c] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) b.add(cyl(0.15, 0.2, 16, 6, tx + a, 8, tz + c), wt);
++        b.add(cyl(4.2, 4.2, 5, 18, tx, 18.5, tz), wt); { const c = new THREE.ConeGeometry(4.5, 2.2, 18); c.translate(tx, 22.1, tz); b.add(c, L("clTowerR", "#8a9098")); } }
++      // box truck parked on the north shoulder of the highway (cab at +x)
++      { const boxM = L("clTruckBox", "#f2f0ea"), cabM = L("clTruckCab", "#2f6ab0"), tyre = L("clTyre", "#222226"), glass = L("clGlass", "#3a5468"), X = sx + 200, Z = sz + 3.6;
++        b.add(boxGeo(X, 0.9, Z, X + 5.6, 3.5, Z + 2.4, 2), boxM); b.add(boxGeo(X + 5.7, 0.8, Z + 0.1, X + 8.0, 2.8, Z + 2.3, 1), cabM);
++        b.add(boxGeo(X + 7.4, 1.8, Z + 0.05, X + 8.02, 2.6, Z + 2.35, 1), glass); b.add(boxGeo(X + 6.0, 1.8, Z + 0.06, X + 7.2, 2.5, Z + 0.1, 1), glass); b.add(boxGeo(X, 0.5, Z + 0.2, X + 8, 0.9, Z + 2.2, 1), L("clChas", "#3a3a40"));
++        for (const x of [1.0, 4.4, 7.0]) for (const z of [0.05, 2.35]) b.add(cyl(0.45, 0.45, 0.28, 12, X + x, 0.59, Z + z, Math.PI / 2), tyre); }
++      // trees around the town + shelterbelts along the fields
++      const bark = L("clBark", "#5a4232"), leaf = [L("clLeaf0", "#5a8a3a"), L("clLeaf1", "#6e9a42"), L("clLeaf2", "#4a7a34")];
++      const tree = (x, z, s, k) => { b.add(cyl(0.25 * s, 0.38 * s, 3.0 * s, 7, sx + x, 1.5 * s, sz + z), bark);
++        for (let q = 0; q < 5; q++) { const c = new THREE.IcosahedronGeometry(1.7 * s, 1); c.scale(1.2, 0.9, 1.2); c.translate(sx + x + Math.cos(q * 1.9 + k) * 1.4 * s, (3.7 + (q % 3) * 0.7) * s, sz + z + Math.sin(q * 1.9 + k) * 1.2 * s); b.add(c, leaf[(k + q) % 3]); } };
++      for (const [x, z, s] of [[-8.5, -16, 1.2], [8.5, -17, 1.1], [-25, -16, 1.0], [27, -15, 1.1], [42, -16, 1.0], [-40, -12, 1.2], [58, -12, 1.0], [-10.5, 1.5, 0.8]]) tree(x, z, s, Math.floor(hh(x, 5) * 3));
++      for (let x = -260; x < 880; x += 9) { tree(x, -58 - hh(x, 2) * 4, 0.9 + hh(x, 3) * 0.4, Math.floor(hh(x, 4) * 3)); if (x > 120 || x < -110) tree(x, 34 + hh(x, 6) * 4, 0.9 + hh(x, 7) * 0.4, Math.floor(hh(x, 8) * 3)); }
++      // low far hills (prairie)
++      for (let i = 0; i < 12; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); const a = (i / 12) * Math.PI * 2; m.scale(420 + (i % 3) * 90, 40 + (i % 4) * 16, 300); m.translate(sx + 300 + Math.cos(a) * 1300, -2, sz + Math.sin(a) * 1100); b.add(m, L("clHill" + (i % 3), ["#9aaa5a", "#b8b064", "#8a9a52"][i % 3])); }
++    }
+     // ---- BLEN (gold toilet "America", x -11000 z 63000, beyond the global grass): an English baroque palace + its Great Court.
+     //      Grass y 0.10. Great Court gravel x -32..32 z 0..62 (y 0.12); drive x -5..5 z 62..140 (y 0.12); gate piers at x +-6.5 z 104
+     //      (gate leaves are story cards), iron railings z 104 x +-7..+-60. Main block x -32..32 z -24..0 (h 16), portico steps x -12..12 z 0..3.4
