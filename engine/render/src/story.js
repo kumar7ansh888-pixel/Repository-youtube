@@ -1,12 +1,11 @@
-// Shot plan for "He Traded a Paperclip for a House" (vertical 1080x1920), timed to voice/words.json. Captions are burned later.
-// Facts (SCRIPT.md sources: Wikipedia "One red paperclip", My Modern Met 2024): Kyle MacDonald, July 2005 - July 2006, 14 online trades:
-// red paperclip -> fish-shaped pen -> hand-sculpted doorknob -> Coleman camp stove -> Honda generator (NYFD confiscated it first) -> "instant party"
-// (empty keg, IOU for beer, neon Budweiser sign) -> Ski-Doo snowmobile (comedian Michel Barrette) -> trip to Yahk, BC -> box truck -> recording contract
-// -> a year of rent in Phoenix -> an afternoon with Alice Cooper -> a motorized KISS snow globe (fans complained) -> a role in "Donna on Demand"
-// (Corbin Bernsen collects snow globes) -> a two-storey house at 503 Main Street, Kipling, Saskatchewan (offered by the town for the role).
-// Every main location is the real 3D CLIP prairie-town set in world.js (Main Street, the house, fire hall, highway + box truck, grain elevator).
-import * as K from "./draw_clip.js";
-import { CLIP } from "./world.js";
+// Shot plan for "This Sheep Hid 6 Years to Dodge a Haircut" (vertical 1080x1920), timed to voice/words.json. Captions are burned later.
+// Facts (SCRIPT.md sources: Wikipedia "Shrek (sheep)", NBC News 2004, CBS News 2011, Amusing Planet 2014): a merino on Bendigo Station, Otago,
+// hid (apparently in caves) for about six years, caught in 2004 barely recognisable as a sheep; 27 kg of wool, enough for 20 large men's suits;
+// shorn live on national TV; fleece auctioned for children's charities; met Prime Minister Helen Clark at parliament; books about him;
+// shorn again on an iceberg off Dunedin about two and a half years later (2006).
+// Every main location is the real 3D SHREK set in world.js (cave outcrop, farm + woolshed + stage + screen, the Beehive, the iceberg at sea).
+import * as K from "./draw_shrek.js";
+import { SHREK } from "./world.js";
 import { INK } from "../lib/toon.js";
 
 export const FPS = 30;
@@ -71,7 +70,6 @@ const XL = {
   hold: (draw, cw, ch, side = "r", s = 1, dx = 0, dy = 0) => (p) => { const H = p.hands; if (!H || !H[side]) return; const c = document.createElement("canvas"); c.width = cw; c.height = ch; draw(c.getContext("2d")); const w = 150 * s, h = w * ch / cw; p.g.drawImage(c, H[side][0] - w / 2 + dx, H[side][1] - h / 2 + dy, w, h); },
 };
 
-
 function buildShots() {
   const T = (p, a) => P(p, a);
   const S = (p, a) => P(p, a) - 0.1;
@@ -84,297 +82,280 @@ function buildShots() {
     return { p: Af,
       fx: (out, key, draw, x, y, z, w, h, o = {}) => { const [X, Y, Z] = Af(x, y, z); if (o.bb && CAM) { const dx = CAM.pos[0] - X, dz = CAM.pos[2] - Z, n = Math.hypot(dx, dz) || 1; o = { ...o, normal: [dx / n, 0, dz / n] }; } fxCard(out, key, draw, X, Y, Z, w, h, o); },
       ppl: (out, i, o, x, z, opt = {}, y = 0) => { const [X, Y, Z] = Af(x, y, z); out.places.push(pl(i, o, X, Y, Z, opt)); } }; };
-  const A = at(CLIP);
-  const G = 0.12;
+  const A = at(SHREK);
+  const G = 0.10, YD = 0.135, LW = 0.12, ST = 0.5, PV = 0.12, IC = 4.0;
+  const TB = [46.2, 0.8, 4.0], CV = [-25, 0, -23.9], PX = 400, IB = [0, 0, 3200];
   const mk = (out, s, x, y, z, u, size = 0.4, col) => { if (u <= 0) return; const k = smooth(u * 4); A.fx(out, "mark" + s + (col || ""), (p) => DR.mark(p, s, col), x, y, z, size * k, size * k, { cw: 256, ch: 256, kind: "basic", bb: true }); };
   const wd = (out, s, col, x, y, z, u, w = 1.0) => { if (u <= 0 || u > 1.6) return; const k = Math.round(Math.min(1, u) * 6); A.fx(out, "word" + s + k, (p) => DR.word(p, s, col, k / 6), x, y, z, w, w / 2, { cw: 512, ch: 256, kind: "basic", bb: true }); };
   const bd = (out, key, n, label, col, x, y, z, u, w = 1.6) => { if (u <= 0) return; const k = Math.round(smooth(u * 3) * 8) / 8; A.fx(out, key + k, (p) => DR.numBoard(p, n, label, col), x, y + (1 - k) * 0.15, z, w * (0.6 + 0.4 * k), w * 0.5 * (0.6 + 0.4 * k), { cw: 1024, ch: 512, kind: "basic", bb: true }); };
   const lab = (out, s, col, x, y, z, u, w = 1.0) => { if (u <= 0) return; const k = Math.round(smooth(u * 4) * 8) / 8; A.fx(out, "lab" + s + k, (p) => DR.label(p, s, col), x, y, z, w * k, w / 3 * k, { cw: 768, ch: 256, kind: "basic", bb: true }); };
-  const bub = (out, key, s, col, x, y, z, u, w = 1.0) => { if (u <= 0) return; const k = Math.round(smooth(u * 4) * 8) / 8; A.fx(out, key + s + k, (p) => drawBubble(p.g, s, col), x, y, z, w * k, w * 0.5 * k, { cw: 768, ch: 384, kind: "basic", bb: true }); };
   const sparkle = (out, t, x, y, z, s = 0.25, n = 3) => { for (let i = 0; i < n; i++) { const ph = (t * 2.2 + i / n) % 1, k = Math.sin(ph * Math.PI); if (k > 0.05) A.fx(out, "spark", (p) => DR.spark(p), x + Math.cos(i * 2.1) * s * 1.6, y + Math.sin(i * 2.7) * s * 1.2, z + 0.05, s * k, s * k, { cw: 256, ch: 256, kind: "basic", rot: t * 2, bb: true }); } };
-  const tears = (out, t, x, y, z, n = 2) => { for (let i = 0; i < n; i++) { const ph = (t * 1.8 + i / n) % 1; A.fx(out, "sweat", (p) => DR.sweat(p), x + (i ? 0.09 : -0.09), y - ph * 0.3, z + 0.05, 0.07, 0.07, { cw: 128, ch: 128, kind: "basic", bb: true }); } };
-  const sweat = (out, t, x, y, z, n = 3) => { for (let i = 0; i < n; i++) { const ph = (t * 1.6 + i / n) % 1; A.fx(out, "sweat", (p) => DR.sweat(p), x + (i - 1) * 0.16 + ph * 0.05 * (i - 1), y - ph * 0.25, z, 0.08, 0.08, { cw: 128, ch: 128, kind: "basic", bb: true }); } };
   const confetti = (out, t, x, y, z, w = 4, h = 5) => { const k = Math.floor(t * 12) % 24; A.fx(out, "conf" + k, (p) => DR.confetti(p, k), x, y, z, w, h, { cw: 512, ch: 640, kind: "basic", bb: true }); };
   const coins = (out, t, x, y, z, n = 10, spread = 1.4, h = 2.2) => { for (let i = 0; i < n; i++) { const ph = (t * 0.9 + hh(i, 7)) % 1; A.fx(out, "coin", (p) => K.drawCoin(p.g), x + (hh(i, 3) - 0.5) * spread, y + h * (1 - ph), z + (hh(i, 4) - 0.5) * 0.4, 0.16, 0.16, { cw: 256, ch: 256, kind: "basic", bb: true, rot: t * 6 + i }); } };
+  const flashes = (out, t, x, y, z, n = 4, sp = 3) => { for (let i = 0; i < n; i++) { const on = Math.floor(t * 9 + i * 3.7) % 4 === 0; if (on) A.fx(out, "flash", (p) => K.drawFlash(p.g), x + (hh(i, 1) - 0.5) * sp, y + hh(i, 2) * 1.2, z + (hh(i, 3) - 0.5) * 1.5, 0.9, 0.9, { cw: 256, ch: 256, kind: "basic", bb: true }); } };
   const who = (out, id, o, x, z, opt = {}, y = G) => A.ppl(out, id, { ...o, xk: opt.xk || "" }, x, z, { keep: true, expr: opt.expr ?? "neutral", arms: opt.arms, headTilt: opt.headTilt ?? 0, tilt: opt.tilt ?? 0, extra: opt.extra, extraSide: opt.extraSide, view: opt.view, dir: opt.dir, mode: opt.mode ?? "stand", phase: opt.phase, stride: opt.stride, backView: opt.back, scale: opt.s ?? 1 }, y);
   const walker = (out, id, o, x, z, t, dir, opt = {}, y = G) => who(out, id, o, x, z, { mode: "march", stride: 1.0, phase: (t * 1.8 + id * 0.37) % 1, dir, ...opt }, y);
   const SKIN = ["#f2d2b6", "#e8b894", "#ecd0b6", "#f4d6bc", "#e0b08a", "#c99067"];
   const HAIR = ["#c89a4a", "#2a201a", "#8a5a32", "#3a2a1a", "#e8d08a", "#6a3a1a"];
-  const GR = 0.12, SW = 0.17, RD = 0.14, TB = [7, 0.76, -1];
-  const day = (o = {}) => ({ light: "day", sunAz: 200, sunEl: 50, fogFar: 2500, ...o });
-  const nite = (o = {}) => ({ light: "night", sunAz: 140, sunEl: 40, fogFar: 1800, ...o });
-  const indoor = (o = {}) => ({ light: "day", sunAz: 160, sunEl: 62, fogFar: 2500, shadowR: 8, ...o });
+  const day = (o = {}) => ({ light: "day", sunAz: 210, sunEl: 48, fogFar: 2600, ...o });
   const tc = (p0, l0, p1, l1, fov = 50, dur = 2.0) => push(A.p(...p0), A.p(...l0), A.p(...p1), A.p(...l1), fov, dur);
-  const lin = (p0, v, l0, fov = 50, vl = v) => (l) => ({ pos: A.p(p0[0] + v[0] * l, p0[1] + v[1] * l, p0[2] + v[2] * l), look: A.p(l0[0] + vl[0] * l, l0[1] + vl[1] * l, l0[2] + vl[2] * l), fov, roll: 0 });
   const orbit = (c, r, y, a0, da, ly, fov = 50) => (l) => { const a = a0 + da * l; return { pos: A.p(c[0] + Math.sin(a) * r, y, c[2] + Math.cos(a) * r), look: A.p(c[0], ly, c[2]), fov, roll: 0 }; };
-  const topd = (C, h0, dh, r0, dr) => (l) => ({ pos: A.p(C[0], C[1] + h0 - l * dh, C[2] + 0.3), look: A.p(C[0], C[1], C[2]), fov: 50, roll: r0 + l * dr });
-  const q8 = (x) => Math.round((((x % 1) + 1) % 1) * 8) / 8;
   // people
-  const KYLE = { jacket: "#e0262e", pants: "#2a3a5a", boots: INK, hat: "hair", hair: "#5a3a22", skin: "#f2d2b6", build: "adult" };
+  const SHEARER = { jacket: "#1c3a5a", pants: "#2a2a30", boots: INK, hat: "hair", hair: "#3a2a1a", skin: "#e8b894", build: "adult" };
+  const FARMER = { jacket: "#6a5a3a", pants: "#3a3a48", boots: INK, hat: "fedora", cap: "#5a4a32", hair: "#8a8a8a", skin: "#f2d2b6", moustache: "#8a8a8a", build: "stout" };
+  const PM = { jacket: "#1c2a4a", pants: "#1c2a4a", boots: INK, hat: "hair", hair: "#5a3a22", skin: "#f2d2b6", dress: "#1c2a4a", build: "adult" };
+  const MP = (v) => ({ jacket: ["#2a2a36", "#3a3a48", "#4a3a2a"][v % 3], pants: "#2a2a30", boots: INK, hat: "hair", hair: HAIR[v % 6], skin: SKIN[v % 6], build: v % 2 ? "stout" : "adult" });
+  const AUC = { jacket: "#7a2a2a", pants: "#2a2a30", boots: INK, hat: "hair", hair: "#e8e8e8", skin: "#f4d6bc", moustache: "#e8e8e8", build: "stout" };
   const FOLK = (v) => v % 3 === 1 ? { jacket: ["#c8503a", "#6a9a4a", "#5a8fc2"][v % 3], pants: "#3a3a48", boots: INK, hat: "hair", dress: ["#d9a441", "#c25a7a", "#5a8fc2", "#6a9a4a"][v % 4], hair: HAIR[v % 6], skin: SKIN[v % 6], build: "adult" }
     : { jacket: ["#3a5a8a", "#7a3a2a", "#2f5a46", "#8a6a3a", "#4a4a6a"][v % 5], pants: ["#e8dcc0", "#3a3a48", "#5a4a3a"][v % 3], boots: INK, hat: v % 4 === 0 ? "cap" : "hair", cap: "#3a5a8a", hair: HAIR[v % 6], skin: SKIN[v % 6], build: "adult" };
-  const FIRE = (v) => ({ jacket: "#2a2a30", pants: "#2a2a30", boots: INK, hat: "helmet", cap: "#d8282e", hair: HAIR[v % 6], skin: SKIN[(v + 1) % 6], belt: "#f2d23a", build: v ? "adult" : "stout" });
-  const COMIC = { jacket: "#e89a2a", pants: "#7a3aa0", boots: INK, hat: "hair", hair: "#2a201a", skin: "#ecd0b6", moustache: "#2a201a", build: "stout" };
-  const ACTOR = { jacket: "#1d1b24", pants: "#1d1b24", boots: INK, hat: "hair", hair: "#9a9aa0", skin: "#f2d2b6", build: "adult" };
-  const FAN = { jacket: "#1d1b24", pants: "#3a3a48", boots: INK, hat: "hair", hair: "#1a1a1e", skin: "#e8b894", build: "adult" };
-  // camera-facing offset: move a point d metres toward the camera (keeps held items in front of the body card)
-  const tow = (x, z, d) => { if (!CAM) return [x, z]; const dx = CAM.pos[0] - (CLIP[0] + x), dz = CAM.pos[2] - (CLIP[2] + z), n = Math.hypot(dx, dz) || 1; return [x + dx / n * d, z + dz / n * d]; };
+  const tow = (x, z, d) => { if (!CAM) return [x, z]; const dx = CAM.pos[0] - (SHREK[0] + x), dz = CAM.pos[2] - (SHREK[2] + z), n = Math.hypot(dx, dz) || 1; return [x + dx / n * d, z + dz / n * d]; };
   const item = (out, key, draw, cw, ch, x, y, z, w, o = {}) => { const [X, Z] = tow(x, z, o.d ?? 0.18); A.fx(out, key, draw, X, y, Z, w, w * ch / cw, { cw, ch, kind: "lit", bb: true, ...o }); };
-  const clip = (out, x, y, z, w, o = {}) => item(out, "clip" + (o.shine ? "s" : ""), (p) => K.drawClip(p.g, o), 512, 256, x, y, z, w, o);
-  const fish = (out, t, x, y, z, w = 0.5) => { const k = Math.round(Math.sin(t * 9) * 4) / 4; item(out, "fish" + k, (p) => K.drawFishPen(p.g, { flop: k }), 512, 256, x, y, z, w); };
-  const knob = (out, x, y, z, w = 0.4, o = {}) => item(out, "knob", (p) => K.drawKnob(p.g), 384, 384, x, y, z, w, o);
-  const stove = (out, t, x, y, z, w = 0.8, o = {}) => { const k = Math.floor(t * 12) % 12; item(out, "stove" + k, (p) => K.drawStove(p.g, k), 512, 384, x, y, z, w, o); };
-  const gen = (out, t, x, y, z, w = 0.9, o = {}) => { const k = Math.floor(t * 14) % 10; item(out, "gen" + k, (p) => K.drawGen(p.g, k), 512, 384, x, y, z, w, o); };
-  const keg = (out, x, y, z, w = 0.55, o = {}) => item(out, "keg", (p) => K.drawKeg(p.g), 384, 512, x, y, z, w, o);
-  const iou = (out, x, y, z, w = 0.6, o = {}) => item(out, "iou", (p) => K.drawIOU(p.g), 512, 384, x, y, z, w, o);
-  const neon = (out, on, x, y, z, w = 1.4, o = {}) => item(out, "neon" + (on > 0.5 ? 1 : 0), (p) => K.drawNeon(p.g, on > 0.5 ? 1 : 0.1), 768, 384, x, y, z, w, o);
-  const sled = (out, x, y, z, w = 2.2, o = {}) => item(out, "sled" + (o.dust ? "d" : "") + (o.flip ? "f" : ""), (p) => { K.drawSled(p.g, o); if (o.flip) { const c = document.createElement("canvas"); c.width = 768; c.height = 384; c.getContext("2d").drawImage(p.g.canvas, 0, 0); p.g.clearRect(0, 0, 768, 384); p.g.save(); p.g.scale(-1, 1); p.g.drawImage(c, -768, 0); p.g.restore(); } }, 768, 384, x, y, z, w, o);
-  const record = (out, t, x, y, z, w = 0.8) => { const k = Math.floor(t * 10) % 12; item(out, "rec" + k, (p) => K.drawRecord(p.g, k * 0.52), 512, 512, x, y, z, w); };
-  const key = (out, x, y, z, w = 0.9, o = {}) => item(out, "key", (p) => K.drawKey(p.g), 512, 512, x, y, z, w, o);
-  const pass = (out, x, y, z, w = 0.5, o = {}) => item(out, "pass", (p) => K.drawPass(p.g), 512, 768, x, y, z, w, o);
-  const globe = (out, t, x, y, z, w = 0.5, o = {}) => { const k = Math.floor(t * 12) % 36; item(out, "glb" + k, (p) => K.drawGlobe(p.g, k), 512, 640, x, y, z, w, o); };
-  const clapper = (out, open, x, y, z, w = 0.6) => { const k = Math.round(clamp01(open) * 4) / 4; item(out, "clap" + k, (p) => K.drawClapper(p.g, k), 512, 512, x, y, z, w); };
-  const swap = (out, t, x, y, z, w = 0.8) => { const k = Math.floor(t * 10) % 16; item(out, "swap" + k, (p) => K.drawSwap(p.g, k * 0.39), 512, 512, x, y, z, w, { kind: "basic", d: 0.3 }); };
-  const note = (out, t, x, y, z, n = 4) => { for (let i = 0; i < n; i++) { const ph = (t * 0.8 + i / n) % 1; item(out, "note" + (i % 2), (p) => K.drawNote(p.g, i % 2 ? "#ff4aa0" : "#ffd23a"), 256, 256, x + Math.sin(i * 2.4 + ph * 3) * 0.6, y + ph * 1.2, z, 0.28 * Math.sin(ph * Math.PI), { kind: "basic", d: 0.3 }); } };
-  const picket = (out, s, col, x, y, z, w = 0.6) => item(out, "pk" + s, (p) => K.drawPicket(p.g, s, col), 512, 640, x, y, z, w, { d: 0.12 });
-  const beam = (out, x, y, z, rot, col) => A.fx(out, "beam" + (col || ""), (p) => K.drawBeam(p.g, col), x, y, z, 1.6, 4.6, { cw: 256, ch: 768, kind: "soft", bb: true, rot });
-  const stamp = (out, s, col, x, y, z, u, w = 1.4) => { if (u <= 0) return; const k = Math.round(Math.max(1, 2.2 - u * 4) * 8) / 8; item(out, "stp" + s + k, (p) => K.drawStamp(p.g, s, col), 768, 256, x, y, z, w * k, { kind: "basic", d: 0.4 }); };
-  const truckCard = (out, t, x, y, z, w = 5.2, nrm = [0, 0, 1]) => { const k = Math.floor(t * 6) % 2; A.fx(out, "ftr" + k, (p) => K.drawFireTruck(p.g, k / 6 + 0.01), x, y, z, w, w / 2, { cw: 1024, ch: 512, kind: "lit", normal: nrm }); };
-  const laptop = (out, n, t, x, y, z, w = 0.7, o = {}) => { const k = Math.floor(t * 2) % 2; A.fx(out, "lap" + n + "_" + k, (p) => K.drawLaptop(p.g, n, k / 2), x, y, z, w, w * 0.625, { cw: 1024, ch: 640, kind: "lit", ...o }); };
-  const bow = (out, x, y, z, w = 3.0, o = {}) => A.fx(out, "bow", (p) => K.drawBow(p.g), x, y, z, w, w * 2 / 3, { cw: 768, ch: 512, kind: "lit", ...o });
-  const leaf = (out, t, x, y, z, n = 8, sp = 4, h = 4) => { for (let i = 0; i < n; i++) { const ph = (t * 0.5 + hh(i, 9)) % 1; A.fx(out, "leaf", (p) => K.drawLeaf(p.g), x + (hh(i, 3) - 0.5) * sp, y + h * (1 - ph), z + (hh(i, 4) - 0.5) * 1.5, 0.3, 0.3, { cw: 256, ch: 256, kind: "basic", bb: true, rot: t * 3 + i }); } };
-  // held-item helpers on the rig (sit exactly in the hand)
-  const hClip = XL.hold((g) => K.drawClip(g, { shine: true }), 512, 256, "r", 2.6, 0, -10);
-  const hClipS = XL.hold((g) => K.drawClip(g, {}), 512, 256, "r", 0.5, 0, 0);
+  // the sheep card (768 x 640, hooves at 620/640): x, z = where it stands, y = ground
+  const sheep = (out, x, z, o = {}, y = G, w = 2.4) => { const h = w * 640 / 768, wl = Math.round((o.wool ?? 1) * 20) / 20, k = o.k == null || o.k < 0 ? -1 : Math.floor((((o.k % 1) + 1) % 1) * 8) / 8;
+    const key = "sh" + wl + (o.face || "n") + k + (o.flip ? "f" : "") + (o.dirt ? "d" : "") + (o.peek ? "p" : "") + (o.jacket ? "j" : "");
+    const [X, Z] = tow(x, z, o.d ?? 0); A.fx(out, key, (p) => K.drawSheep(p.g, { ...o, wool: wl, k }), X, y + h * (0.5 - 20 / 640) + (o.hop ?? 0), Z, w, h, { cw: 768, ch: 640, kind: o.peek ? "basic" : "lit", bb: true, rot: o.rot }); };
+  const clip = (out, t, x, y, z, w = 0.5, o = {}) => { const k = Math.floor(t * 20) % 2; item(out, "clp" + k + (o.flip ? "f" : ""), (p) => { K.drawClippers(p.g, k); if (o.flip) { const c = document.createElement("canvas"); c.width = 512; c.height = 256; c.getContext("2d").drawImage(p.g.canvas, 0, 0); p.g.clearRect(0, 0, 512, 256); p.g.save(); p.g.scale(-1, 1); p.g.drawImage(c, -512, 0); p.g.restore(); } }, 512, 256, x, y, z, w, o); };
+  const tufts = (out, t, x, y, z, n = 8, sp = 1.6, h = 1.6, s = 0.32) => { for (let i = 0; i < n; i++) { const ph = (t * 0.9 + hh(i, 5)) % 1; A.fx(out, "tuft" + (i % 4), (p) => K.drawTuft(p.g, i % 4), x + (hh(i, 3) - 0.5) * sp + Math.sin(ph * 6 + i) * 0.2, y + h * ph, z + (hh(i, 4) - 0.5) * sp * 0.6, s, s, { cw: 256, ch: 256, kind: "lit", bb: true, rot: t * 2 + i }); } };
+  const pile = (out, x, y, z, u, w = 1.6) => { if (u <= 0) return; const k = Math.round(clamp01(u) * 8) / 8; for (let i = 0; i < 3; i++) A.fx(out, "tuft" + i, (p) => K.drawTuft(p.g, i), x + (i - 1) * w * 0.3, y + w * 0.2 * k + (i === 1 ? w * 0.12 * k : 0), z + i * 0.02, w * 0.6 * (0.4 + 0.6 * k), w * 0.6 * (0.4 + 0.6 * k), { cw: 256, ch: 256, kind: "lit", bb: true }); };
+  const sign = (out, key, a, b, col, bg, x, y, z, w, nrm) => A.fx(out, key, (p) => K.drawSign(p.g, a, b, col, bg), x, y, z, w, w * 2 / 3, { cw: 768, ch: 512, kind: "lit", normal: nrm });
+  const shiver = (out, t, x, y, z, s = 0.5) => { const k = Math.floor(t * 16) % 2; for (const sd of [-1, 1]) A.fx(out, "shv" + k, (p) => K.drawShiver(p.g, k), x + sd * s * 1.3, y, z, s, s, { cw: 256, ch: 256, kind: "basic", bb: true }); };
+  const gull = (out, t, x, y, z, i = 0, w = 0.9) => { const k = Math.floor((t * 3 + i * 0.3) * 8) % 8; A.fx(out, "gull" + k, (p) => K.drawGull(p.g, k / 8), x, y, z, w, w * 0.75, { cw: 256, ch: 192, kind: "lit", bb: true }); };
+  const screen = (out, t, wl, x, y, z, w = 12) => { const k = Math.floor(t * 8) % 16; A.fx(out, "scr" + Math.round(wl * 10) + "_" + k, (p) => K.drawScreen(p.g, wl, k), x, y, z, w, w * 576 / 1024, { cw: 1024, ch: 576, kind: "basic", normal: [0, 0, 1] }); };
+  const cam = (out, x, z, yaw = 0, s = 1) => out.veh.push({ type: "camera", x: SHREK[0] + x, y: 0, z: SHREK[2] + z, yaw, s });
   const H = (draw, cw, ch, s = 1, side = "r", dx = 0, dy = 0) => XL.hold(draw, cw, ch, side, s, dx, dy);
-  const day2 = (o = {}) => day({ sunAz: 210, sunEl: 48, ...o });
+  const hClip = H((g) => K.drawClippers(g, 0), 512, 256, 1.3, "r", 30, 0);
+  const hGavel = H((g) => K.drawGavel(g), 512, 384, 1.1, "r", -10, -30);
+  const hPad = (n) => H((g) => K.drawPaddle(g, n), 256, 384, 0.7, "r", 0, -40);
 
-  // ---------------- 1 He traded one paperclip…: hook, low camera running backwards up the path ahead of Kyle, who marches out of THE HOUSE holding a giant red paperclip overhead
-  const heroStage = (t, out, l) => { const z = -2.2 + 1.1 * l;
-    who(out, 1, KYLE, 0, z, { mode: "march", stride: 1.2, phase: (t * 2.2) % 1, expr: "grin", arms: { l: ["out", 1], r: ["up", 1] } }, GR);
-    clip(out, 0.38, 2.25 + Math.abs(Math.sin(t * 4.4)) * 0.06, z, 1.15, { shine: true, rot: Math.sin(t * 4.4) * 0.12, d: 0.25 }); sparkle(out, t, 0.4, 2.3, z + 0.3, 0.3, 4); };
-  shot({ at: 0, ...day2(), cam: (l) => ({ pos: A.p(0.9 - 0.3 * l, 0.55, 2.6 + 1.1 * l), look: A.p(0, 1.6, -4 + 1.1 * l), fov: 54, roll: 0.03 * Math.sin(l * 3) }), cInf: 0.6, focus: A.p(0, 1.4, -1), shadowR: 18,
-    stage(t, out) { heroStage(t, out, t); } });
-  kick1(T("paperclip"));
-  // 2 …for a house.: drone crane up + back: Kyle on the lawn, arms up, the whole two-storey house revealed, confetti
-  const t2 = S("for a house");
-  shot({ at: t2, ...day2(), cam: tc([3, 1.6, 6.5], [0, 2.6, -6], [5, 7.5, 14], [0, 4, -8], 52, 1.1), cInf: 0.4, focus: A.p(0, 3, -8), shadowR: 30, stage(t, out) {
-      who(out, 1, KYLE, 0, 0.2, { expr: "laugh", arms: { l: ["up", 1], r: ["up", 1] }, s: 1 }, GR); clip(out, 0.4, 2.3, 0.2, 1.0, { shine: true, d: 0.25 });
-      confetti(out, t, 0, 3.5, -1, 9, 9); wd(out, "A HOUSE!", "#e0262e", 0, 8.6, -4, (t - T("house")) * 3, 4.2); } });
-  kick1(T("house"));
-  // 3 One tiny…: ground-level macro on the garden table: the paperclip lying on the wood, the camera slides in low across the tabletop
-  const t3 = S("One tiny");
-  shot({ at: t3, ...day2(), cam: tc([TB[0] + 0.45, TB[1] + 0.2, TB[2] + 0.6], [TB[0], TB[1] + 0.02, TB[2] + 0.1], [TB[0] + 0.22, TB[1] + 0.13, TB[2] + 0.38], [TB[0], TB[1] + 0.02, TB[2] + 0.1], 40, 0.9), cInf: 1.2, focus: A.p(TB[0], TB[1], TB[2]), near: 0.03, shadowR: 6, stage(t, out) {
-      A.fx(out, "clipF", (p) => K.drawClip(p.g, {}), TB[0], TB[1] + 0.012, TB[2] + 0.1, 0.2, 0.1, { cw: 512, ch: 256, kind: "lit", flat: true, rot: 0.3 });
-      mk(out, "TINY", TB[0] - 0.02, TB[1] + 0.12, TB[2] + 0.02, (t - T("tiny")) * 3, 0.13, "#ffd23a"); } });
-  // 4 …red, useless paperclip.: top-down spiral onto the table: the paperclip spins, a tag pops: WORTH: NOTHING
-  const t4 = S("red useless");
-  shot({ at: t4, ...day2(), cam: (l) => ({ pos: A.p(TB[0], TB[1] + 0.9 - l * 0.25, TB[2] + 0.05), look: A.p(TB[0], TB[1], TB[2]), fov: 44, roll: l * 0.9 }), cInf: 1.0, focus: A.p(TB[0], TB[1], TB[2]), shadowR: 6, stage(t, out) {
-      A.fx(out, "clipF", (p) => K.drawClip(p.g, {}), TB[0], TB[1] + 0.012, TB[2], 0.18, 0.09, { cw: 512, ch: 256, kind: "lit", flat: true, rot: 0.3 + (t - t4) * 2.4 });
-      A.fx(out, "tag0", (p) => DR.label(p, "WORTH: NOTHING", "#5a5e66"), TB[0] + 0.02, TB[1] + 0.02, TB[2] + 0.11, 0.3 * clamp01((t - T("useless")) * 4), 0.12 * clamp01((t - T("useless")) * 4), { cw: 768, ch: 256, kind: "basic", flat: true, rot: -0.1 + (t - t4) * 0.0 }); } });
-  kick1(T("useless") + 0.05);
-  // 5 He posted online…: orbit around Kyle at the garden table typing on a laptop, the street behind
-  const t5 = S("He posted");
-  shot({ at: t5, ...day2(), cam: orbit([TB[0], 0, TB[2]], 2.4, 1.3, 0.7, -0.45, 1.0, 46), cInf: 0.8, focus: A.p(TB[0], 1.0, TB[2]), shadowR: 10, stage(t, out) {
-      who(out, 1, KYLE, TB[0], TB[2] - 0.9, { expr: "sly", arms: { l: ["feed", 1], r: ["feed", 1] }, headTilt: Math.sin(t * 6) * 3 }, GR);
-      A.fx(out, "lapB", (p) => { const g = p.g; g.clearRect(0, 0, 512, 320); R(g, 10, 10, 492, 300, 20, "#2a2a30", 8); R(g, 30, 30, 452, 260, 6, "#9ac8f0", 0); }, TB[0], TB[1] + 0.17, TB[2] - 0.3, 0.42, 0.26, { cw: 512, ch: 320, kind: "lit", normal: [0, 0.3, -1] });
-      A.fx(out, "clipF", (p) => K.drawClip(p.g, {}), TB[0] + 0.3, TB[1] + 0.012, TB[2] + 0.1, 0.12, 0.06, { cw: 512, ch: 256, kind: "lit", flat: true, rot: 0.3 }); } });
-  // 6 "Trade me something better.": push into the laptop screen as the words type out, the POST button flashes
-  const t6 = S("Trade me");
-  shot({ at: t6, ...day2(), cam: tc([TB[0] + 0.25, TB[1] + 0.55, TB[2] + 0.75], [TB[0], TB[1] + 0.25, TB[2] - 0.2], [TB[0] + 0.05, TB[1] + 0.35, TB[2] + 0.35], [TB[0], TB[1] + 0.25, TB[2] - 0.25], 44, 1.8), cInf: 1.0, focus: A.p(TB[0], TB[1] + 0.25, TB[2] - 0.25), near: 0.04, shadowR: 6, stage(t, out) {
-      const n = Math.floor(clamp01((t - t6) / 1.1) * 27); laptop(out, n, t, TB[0], TB[1] + 0.25, TB[2] - 0.25, 0.62, { normal: [0, 0.15, 1] });
-      A.fx(out, "kb", (p) => { const g = p.g; g.clearRect(0, 0, 512, 256); R(g, 6, 6, 500, 244, 16, "#3a3a42", 6); for (let r = 0; r < 4; r++) for (let c = 0; c < 12; c++) R(g, 24 + c * 39, 24 + r * 52, 32, 40, 5, "#55555e", 0); }, TB[0], TB[1] + 0.012, TB[2] - 0.0, 0.6, 0.3, { cw: 512, ch: 256, kind: "lit", flat: true });
-      if (t > T("better")) mk(out, "POST!", TB[0] + 0.2, TB[1] + 0.05, TB[2] - 0.15, (t - T("better")) * 3, 0.22, "#3aa04a"); } });
-  kick1(T("better"));
-  // 7 Someone offered a pen…: tracking alongside a stranger who strides down the sidewalk holding out a pen; Kyle waits by the gate
-  const t7 = S("Someone");
-  shot({ at: t7, ...day2(), cam: (l) => ({ pos: A.p(-5.6 + 1.1 * l, 1.3, 9.0), look: A.p(-4.0 + 1.1 * l, 1.2, 4.2), fov: 48, roll: 0 }), cInf: 0.6, focus: A.p(-3 + 1.3 * (0.5), 1.2, 4.5), shadowR: 16, stage(t, out) { const l = t - t7;
-      walker(out, 2, FOLK(1), -5.0 + 1.3 * l, 4.4, t, [1, 0], { expr: "smile", arms: { l: ["low", 1], r: ["out", 1] } }, SW); fish(out, t, -4.6 + 1.3 * l, 1.15, 4.4, 0.32);
-      who(out, 1, KYLE, -2.4, 4.0, { expr: "look_up", arms: { l: ["hips", 1], r: ["low", 1] }, view: [-1, 0.4] }, SW); } });
-  // 8 …shaped like a fish.: close-up: the fish pen flops in the stranger's hand, Kyle's shocked face; FISH?!
-  const t8 = S("shaped");
-  shot({ at: t8, ...day2(), cam: tc([-1.3, 1.5, 8.2], [-1.6, 1.4, 4.2], [-1.6, 1.45, 7.4], [-1.6, 1.4, 4.2], 46, 1.4), cInf: 1.0, focus: A.p(-1.6, 1.35, 4.3), shadowR: 8, stage(t, out) {
-      who(out, 2, FOLK(1), -2.35, 4.3, { expr: "grin", arms: { l: ["low", 1], r: ["out", 1] } }, SW); fish(out, t, -1.75, 1.2 + Math.sin(t * 9) * 0.03, 4.4, 0.5);
-      who(out, 1, KYLE, -0.85, 4.1, { expr: "shock", arms: { l: ["face", 1], r: ["low", 1] } }, SW); wd(out, "FISH?!", "#2a7ac0", -1.6, 2.05, 4.3, (t - T("fish")) * 3, 0.8); } });
-  kick1(T("fish"));
-  // 9 The pen became…: orbit around the swap on the sidewalk: pen goes out, swap arrows spin
-  const t9 = S("The pen");
-  shot({ at: t9, ...day2(), cam: orbit([-1.2, 0, 4.4], 3.6, 1.6, -0.5, 0.5, 1.2, 48), cInf: 0.6, focus: A.p(-1.2, 1.2, 4.4), shadowR: 12, stage(t, out) { const u = clamp01((t - t9) * 1.6);
-      who(out, 1, KYLE, -0.5, 4.4, { expr: "grin", arms: { l: ["low", 1], r: ["out", 1] } }, SW); who(out, 3, FOLK(2), -1.9, 4.4, { expr: "smile", arms: { l: ["out", 1], r: ["low", 1] } }, SW);
-      fish(out, t, lerp(-0.85, -1.55, u), 1.2, 4.4, 0.34); swap(out, t, -1.2, 2.2, 4.4, 0.7); } });
-  // 10 …a handmade doorknob.: crane up on the doorknob held high in the sun, sparkles
-  const t10 = S("handmade");
-  shot({ at: t10, ...day2(), cam: tc([-0.2, 0.9, 7.8], [-0.4, 1.7, 4.4], [-0.1, 1.5, 7.2], [-0.4, 1.85, 4.4], 46, 1.3), cInf: 1.0, focus: A.p(-0.5, 2.0, 4.4), shadowR: 8, stage(t, out) {
-      who(out, 1, KYLE, -0.5, 4.3, { expr: "proud", arms: { l: ["hips", 1], r: ["up", 1] } }, SW); knob(out, -0.15, 2.25 + Math.sin(t * 3) * 0.04, 4.3, 0.42); sparkle(out, t, -0.15, 2.3, 4.5, 0.25, 4);
-      mk(out, "HANDMADE!", -0.4, 2.8, 4.3, (t - T("doorknob")) * 3, 0.9, "#ffd23a"); } });
-  kick1(T("doorknob"));
-  // 11 The doorknob became…: low tracking across a neighbour lawn: Kyle walks the knob over to a camper with a stove
-  const t11 = S("The doorknob");
-  shot({ at: t11, ...day2(), cam: (l) => ({ pos: A.p(14.5 + 1.0 * l, 2.4, 4.0), look: A.p(19.2 + 0.6 * l, 0.8, -2.3), fov: 50, roll: 0 }), cInf: 0.6, focus: A.p(19, 1, -2.5), shadowR: 14, stage(t, out) { const l = t - t11;
-      walker(out, 1, KYLE, 17.0 + 1.1 * l, -2.4, t, [1, 0], { expr: "grin", arms: { l: ["low", 1], r: ["out", 1] } }, GR); knob(out, 17.45 + 1.1 * l, 1.15, -2.4, 0.26);
-      who(out, 4, FOLK(3), 21.3, -2.6, { expr: "smile", arms: { l: ["point", 1], r: ["low", 1] }, view: [-1, 0.3] }, GR); stove(out, t, 20.0, 0.36, -1.9, 0.6, { d: 0 }); } });
-  // 12 …a camping stove.: ground-level macro: blue flames on the camp stove right in the lens, Kyle grinning behind
-  const t12 = S("camping");
-  shot({ at: t12, ...day2(), cam: tc([19.0, 0.5, -5.3], [20.4, 0.9, -0.5], [19.25, 0.6, -4.8], [20.5, 0.95, -0.5], 46, 1.2), cInf: 1.0, focus: A.p(19.9, 0.4, -2.5), near: 0.05, shadowR: 10, stage(t, out) {
-      stove(out, t, 19.75, 0.3, -2.6, 0.6, { d: 0 }); who(out, 1, KYLE, 21.0, -1.0, { expr: "laugh", arms: { l: ["hips", 1], r: ["shoulder", 1] }, view: [-0.4, -1] }, GR);
-      mk(out, "STOVE!", 19.9, 0.85, -2.4, (t - T("stove")) * 3, 0.35, "#ff8a3a"); } });
-  kick1(T("stove"));
-  // 13 The stove became a generator…: low dolly along the sidewalk past the shops: Kyle proudly beside a rattling red generator
-  const t13 = S("The stove");
-  shot({ at: t13, ...day2(), cam: (l) => ({ pos: A.p(7.5 + 0.9 * l, 0.7, 11.2), look: A.p(10.4 + 0.6 * l, 1.0, 15.2), fov: 50, roll: 0 }), cInf: 0.6, focus: A.p(11, 1, 15.5), shadowR: 14, stage(t, out) {
-      who(out, 1, KYLE, 11.2, 15.4, { expr: "proud", arms: { l: ["hips", 1], r: ["point", 1] }, view: [-0.3, -1] }, SW); gen(out, t, 10.1, 0.55, 15.3, 0.9, { d: 0 });
-      wd(out, "VRRRM!", "#d8282e", 10.1, 1.5, 15.2, (t - T("generator")) * 3, 0.9); } });
-  // 14 …and firefighters…: wide angled street at the fire hall: the fire truck rolls out of the garage, firefighters march toward Kyle
-  const t14 = S("and firefighters");
-  shot({ at: t14, ...day2(), cam: tc([2, 3.2, 3.0], [16, 1.2, 15], [3.5, 2.6, 4.2], [16, 1.2, 15], 50, 1.1), cInf: 0.4, focus: A.p(14, 1.2, 15), shadowR: 24, stage(t, out) { const l = t - t14;
-      truckCard(out, t, 18.0, 1.35, 15.8 - Math.min(1.5, l * 1.3), 5.2, [-0.25, 0, -1]);
-      for (let i = 0; i < 3; i++) walker(out, 5 + i, FIRE(i), 15.6 - l * 1.2 - i * 0.7, 14.6 + (i % 2) * 0.5, t, [-1, -0.2], { expr: "stern", arms: { l: ["out", 1], r: ["point", 1] } }, SW);
-      who(out, 1, KYLE, 11.2, 15.4, { expr: "shock", arms: { l: ["shrug", 1], r: ["shrug", 1] } }, SW); gen(out, t, 10.1, 0.55, 15.3, 0.9, { d: 0 }); } });
-  kick1(T("firefighters"));
-  // 15 …confiscated it.: firefighters carry the generator away; CONFISCATED stamp slams; orbit
-  const t15 = S("confiscated");
-  shot({ at: t15, ...day2(), cam: orbit([12, 0, 15.2], 4.0, 1.5, Math.PI - 0.25, 0.3, 1.2, 48), cInf: 0.6, focus: A.p(12, 1.2, 15.2), shadowR: 12, stage(t, out) { const l = t - t15;
-      for (let i = 0; i < 2; i++) walker(out, 5 + i, FIRE(i), 12.2 + l * 0.9 + i * 0.75, 15.3, t, [1, 0], { expr: "stern", arms: { l: ["hold", 1], r: ["hold", 1] } }, SW);
-      gen(out, t, 12.55 + l * 0.9, 0.95, 15.3, 0.8, { d: 0.25 }); who(out, 1, KYLE, 10.6, 15.5, { expr: "sad", arms: { l: ["out", 1], r: ["out", 1] }, view: [1, 0.2] }, SW);
-      stamp(out, "CONFISCATED", "#d8202a", 12, 2.3, 15.2, (t - T("confiscated")) * 2, 1.9); } });
-  kick1(T("confiscated") + 0.1);
-  // 16 (…it.) Kyle alone, a slow push in on his sad face while the fire truck pulls away behind; tear drops
-  // 17 Got it back… traded it for a party: Kyle sprints down the road hugging the generator (tracking), confetti erupts on "party"
-  const t17 = S("Got it");
-  shot({ at: T("it", t15) + 0.25, ...day2(), cam: tc([10.0, 1.6, 12.2], [10.6, 1.5, 15.4], [10.3, 1.55, 13.4], [10.6, 1.5, 15.4], 46, 1.1), cInf: 1.0, focus: A.p(10.6, 1.5, 15.5), shadowR: 8, stage(t, out) { const l = t - t15;
-      truckCard(out, t, 22 + l * 2, 1.35, 13.8, 5.2, [-0.25, 0, -1]); who(out, 1, KYLE, 10.6, 15.5, { expr: "sad", arms: { l: ["low", 1], r: ["low", 1] }, view: [0, -1] }, SW); tears(out, t, 10.6, 1.62, 15.2); } });
-  shot({ at: t17, ...day2(), cam: (l) => ({ pos: A.p(30 - 2.6 * l, 1.1, 12.8), look: A.p(26 - 2.6 * l, 1.1, 9.0), fov: 50, roll: 0.02 * Math.sin(l * 5) }), cInf: 0.6, focus: A.p(26, 1.1, 9.5), shadowR: 14, stage(t, out) { const l = t - t17;
-      walker(out, 1, KYLE, 27.5 - 2.6 * l, 9.3, t, [-1, 0], { stride: 1.4, phase: (t * 2.8) % 1, expr: t > T("party", t17) ? "laugh" : "grin", arms: { l: ["hold", 1], r: ["hold", 1] } }, RD);
-      if (t < T("party", t17)) gen(out, t, 27.5 - 2.6 * l, 1.0, 9.3, 0.7, { d: 0.25 }); else { confetti(out, t, 24 - 2.6 * l + 2.6 * (T("party", t17) - t17), 2.4, 9.3, 5, 5); mk(out, "PARTY!", 26.8 - 2.6 * l, 2.3, 9.3, (t - T("party", t17)) * 3, 1.0, "#ff4aa0"); } } });
-  kick1(T("party"));
-  // 18 …an empty keg: low ground macro: the keg rolls down the road straight at the lens, EMPTY echoes
-  const t18 = S("an empty");
-  shot({ at: t18, ...day2(), cam: tc([3, 0.35, 11.5], [-2, 0.5, 10], [2.2, 0.3, 11.2], [-2, 0.5, 10], 46, 1.3), cInf: 1.0, focus: A.p(-1, 0.4, 10), shadowR: 10, stage(t, out) { const l = t - t18;
-      keg(out, -3 + l * 1.4, 0.42, 10.2, 0.55, { rot: -(l * 1.4) / 0.28, d: 0 }); walker(out, 1, KYLE, -5.2 + l * 1.4, 9.4, t, [1, 0], { expr: "grin", arms: { l: ["out", 1], r: ["point", 1] } }, RD);
-      wd(out, "EMPTY...", "#5a5e66", -2.0 + l, 1.5, 10.2, (t - T("keg")) * 3, 0.9); } });
-  // 19 …a beer IOU: top-down: the IOU note flutters down onto the garden table and spins
-  const t19 = S("a beer");
-  shot({ at: t19, ...day2(), cam: (l) => ({ pos: A.p(TB[0], TB[1] + 1.4 - l * 0.4, TB[2] + 0.05), look: A.p(TB[0], TB[1], TB[2]), fov: 46, roll: -0.4 + l * 0.9 }), cInf: 1.0, focus: A.p(TB[0], TB[1], TB[2]), shadowR: 6, stage(t, out) { const u = clamp01((t - t19) * 2.2);
-      A.fx(out, "iouF", (p) => K.drawIOU(p.g), TB[0], TB[1] + 0.02 + (1 - u) * 0.5, TB[2], 0.6, 0.45, { cw: 512, ch: 384, kind: "lit", flat: true, rot: (1 - u) * 2.5 });
-      mk(out, "IOU", TB[0] + 0.25, TB[1] + 0.2, TB[2] + 0.15, (t - T("IOU")) * 3, 0.2, "#ffd23a"); } });
-  // 20 …a neon sign.: crane up the café front as the neon BEER sign flickers on above the awning
-  const t20 = S("a neon");
-  shot({ at: t20, ...day2(), cam: tc([-15, 1.2, 10.5], [-18, 2.6, 17], [-15.5, 2.4, 11.5], [-18, 3.2, 17], 48, 1.2), cInf: 0.8, focus: A.p(-18, 3.2, 17), shadowR: 12, stage(t, out) { const on = t > T("sign") ? 1 : (Math.floor(t * 14) % 3 === 0 ? 1 : 0);
-      A.fx(out, "neonW" + on, (p) => K.drawNeon(p.g, on ? 1 : 0.1), -18, 3.45, 16.85, 2.4, 1.2, { cw: 768, ch: 384, kind: on ? "basic" : "lit", normal: [0, 0, -1] });
-      who(out, 1, KYLE, -17.0, 15.8, { expr: "grin", arms: { l: ["up", 1], r: ["point", 1] }, view: [0, 1] }, SW); keg(out, -18.4, 0.45, 15.9, 0.5, { d: 0 }); } });
-  kick1(T("sign"));
-  // 21 A comedian swapped a snowmobile…: tracking alongside a laughing comedian riding a yellow snowmobile down the summer road (no snow!)
-  const t21 = S("A comedian");
-  shot({ at: t21, ...day2(), cam: (l) => ({ pos: A.p(-30 + 3.0 * l, 1.4, 16.0), look: A.p(-27 + 3.0 * l, 1.0, 10.0), fov: 50, roll: 0 }), cInf: 0.6, focus: A.p(-27, 1, 10), shadowR: 16, stage(t, out) { const l = t - t21, x = -27.5 + 3.0 * l;
-      who(out, 9, COMIC, x - 0.3, 9.8, { mode: "sit", expr: t > T("swapped") ? "barker_o" : "laugh", arms: { l: ["out", 1], r: ["up", 1] }, headTilt: Math.sin(t * 7) * 6 }, RD + 0.55 + Math.abs(Math.sin(t * 9)) * 0.04);
-      sled(out, x, 0.62 + Math.abs(Math.sin(t * 9)) * 0.04, 10.0, 2.2, { d: -0.1, dust: true });
-      lab(out, "COMEDIAN", "#e89a2a", x - 0.3, 2.5, 9.8, (t - t21) * 3, 1.3); mk(out, "NO SNOW?!", x + 1.8, 1.9, 10, (t - T("snowmobile")) * 3, 1.1, "#4ab0ff"); } });
-  // 22 …for that party.: orbit around the comedian dancing with the keg under the glowing neon sign, confetti
-  const t22 = S("for that party");
-  shot({ at: t22, ...day2(), cam: orbit([-18, 0, 15.4], 3.4, 1.5, Math.PI + 0.35, -0.6, 1.5, 48), cInf: 0.6, focus: A.p(-18, 1.5, 15.4), shadowR: 12, stage(t, out) {
-      A.fx(out, "neonW1", (p) => K.drawNeon(p.g, 1), -18, 3.45, 16.85, 2.4, 1.2, { cw: 768, ch: 384, kind: "basic", normal: [0, 0, -1] });
-      who(out, 9, COMIC, -18.2, 15.4, { expr: "laugh", arms: { l: ["up", 1], r: ["hold", 1] }, tilt: Math.sin(t * 8) * 8, headTilt: Math.sin(t * 8) * 8 }, SW + Math.abs(Math.sin(t * 8)) * 0.08);
-      keg(out, -17.75, 1.05 + Math.abs(Math.sin(t * 8)) * 0.08, 15.4, 0.42, { d: 0.25, rot: Math.sin(t * 8) * 0.2 }); confetti(out, t, -18, 2.6, 15.0, 4, 4); } });
-  // 23 The snowmobile became a trip…: Kyle rides the snowmobile through the summer grass beyond town, grass spraying; low tracking
-  const t23 = S("The snowmobile");
-  shot({ at: t23, ...day2(), cam: (l) => ({ pos: A.p(100 + 4.0 * l, 0.8, 22.5), look: A.p(103 + 4.0 * l, 1.0, 17.5), fov: 50, roll: 0.02 * Math.sin(l * 6) }), cInf: 0.6, focus: A.p(103, 1, 17.5), shadowR: 16, stage(t, out) { const l = t - t23, x = 102.5 + 4.0 * l, b = Math.abs(Math.sin(t * 10)) * 0.05;
-      who(out, 1, KYLE, x - 0.3, 17.8, { mode: "sit", expr: "laugh", arms: { l: ["out", 1], r: ["up", 1] } }, 0.12 + 0.55 + b);
-      sled(out, x, 0.6 + b, 18.0, 2.2, { d: -0.1, dust: true }); mk(out, "WHEEE!", x + 0.8, 2.3, 18, (t - T("trip")) * 3, 0.9, "#ffd23a"); } });
-  // 24 …a town called Yahk.: drone fly-past along the highway: the WELCOME TO YAHK sign, Kyle with a suitcase waves
-  const t24 = S("a town called");
-  shot({ at: t24, ...day2(), cam: tc([140, 5.5, 26], [150, 1.6, 17], [146, 2.2, 22], [150, 1.8, 16.5], 50, 1.5), cInf: 0.5, focus: A.p(150, 1.8, 16.5), shadowR: 18, stage(t, out) {
-      A.fx(out, "yahk", (p) => K.drawYahk(p.g), 150, 1.9, 16.2, 3.2, 2.13, { cw: 768, ch: 512, kind: "lit", normal: [-0.35, 0, 1] });
-      who(out, 1, KYLE, 148.5, 16.8, { expr: "grin", arms: { l: ["hold", 1], r: ["up", 1] }, headTilt: Math.sin(t * 6) * 6, view: [0.4, 1] }, 0.12);
-      A.fx(out, "case", (p) => { const g = p.g; g.clearRect(0, 0, 384, 320); R(g, 30, 80, 324, 220, 20, "#8a4a2a", 10); R(g, 140, 30, 104, 60, 14, null, 10); line(g, [[30, 190], [354, 190]], "#5a2a1a", 8); }, 148.0, 0.4, 17.1, 0.5, 0.42, { cw: 384, ch: 320, kind: "lit", bb: true });
-      wd(out, "YAHK?!", "#2a7a4a", 150, 4.0, 16.3, (t - T("Yahk")) * 3, 1.6); } });
-  kick1(T("Yahk"));
-  // 25 Then a truck.: fast orbit around the real 3D box truck on the highway shoulder, Kyle standing on the roof waving
-  const t25 = S("Then a truck");
-  shot({ at: t25, ...day2(), cam: orbit([204, 0, 4.8], 9.5, 2.6, 0.9, -0.75, 2.4, 50), cInf: 0.5, focus: A.p(204, 2.4, 4.8), shadowR: 18, stage(t, out) {
-      who(out, 1, KYLE, 202.8, 4.8, { expr: "laugh", arms: { l: ["up", 1], r: ["up", 1] }, headTilt: Math.sin(t * 7) * 6 }, 3.5); mk(out, "TRUCK!", 204, 6.0, 4.8, (t - T("truck")) * 3, 1.3, "#2f6ab0"); } });
-  kick1(T("truck"));
-  // 26 Then a record deal.: low hero angle on the sidewalk: Kyle spins a gold record over his head, music notes fly
-  const t26 = S("Then a record");
-  shot({ at: t26, ...day2(), cam: tc([-31, 0.4, 12.0], [-32.5, 1.9, 15.4], [-32.0, 0.5, 12.4], [-32.5, 2.0, 15.4], 50, 1.6), cInf: 0.8, focus: A.p(-32.5, 1.8, 15.5), shadowR: 12, stage(t, out) {
-      who(out, 1, KYLE, -32.6, 15.5, { expr: "laugh", arms: { l: ["out", 1], r: ["up", 1] } }, SW); record(out, t, -32.2, 2.35, 15.5, 0.62); note(out, t, -32.4, 2.0, 15.5, 4);
-      lab(out, "RECORD DEAL", "#c8202e", -32.6, 2.95, 15.5, (t - T("record")) * 3, 1.6); } });
-  // 27 Then a year of free rent.: Kyle hugs a giant key on the porch of a bungalow, calendar pages fly off; crane down
-  const t27 = S("Then a year");
-  shot({ at: t27, ...day2(), cam: tc([-15.5, 3.4, 1.8], [-18, 1.4, -4.4], [-16.2, 1.7, 0.4], [-18, 1.3, -4.4], 48, 1.8), cInf: 0.8, focus: A.p(-18, 1.3, -4.4), shadowR: 12, stage(t, out) {
-      who(out, 1, KYLE, -18, -4.2, { expr: "smile_closed", arms: { l: ["hold", 1], r: ["hold", 1] }, headTilt: -8 }, GR); key(out, -17.7, 1.25, -4.2, 0.95, { d: 0.25, rot: Math.sin(t * 4) * 0.08 });
-      for (let i = 0; i < 5; i++) { const ph = (t * 0.9 + i / 5) % 1; A.fx(out, "cal" + (i % 3), (p) => { const g = p.g; g.clearRect(0, 0, 256, 320); R(g, 10, 10, 236, 300, 12, "#ffffff", 8); R(g, 10, 10, 236, 70, 12, "#c8202e", 8); txt(g, ["JAN", "JUN", "DEC"][i % 3], 128, 46, 50, "Bangers", "#ffffff", INK, 0, 200); txt(g, "" + (1 + i * 6), 128, 200, 110, "Bangers", "#2a2a36", INK, 0, 200); }, -18.8 + i * 0.4 + ph * 0.8, 1.6 + ph * 1.6, -3.8, 0.3, 0.375, { cw: 256, ch: 320, kind: "lit", bb: true, rot: ph * 4 + i }); } } });
-  kick1(T("rent"));
-  // 28 Then an afternoon with Alice Cooper.: stage lights on the town plaza: Kyle flashes the VIP pass and rocks out, beams sweep, ROCK! (no likeness of the star: just the pass)
-  const t28 = S("Then an afternoon");
-  shot({ at: t28, ...day2(), cam: orbit([2, 0, 15.2], 3.6, 1.2, Math.PI - 0.55, 0.5, 1.6, 50), cInf: 0.6, focus: A.p(2, 1.5, 15.3), shadowR: 12, stage(t, out) {
-      who(out, 1, KYLE, 2.2, 15.4, { expr: "grin", arms: { l: ["up", 1], r: ["out", 1] }, headTilt: Math.sin(t * 9) * 10, tilt: Math.sin(t * 9) * 5 }, SW); pass(out, 2.6, 1.25, 15.4, 0.46, { d: 0.25, rot: Math.sin(t * 5) * 0.1 });
-      beam(out, 0.6, 2.6, 16.2, 0.5 + Math.sin(t * 3) * 0.3, "255,90,170"); beam(out, 3.6, 2.6, 16.4, -0.5 + Math.sin(t * 2.6) * 0.3, "120,200,255"); mk(out, "ROCK!", 1.4, 2.6, 15.3, (t - T("Alice")) * 3, 0.9, "#ff4aa0"); } });
-  kick1(T("Cooper"));
-  // 29 Then… it gets weirder.: stinger: the camera cranes up and rolls over Kyle's tilted, suspicious face; swirl
-  const t29 = S("Then it gets");
-  shot({ at: t29, ...day2(), cam: (l) => ({ pos: A.p(2.2 + Math.sin(l * 1.6) * 1.4, 1.5 + l * 0.9, 15.4 - 2.2 + l * 0.6), look: A.p(2.2, 1.55, 15.4), fov: 46 - l * 6, roll: -0.25 + l * 0.35 }), cInf: 1.0, focus: A.p(2.2, 1.55, 15.4), shadowR: 10, flash: (t) => t > T("weirder") && t < T("weirder") + 0.1 ? 0.5 : 0, stage(t, out) {
-      who(out, 1, KYLE, 2.2, 15.4, { expr: "suspicious", arms: { l: ["hips", 1], r: ["head", 1] }, headTilt: 14 }, SW); mk(out, "?!", 2.9, 2.3, 15.4, (t - T("weirder")) * 3, 0.7, "#ffd23a"); } });
+  // ---------------- 1 This sheep dodged a haircut…: hook, low tracking camera in front of the cave: the huge woolly sheep bolts out across the mouth, the shearer lunges after him with buzzing clippers
+  const hook = (t, out, l) => { const x = -27.6 + 2.2 * l;
+    sheep(out, x, -21.6, { wool: 1, dirt: true, face: l > 0.9 ? "sly" : "shock", k: t * 2.6, hop: Math.abs(Math.sin(t * 8.2)) * 0.12 }, G);
+    walker(out, 2, SHEARER, x - 2.4 + Math.min(0.6, l * 0.5), -21.2, t, [1, 0], { stride: 1.3, phase: (t * 2.6) % 1, expr: "angry", arms: { l: ["out", 1], r: ["out", 1] } }, G);
+    clip(out, t, x - 1.55 + Math.min(0.6, l * 0.5), 1.15 + Math.sin(t * 30) * 0.01, -21.2, 0.55, { d: 0.25 });
+    tufts(out, t, x - 0.9, 0.3, -21.4, 4, 1.0, 1.4, 0.22); };
+  shot({ at: 0, ...day(), cam: (l) => ({ pos: A.p(-25.6 + 1.9 * l, 0.75, -13.4), look: A.p(-27.0 + 2.0 * l, 1.7, -22.5), fov: 54, roll: 0.02 * Math.sin(l * 4) }), cInf: 0.6, focus: A.p(-25.6, 1.2, -21.6), shadowR: 16,
+    stage(t, out) { hook(t, out, t); wd(out, "NOPE!", "#c8202e", -26.0 + 2.2 * t, 3.0, -21.4, (t - T("haircut")) * 3, 1.5); } });
+  kick1(T("haircut"));
+  // 2 …for six years.: orbit around the sheep standing proud on a boulder by the cave, the 6 YEARS board pops
+  const t2 = S("for six");
+  shot({ at: t2, ...day(), cam: orbit([-19.8, 0, -24.3], 8.5, 3.6, 0.7, -0.35, 3.2, 50), cInf: 0.5, focus: A.p(-19.8, 2.2, -24.3), shadowR: 18, stage(t, out) {
+      sheep(out, -19.8, -24.0, { wool: 1, dirt: true, face: "proud", d: 0.8 }, 2.2); bd(out, "b6", "6", "YEARS!", "#c8202e", -19.6, 5.0, -24.0, (t - T("six")) * 3, 2.2); } });
+  kick1(T("six"));
+  // 3 Every spring, shearing day came…: tracking along the woolshed yard: SHEARING DAY sign, the shearer marches out with clippers, shorn sheep trot past
+  const t3 = S("Every spring");
+  shot({ at: t3, ...day(), cam: (l) => ({ pos: A.p(26.5 + 1.0 * l, 1.7, 1.5), look: A.p(37.5 + 1.0 * l, 1.8, -7), fov: 52, roll: 0 }), cInf: 0.5, focus: A.p(37, 1.4, -5), shadowR: 18, stage(t, out) { const l = t - t3;
+      sign(out, "sgSD", "SHEARING", "DAY!", "#c8202e", "#fff4c0", 40, 5.3, -7.85, 4.2, [0, 0, 1]);
+      walker(out, 2, SHEARER, 37.5 + 0.9 * l, -6.2 + 0.6 * l, t, [0.4, 1], { expr: "grin", arms: { l: ["low", 1], r: ["up", 1] } }, YD); clip(out, t, 37.85 + 0.9 * l, 2.15, -6.2 + 0.6 * l, 0.5, { d: 0.25 });
+      for (let i = 0; i < 3; i++) sheep(out, 33 - i * 2.2 + 1.6 * l, -3.5 + i * 0.8, { wool: 0, face: i % 2 ? "sad" : "chatter", k: t * 2.4 + i * 0.3 }, YD, 1.8); } });
+  // 4 …and he vanished.: low angle into the pen: a gap among the woolly flock, POOF! a puff of wool where he was; the farmer gasps
+  const t4 = S("and he vanished");
+  shot({ at: t4, ...day(), cam: tc([53.0, 2.5, 10.5], [59, 0.9, -1], [53.6, 2.3, 9.4], [59.4, 1.0, -1], 50, 1.0), cInf: 0.6, focus: A.p(59, 1, -1), shadowR: 14, stage(t, out) {
+      for (const [x, z, f] of [[57, -4, 0], [61.5, -3.5, 1], [63.5, 1, 0]]) sheep(out, x, z, { wool: 0.55, face: "shock", flip: !!f }, LW, 2.0);
+      const u = clamp01((t - T("vanished")) * 2); if (u < 1) sheep(out, 59.2, 0.5, { wool: 1, dirt: true, face: "sly" }, LW, 2.4 * (1 - u * 0.9));
+      if (t > T("vanished")) { tufts(out, t, 59.2, LW + 0.3, 0.5, 8, 2.0, 1.6, 0.4); wd(out, "POOF!", "#7a4ab0", 59.2, 2.7, 0.5, (t - T("vanished")) * 3, 2.2); }
+      who(out, 3, FARMER, 56.4, 3.6, { expr: "shock", arms: { l: ["face", 1], r: ["out", 1] }, view: [1, -0.6] }, LW); } });
+  kick1(T("vanished"));
+  // 5 Up the mountain.: drone chase behind the sheep galloping across the golden tussock toward the rocky outcrop and the snowy ranges
+  const t5 = S("Up the");
+  shot({ at: t5, ...day(), cam: (l) => ({ pos: A.p(-0.5 - 6.5 * l, 5.2 - 1.0 * l, 5 - 6.5 * l), look: A.p(-17 - 4 * l, 2.0, -24), fov: 52, roll: -0.04 }), cInf: 0.3, focus: A.p(-12, 1, -14), shadowR: 40, stage(t, out) { const l = t - t5;
+      sheep(out, -6 - 6.5 * l, -6 - 7 * l, { wool: 1, dirt: true, face: "sly", k: t * 3, flip: true, hop: Math.abs(Math.sin(t * 9)) * 0.15 }, G); } });
+  // 6 Into a cave.: ground-level angle on the cave mouth: the sheep trots into the dark, only his eyes remain
+  const t6 = S("Into a");
+  shot({ at: t6, ...day(), cam: tc([-19.5, 0.45, -16.5], [-25, 1.4, -23.5], [-20.5, 0.6, -17.5], [-25, 1.4, -23.5], 48, 1.1), cInf: 0.8, focus: A.p(-25, 1.2, -23.5), shadowR: 12, stage(t, out) { const l = t - t6, u = clamp01(l / 0.75);
+      if (u < 1) sheep(out, lerp(-22.4, -25, u), -23.2, { wool: 1, dirt: true, face: "sly", k: t * 2.6, flip: true }, G, 2.4 * (1 - 0.25 * u));
+      else sheep(out, -25, -23.6, { peek: true }, G, 2.0);
+      wd(out, "CAVE!", "#5a4a3a", -23.2, 3.4, -22.5, (t - T("cave")) * 3, 1.2); } });
+  // 7 Gone.: crane up and away from the cave: the eyes blink out, dust and tussock blow across
+  const t7 = S("Gone");
+  shot({ at: t7, ...day(), cam: tc([-23.5, 1.4, -15.5], [-25, 1.4, -23.5], [-22.5, 4.0, -13.5], [-25, 1.8, -23.5], 50, 0.6), cInf: 0.6, focus: A.p(-25, 1.4, -23.5), shadowR: 16, stage(t, out) {
+      if (t < t7 + 0.18) sheep(out, -25, -23.6, { peek: true }, G, 2.0); tufts(out, t * 1.5, -24, 0.2, -20, 6, 6, 1.0, 0.25);
+      wd(out, "GONE.", "#5a5e66", -25, 3.9, -22.8, (t - T("Gone")) * 3, 2.4); } });
+  // 8 Like a woolly hermit.: slow push on the cave mouth: the sheep peeks out, his wool swelling bigger by the second
+  const t8 = S("Like a");
+  shot({ at: t8, ...day(), cam: tc([-28.0, 1.3, -15.8], [-25.2, 1.7, -23.5], [-27.0, 1.4, -17.6], [-25.2, 1.8, -23.5], 46, 1.8), cInf: 0.8, focus: A.p(-25, 1.4, -23.5), shadowR: 12, stage(t, out) { const l = t - t8;
+      sheep(out, -24.4, -23.3, { wool: 0.7 + 0.3 * clamp01(l / 1.4), dirt: true, face: "proud" }, G, 2.4); lab(out, "WOOLLY HERMIT", "#5a4a3a", -25.3, 3.5, -22.6, (t - T("hermit")) * 3, 2.2); } });
+  kick1(T("hermit"));
+  // 9 Then one day, a farmer spots…: tracking alongside the farmer striding over the tussock, shading his eyes
+  const t9 = S("Then one");
+  shot({ at: t9, ...day(), cam: (l) => ({ pos: A.p(-2 - 1.0 * l, 1.4, -3.5), look: A.p(-6 - 1.0 * l, 1.4, -9), fov: 50, roll: 0 }), cInf: 0.6, focus: A.p(-5.5, 1.4, -8.5), shadowR: 14, stage(t, out) { const l = t - t9;
+      walker(out, 3, FARMER, -4.5 - 1.0 * l, -8.5, t, [-1, 0], { expr: t > T("spots") ? "look_up" : "neutral", arms: { l: ["low", 1], r: t > T("spots") ? ["face", 1] : ["low", 1] } }, G); } });
+  // 10 …a cloud.: over the farmer's shoulder: a fluffy white blob sits on the hillside below the rocks; real clouds behind
+  const t10 = S("a cloud");
+  shot({ at: t10, ...day(), cam: tc([-5.0, 2.0, -4.2], [-15.6, 1.3, -20.8], [-5.8, 1.9, -5.4], [-15.8, 1.3, -20.8], 44, 1.0), cInf: 0.5, focus: A.p(-20, 1.2, -21), shadowR: 18, stage(t, out) {
+      who(out, 3, FARMER, -6.9, -6.0, { expr: "look_up", arms: { l: ["low", 1], r: ["face", 1] }, back: true }, G); sheep(out, -20, -20.5, { wool: 1, dirt: true, face: "neutral" }, G);
+      mk(out, "?", -20, 3.3, -20.5, (t - T("cloud")) * 3, 1.4, "#ffd23a"); } });
+  // 11 With legs.: ground-level macro: under the white blob, four tiny legs start trotting
+  const t11 = S("With legs");
+  shot({ at: t11, ...day(), cam: tc([-16.4, 0.28, -16.6], [-19.6, 0.42, -20.5], [-16.9, 0.3, -17.1], [-19.8, 0.42, -20.5], 46, 0.9), cInf: 1.0, focus: A.p(-20, 0.4, -20.5), near: 0.05, shadowR: 8, stage(t, out) { const l = t - t11;
+      sheep(out, -20 + 0.8 * l, -20.5, { wool: 1, dirt: true, face: "neutral", k: t > T("legs") ? t * 2.4 : -1 }, G); wd(out, "LEGS?!", "#2a7ac0", -19.0, 0.75, -19.4, (t - T("legs")) * 3, 1.0); } });
+  kick1(T("legs"));
+  // 12 It's him.: orbit on the farmer's shocked face, his hat pops up
+  const t12 = S("It's him");
+  shot({ at: t12, ...day(), cam: orbit([-8.2, 0, -7.3], 2.4, 1.7, 0.2, 0.6, 1.6, 44), cInf: 0.9, focus: A.p(-8.2, 1.6, -7.3), shadowR: 8, stage(t, out) {
+      who(out, 3, FARMER, -8.2, -7.3, { expr: "shock", arms: { l: ["face", 1], r: ["face", 1] } }, G + Math.min(0.12, (t - t12) * 0.5)); mk(out, "!", -7.9, 2.4, -7.3, (t - T("him")) * 3, 0.5, "#ffd23a"); } });
+  // 13 He barely looks like a sheep anymore.: orbit around the giant dirty wool ball; eyes peek from under the fringe
+  const t13 = S("He barely");
+  shot({ at: t13, ...day(), cam: orbit([-19, 0, -19.5], 4.4, 1.4, -0.9, 0.55, 1.2, 48), cInf: 0.6, focus: A.p(-19, 1.2, -19.5), shadowR: 12, stage(t, out) {
+      sheep(out, -19, -19.5, { wool: 1, dirt: true, face: "confused" }, G, 2.6); mk(out, "SHEEP??", -19.2, 3.1, -19.5, (t - T("sheep", t13)) * 3, 1.3, "#ffd23a");
+      who(out, 3, FARMER, -16.6, -18.4, { expr: "worried", arms: { l: ["hips", 1], r: ["point", 1] }, view: [-1, -0.3] }, G); } });
+  // 14 He looks like a walking sofa.: tracking alongside: the farmer flops onto the wool ball and rides it like an armchair
+  const t14 = S("He looks like a");
+  shot({ at: t14, ...day(), cam: (l) => ({ pos: A.p(-15 + 1.4 * l, 1.5, -13.0), look: A.p(-16.5 + 1.4 * l, 1.4, -19.5), fov: 50, roll: 0 }), cInf: 0.6, focus: A.p(-16.5, 1.3, -19.5), shadowR: 12, stage(t, out) { const l = t - t14, x = -17.5 + 1.4 * l, b = Math.abs(Math.sin(t * 7)) * 0.1;
+      sheep(out, x, -19.5, { wool: 1, dirt: true, face: "sad", k: t * 2.2 }, G, 2.6);
+      who(out, 3, FARMER, x - 0.2, -19.2, { mode: "sit", expr: "laugh", arms: { l: ["up", 1], r: ["hips", 1] } }, G + 1.55 + b);
+      lab(out, "WALKING SOFA", "#8a5a32", x, 3.6, -19.3, (t - T("sofa")) * 3, 2.0); } });
+  kick1(T("sofa"));
+  // 15 His wool?: top-down drone dropping onto the wool ball, the wool fills the frame
+  const t15 = S("His wool");
+  shot({ at: t15, ...day(), cam: (l) => ({ pos: A.p(-15.3, 7.5 - l * 3.0, -19.2), look: A.p(-15.5, 0.5, -19.5), fov: 50, roll: 0.3 + l * 0.6 }), cInf: 0.4, focus: A.p(-15.5, 1, -19.5), shadowR: 10, stage(t, out) {
+      A.fx(out, "woolTop", (p) => K.drawTuft(p.g, 3), -15.5, 2.25, -19.5, 3.6, 3.6, { cw: 256, ch: 256, kind: "lit", flat: true, rot: 0.4 });
+      mk(out, "?", -15.5, 2.6, -19.3, (t - T("wool", t15)) * 3, 1.8, "#ffd23a"); } });
+  // 16 Enough for twenty men's suits.: crane up: 20 wool suits pop into rows in front of the woolshed, 20 SUITS board
+  const t16 = S("Enough for");
+  shot({ at: t16, ...day(), cam: tc([27.8, 1.3, 13.5], [27.8, 1.8, 1.5], [27.8, 3.4, 15.5], [27.8, 2.0, 1.5], 50, 1.9), cInf: 0.4, focus: A.p(40, 1.4, -2), shadowR: 22, stage(t, out) {
+      const n = Math.min(20, Math.floor((t - T("twenty")) * 26)); for (let i = 0; i < n; i++) { const c = i % 5, r = Math.floor(i / 5); A.fx(out, "suit" + (r % 2), (p) => K.drawSuit(p.g, ["#5a5e6a", "#6a5a4a"][r % 2]), 24.6 + c * 1.6, YD + 0.85 + r * 0.05, 0.4 + r * 1.3, 1.2, 1.6, { cw: 384, ch: 512, kind: "lit", bb: true }); }
+      bd(out, "b20", "20", "SUITS!", "#1c3a8a", 27.8, 4.3, 0.2, (t - T("suits")) * 3, 3.2); } });
+  kick1(T("suits"));
+  // 17 The whole country loses its mind.: drone over the farm: crowds and reporters run in, camera flashes, signs bounce
+  const t17 = S("The whole country");
+  shot({ at: t17, ...day(), cam: tc([44, 13, 30], [36, 0, 2], [42, 9, 24], [36, 0.5, 2], 52, 1.4), cInf: 0.3, focus: A.p(36, 1, 4), shadowR: 40, stage(t, out) { const l = t - t17;
+      sheep(out, 36, 3, { wool: 1, dirt: true, face: "shock" }, ST, 2.6);
+      for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2, r = 7.5 - Math.min(2, l * 1.6); walker(out, 10 + i, FOLK(i), 36 + Math.cos(a) * r * 1.2, 5 + Math.sin(a) * r * 0.8, t, [-Math.cos(a), -Math.sin(a)], { stride: 1.3, phase: (t * 2.6 + i * 0.3) % 1, expr: i % 2 ? "shock" : "laugh", arms: { l: ["up", 1], r: ["up", 1] } }, a > 0.2 && a < 3 ? YD : LW); }
+      flashes(out, t, 36, 2.0, 5, 6, 10); } });
+  // 18 …loses its mind.: top-down on the newspaper slamming onto the table: HERMIT SHEEP FOUND!
+  const t18 = S("loses its");
+  shot({ at: t18, ...day(), cam: (l) => ({ pos: A.p(TB[0], TB[1] + 2.2 - l * 0.35, TB[2] + 0.05), look: A.p(TB[0], TB[1], TB[2]), fov: 46, roll: -0.5 + l * 0.6 }), cInf: 0.8, focus: A.p(TB[0], TB[1], TB[2]), shadowR: 6, stage(t, out) { const u = clamp01((t - t18) * 3);
+      A.fx(out, "paper", (p) => K.drawPaper(p.g, "HERMIT SHEEP FOUND!"), TB[0], TB[1] + 0.02 + (1 - u) * 0.5, TB[2], 0.75 * (1.3 - 0.3 * u), 1.0 * (1.3 - 0.3 * u), { cw: 768, ch: 1024, kind: "lit", flat: true, rot: (1 - u) * 3.0 }); } });
+  kick1(T("mind"));
+  // 19 His name?: push in on the sheep's face on the stage
+  const t19 = S("His name");
+  shot({ at: t19, ...day(), cam: tc([38.6, 1.6, 7.5], [36.6, 1.6, 3], [37.8, 1.6, 5.6], [36.7, 1.6, 3], 44, 0.9), cInf: 1.0, focus: A.p(36.6, 1.5, 3), shadowR: 8, stage(t, out) {
+      sheep(out, 36, 3, { wool: 1, dirt: true, face: "sly" }, ST, 2.6); } });
+  // 20 Shrek.: SHREK name ribbon slams on, flashes pop, quick orbit
+  const t20 = S("Shrek");
+  shot({ at: t20, ...day(), cam: orbit([36, 0, 3], 5.4, 1.8, 0.45, -0.4, 1.7, 48), cInf: 0.6, focus: A.p(36, 1.6, 3), shadowR: 10, stage(t, out) {
+      sheep(out, 36, 3, { wool: 1, dirt: true, face: "proud" }, ST, 2.6); lab(out, "SHREK", "#2f8a3a", 36, 3.3, 3.2, (t - T("Shrek")) * 4, 2.4); flashes(out, t, 36, 1.5, 6, 5, 6); sparkle(out, t, 36.4, 2.6, 3.4, 0.4, 3); } });
+  kick1(T("Shrek"));
+  // 21 So they shear him…: crane down from the TV lights onto the stage: the shearer steps up, clippers buzzing
+  const t21 = S("So they");
+  shot({ at: t21, ...day(), cam: tc([31.5, 5.2, 10.5], [36, 1.4, 2.5], [32.5, 2.4, 8.8], [36, 1.4, 2.5], 50, 1.3), cInf: 0.5, focus: A.p(36, 1.3, 3), shadowR: 12, stage(t, out) {
+      sheep(out, 36.6, 3, { wool: 1, dirt: true, face: "shock" }, ST, 2.6);
+      who(out, 2, SHEARER, 34.4, 3.1, { expr: "grin", arms: { l: ["out", 1], r: ["out", 1] }, view: [1, 0.3] }, ST); clip(out, t, 35.1, 1.6 + Math.sin(t * 30) * 0.01, 3.1, 0.5, { d: 0.3 }); } });
+  // 22 …live on national TV.: low behind the TV camera: LIVE badge flashes, the lights blaze, the stage in the viewfinder
+  const t22 = S("live on");
+  shot({ at: t22, ...day(), cam: tc([39.5, 1.5, 12.8], [36, 1.6, 3], [38.6, 1.8, 11.4], [36, 1.6, 3], 50, 1.8), cInf: 0.6, focus: A.p(37, 1.8, 9.5), shadowR: 14, stage(t, out) {
+      cam(out, 37.4, 9.6, Math.PI + 0.25, 1.2); A.fx(out, "live" + (Math.floor(t * 3) % 2), (p) => K.drawLive(p.g, Math.floor(t * 3) % 2), 37.6, 2.95, 9.6, 1.0, 0.5, { cw: 512, ch: 256, kind: "basic", bb: true });
+      sheep(out, 36.6, 3, { wool: 1, dirt: true, face: "shock" }, ST, 2.6); who(out, 2, SHEARER, 34.4, 3.1, { expr: "grin", arms: { l: ["out", 1], r: ["out", 1] }, view: [1, 0.3] }, ST); clip(out, t, 35.1, 1.6, 3.1, 0.5, { d: 0.3 });
+      wd(out, "ON TV!", "#c8202e", 36.2, 4.3, 3.5, (t - T("TV")) * 3, 1.8); } });
+  kick1(T("TV"));
+  // 23 A whole nation watches…: rising behind the crowd in front of the giant outdoor screen showing the sheep live
+  const t23 = S("A whole nation");
+  shot({ at: t23, ...day(), cam: tc([18, 1.6, 31], [18, 4.8, 16], [18.5, 3.6, 29], [18, 5.0, 16], 52, 1.5), cInf: 0.4, focus: A.p(18, 5, 16), shadowR: 22, stage(t, out) {
+      screen(out, t, 1, 18, 5.5, 16.25, 12.2);
+      for (let i = 0; i < 16; i++) { const x = 11 + (i % 8) * 2, z = 20 + Math.floor(i / 8) * 2.4 + (i % 2) * 0.5; who(out, 30 + i, FOLK(i + 3), x, z, { expr: "shock", arms: i % 3 ? { l: ["low", 1], r: ["low", 1] } : { l: ["up", 1], r: ["up", 1] }, back: true }, LW + Math.abs(Math.sin(t * 6 + i)) * 0.05); } } });
+  // 24 …a sheep's haircut.: close: the clippers bite into the wool, tufts flying at the lens
+  const t24 = S("a sheep's");
+  shot({ at: t24, ...day(), cam: tc([34.4, 1.6, 7.6], [36.0, 1.5, 3], [34.8, 1.55, 6.8], [36.0, 1.5, 3], 44, 1.0), cInf: 1.0, focus: A.p(36, 1.5, 3), shadowR: 8, stage(t, out) {
+      sheep(out, 36.6, 3, { wool: 0.95, dirt: true, face: "shock" }, ST, 2.6); clip(out, t, 35.6, 1.45 + Math.sin(t * 6) * 0.15, 3.3, 0.55, { d: 0.2 }); tufts(out, t * 1.4, 35.6, 1.2, 3.6, 8, 1.2, 1.2, 0.26); } });
+  // 25 Snip, snip…: fast orbit around the stage, SNIP! SNIP!, wool flying everywhere, the cloud starts to shrink
+  const t25 = S("Snip");
+  shot({ at: t25, ...day(), cam: orbit([36, 0, 3], 4.8, 2.0, -0.6, 0.9, 1.4, 50), cInf: 0.5, focus: A.p(36, 1.4, 3), shadowR: 12, stage(t, out) { const l = t - t25;
+      sheep(out, 36.6, 3, { wool: 0.95 - 0.3 * clamp01(l / 1.1), dirt: true, face: "shock" }, ST, 2.6); who(out, 2, SHEARER, 34.6, 3.1, { expr: "laugh", arms: { l: ["out", 1], r: ["chop", 1] }, view: [1, 0.3] }, ST);
+      clip(out, t, 35.4, 1.5 + Math.sin(t * 8) * 0.2, 3.2, 0.5, { d: 0.25 }); tufts(out, t * 1.6, 36.2, 1.0, 3, 12, 2.4, 2.4, 0.3);
+      wd(out, "SNIP!", "#c8202e", 35.0, 3.3, 3, (t - T("Snip")) * 3, 1.2); wd(out, "SNIP!", "#2a7ac0", 37.4, 3.1, 3, (t - T("snip", T("Snip") + 0.05)) * 3, 1.2); } });
+  kick1(T("Snip")); kick1(T("snip", T("Snip") + 0.05));
+  // 26 …the giant cloud shrinks…: low stage-level angle: the wool pile grows beside him as he shrinks
+  const t26 = S("the giant");
+  shot({ at: t26, ...day(), cam: tc([40.6, 1.0, 8.6], [35.6, 1.6, 3], [40.0, 1.0, 7.8], [35.6, 1.6, 3], 48, 1.4), cInf: 0.6, focus: A.p(36.3, 1.0, 3), shadowR: 10, stage(t, out) { const l = t - t26;
+      sheep(out, 36.6, 3, { wool: 0.62 - 0.5 * clamp01(l / 1.3), dirt: l < 0.6, face: "shock" }, ST, 2.6); pile(out, 34.2, ST, 3.2, 0.3 + l * 0.6, 2.2);
+      tufts(out, t * 1.2, 36, 1.0, 3, 6, 1.6, 1.6, 0.26); mk(out, "SHRINKING!", 36.4, 2.9, 3.2, (t - T("shrinks")) * 3, 1.5, "#ffd23a"); } });
+  // 27 …into a tiny, shivering sheep.: push in on the skinny, shorn sheep shivering, teeth chattering: BRRR!
+  const t27 = S("into a tiny");
+  shot({ at: t27, ...day(), cam: tc([38.2, 1.4, 9.2], [36.3, 1.2, 3], [37.4, 1.3, 7.6], [36.3, 1.2, 3], 46, 1.8), cInf: 0.8, focus: A.p(36.6, 1.0, 3), shadowR: 8, stage(t, out) { const j = Math.sin(t * 60) * 0.025;
+      sheep(out, 36.6 + j, 3, { wool: 0, face: "chatter" }, ST, 2.4); shiver(out, t, 36.6, 1.3, 3.1, 0.45); pile(out, 34.4, ST, 3.0, 1, 2.2);
+      wd(out, "BRRR!", "#4ab0ff", 36.6, 2.3, 3.2, (t - T("shivering")) * 3, 1.2); } });
+  kick1(T("shivering"));
+  // 28 His wool gets auctioned…: the auctioneer on stage bangs his gavel over the wool pile, bidding paddles shoot up: SOLD!
+  const t28 = S("His wool gets");
+  shot({ at: t28, ...day(), cam: tc([31.0, 3.6, 13.6], [35.8, 1.4, 3], [31.8, 3.3, 12.4], [35.8, 1.5, 3], 50, 1.5), cInf: 0.5, focus: A.p(35.5, 1.6, 3), shadowR: 14, stage(t, out) { const bang = (t - T("auctioned")) > 0 && Math.floor((t - T("auctioned")) * 6) % 2 === 0;
+      who(out, 4, AUC, 36.8, 2.6, { expr: "barker_o", arms: { l: ["out", 1], r: [bang ? "chop" : "up", 1] }, extra: hGavel, xk: bang ? "b" : "u", view: [-0.4, 1] }, ST); pile(out, 34.6, ST, 3.0, 1, 2.2);
+      for (let i = 0; i < 5; i++) { const up = t > T("auctioned") + i * 0.08; who(out, 40 + i, FOLK(i + 6), 32.0 + i * 1.3, 7.2 + (i % 2) * 0.5, { expr: "grin", arms: { l: ["low", 1], r: [up ? "up" : "low", 1] }, extra: up ? hPad(3 + i * 4) : undefined, xk: up ? "p" + i : "", back: true }, YD); }
+      wd(out, "SOLD!", "#c8202e", 35.5, 3.6, 3, (t - T("auctioned") - 0.2) * 3, 1.8); } });
+  kick1(T("auctioned") + 0.2);
+  // 29 …for children's charities.: top-down on the table: coins and hearts rain onto a FOR CHARITY tag
+  const t29 = S("for children's");
+  shot({ at: t29, ...day(), cam: (l) => ({ pos: A.p(TB[0], TB[1] + 2.0 - l * 0.35, TB[2] + 0.05), look: A.p(TB[0], TB[1], TB[2]), fov: 46, roll: 0.4 - l * 0.6 }), cInf: 0.8, focus: A.p(TB[0], TB[1], TB[2]), shadowR: 6, stage(t, out) {
+      A.fx(out, "tagC", (p) => DR.label(p, "FOR CHARITY", "#c8202e"), TB[0], TB[1] + 0.012, TB[2], 0.8, 0.27, { cw: 768, ch: 256, kind: "basic", flat: true, rot: -0.1 });
+      for (let i = 0; i < 9; i++) { const ph = clamp01((t - t29) * 1.6 - hh(i, 2) * 0.6); A.fx(out, i % 3 ? "coin" : "heart", (p) => (i % 3 ? K.drawCoin(p.g) : DR.heart(p)), TB[0] + (hh(i, 3) - 0.5) * 0.9, TB[1] + 0.02 + (1 - ph) * 0.8 + i * 0.001, TB[2] + (hh(i, 4) - 0.5) * 0.6, 0.16, 0.16, { cw: 256, ch: 256, kind: "lit", flat: true, rot: i + (1 - ph) * 4 }); } } });
+  // 30 Then he visits parliament.: drone glide toward the round Beehive: the shorn sheep in his little red coat trots up the forecourt
+  const t30 = S("Then he visits");
+  shot({ at: t30, ...day(), cam: tc([PX - 14, 7, 68], [PX - 2, 6, 20], [PX - 8, 3.6, 54], [PX - 2, 4.5, 20], 52, 1.6), cInf: 0.3, focus: A.p(PX, 5, 20), shadowR: 60, stage(t, out) { const l = t - t30;
+      sheep(out, PX - 2, 44 - 3 * l, { wool: 0.3, jacket: false, face: "proud", k: t * 2.4 }, PV, 2.4); walker(out, 3, FARMER, PX - 4, 44.6 - 3 * l, t, [0, -1], { expr: "proud", arms: { l: ["low", 1], r: ["low", 1] } }, PV);
+      A.fx(out, "pflag", (p) => DR.label(p, "PARLIAMENT", "#1c3a8a"), PX - 2, 14, 24, 12, 4.0, { cw: 768, ch: 256, kind: "basic", bb: true }); } });
+  // 31 To meet the Prime Minister.: low hero angle on the Beehive steps: the Prime Minister bends to shake his hoof, photographers flash
+  const t31 = S("To meet");
+  shot({ at: t31, ...day(), cam: tc([PX + 1.8, 0.55, 31.5], [PX + 0.2, 2.0, 23], [PX + 1.4, 0.6, 30.2], [PX + 0.2, 2.1, 23], 50, 1.5), cInf: 0.6, focus: A.p(PX, 1.4, 25.2), shadowR: 14, stage(t, out) {
+      sheep(out, PX + 0.9, 25.3, { wool: 0.3, face: "happy", flip: true }, PV, 2.2); who(out, 5, PM, PX - 0.6, 25.1, { expr: "laugh", arms: { l: ["low", 1], r: ["out", 1] }, view: [1, 0.3] }, PV);
+      lab(out, "PRIME MINISTER", "#1c2a4a", PX + 0.2, 2.75, 25.6, (t - T("Prime")) * 3, 1.7); flashes(out, t, PX, 1.6, 27, 5, 6); } });
+  kick1(T("Minister"));
+  // 32 A sheep.: tracking alongside the sheep trotting past a line of stunned politicians; BAA!
+  const t32 = S("sheep", T("Minister"));
+  shot({ at: t32, ...day(), cam: (l) => ({ pos: A.p(PX - 6 + 2.0 * l, 1.0, 34), look: A.p(PX - 3.6 + 2.0 * l, 1.0, 28), fov: 50, roll: 0 }), cInf: 0.6, focus: A.p(PX - 3.5, 1.0, 28.5), shadowR: 14, stage(t, out) { const l = t - t32;
+      sheep(out, PX - 4.4 + 2.2 * l, 29.4, { wool: 0.3, face: "proud", k: t * 2.6 }, PV, 2.2);
+      for (let i = 0; i < 5; i++) who(out, 50 + i, MP(i), PX - 7 + i * 1.6, 27.0, { expr: i % 2 ? "shock" : "annoyed", arms: i % 2 ? { l: ["face", 1], r: ["low", 1] } : { l: ["hips", 1], r: ["hips", 1] } }, PV);
+      mk(out, "BAA!", PX - 3.6 + 2.2 * l, 2.3, 29.4, (t - T("sheep", T("Minister"))) * 3, 0.8, "#ffd23a"); } });
+  // 33 In parliament.: drone orbit around the Beehive, tiny sheep on the steps, confetti of paper
+  const t33 = S("In parliament");
+  shot({ at: t33, ...day(), cam: orbit([PX, 0, 0], 70, 26, 0.5, -0.4, 14, 50), cInf: 0.2, focus: A.p(PX, 10, 0), shadowR: 90, stage(t, out) {
+      sheep(out, PX, 26, { wool: 0.3, face: "proud" }, PV, 3.0); lab(out, "BAA-LIAMENT", "#1c3a8a", PX, 52, 0, (t - T("parliament", t32)) * 3, 26); } });
+  // 34 He even gets his own books.: top-down: books flutter down onto the table and stack up
+  const t34 = S("He even");
+  shot({ at: t34, ...day(), cam: (l) => ({ pos: A.p(TB[0] - 0.05, TB[1] + 1.9 - l * 0.3, TB[2] + 0.35), look: A.p(TB[0], TB[1], TB[2]), fov: 48, roll: -0.3 + l * 0.4 }), cInf: 0.8, focus: A.p(TB[0], TB[1], TB[2]), shadowR: 6, stage(t, out) {
+      const C = ["#2a7ac0", "#c8303a", "#2f8a3a", "#e8a02a"]; for (let i = 0; i < 4; i++) { const ph = clamp01((t - t34) * 2.4 - i * 0.45); if (ph <= 0) continue; A.fx(out, "book" + i, (p) => K.drawBook(p.g, C[i]), TB[0] + (i - 1.5) * 0.36, TB[1] + 0.02 + i * 0.002 + (1 - ph) * 0.7, TB[2] + (i % 2 ? 0.08 : -0.08), 0.34, 0.45, { cw: 384, ch: 512, kind: "lit", flat: true, rot: (i - 1.5) * 0.2 + (1 - ph) * 3 }); }
+      mk(out, "BOOKS!", TB[0], TB[1] + 0.35, TB[2] + 0.3, (t - T("books")) * 3, 0.32, "#ffd23a"); } });
+  kick1(T("books"));
+  // 35 But wait…: stylized stinger: drama rays spin behind the shorn sheep raising one eyebrow
+  const t35 = S("But wait");
+  const sting = (key, face) => ({ ...day(), cam: (l) => ({ pos: A.p(PX + 300, 2001.4, 6 - l * 0.8), look: A.p(PX + 300, 2001.2, 0), fov: 44, roll: Math.sin(l * 2) * 0.03 }), cInf: 0, focus: A.p(PX + 300, 2001, 0), shadowR: 8, stage(t, out, c) {
+      screenCard(out, c, "rays" + (Math.floor(t * 8) % 12), (p) => K.drawRays(p.g, Math.floor(t * 8) % 12 * 0.05), 8, 1024, 1820, "basic");
+      sheep(out, PX + 300, 0, { wool: 0, face }, 2000.0, 2.4); } });
+  shot({ at: t35, ...sting("w", "sly") }); kick1(T("wait"));
+  // 36 …it gets weirder.: same stinger, WEIRDER slams
+  const t36 = S("it gets weirder");
+  shot({ at: t36, ...sting("x", "shock"), stage(t, out, c) { screenCard(out, c, "rays" + (Math.floor(t * 8) % 12), (p) => K.drawRays(p.g, Math.floor(t * 8) % 12 * 0.05, "#0a2a4a", "#1a5a8a"), 8, 1024, 1820, "basic");
+      sheep(out, PX + 300, 0, { wool: 0, face: "shock" }, 2000.0, 2.4); wd(out, "WEIRDER!", "#7a4ab0", PX + 300, 2002.6, 0.3, (t - T("weirder")) * 3, 1.8); } });
   kick1(T("weirder"));
-  // 30 He traded Alice Cooper…: tracking along the sidewalk as Kyle hands the VIP pass to a rock fan, who screams with joy
-  const t30 = S("He traded Alice");
-  shot({ at: t30, ...day2(), cam: (l) => ({ pos: A.p(40 + 0.9 * l, 1.3, 10.6), look: A.p(42.5 + 0.9 * l, 1.25, 15.4), fov: 48, roll: 0 }), cInf: 0.6, focus: A.p(43, 1.25, 15.4), shadowR: 12, stage(t, out) { const u = clamp01((t - T("Alice", t30)) * 1.5);
-      who(out, 1, KYLE, 42.2, 15.4, { expr: "grin", arms: { l: ["low", 1], r: ["out", 1] } }, SW); who(out, 10, FAN, 43.8, 15.4, { expr: u > 0.5 ? "laugh" : "gasp", arms: { l: ["out", 1], r: u > 0.6 ? ["up", 1] : ["out", 1] } }, SW);
-      pass(out, lerp(42.6, 43.5, u), 1.2 + Math.sin(u * Math.PI) * 0.3, 15.4, 0.36, { d: 0.25 }); globe(out, t, lerp(43.4, 42.6, u), 1.15, 15.4, 0.3, { d: 0.25 }); } });
-  // 31 …for a snow globe.: slow orbit close on the snow globe in Kyle's hands, snow swirling, Kyle shrugs grinning
-  const t31 = S("for a snow");
-  shot({ at: t31, ...day2(), cam: orbit([42.2, 0, 15.4], 1.9, 1.4, Math.PI - 0.3, 0.35, 1.35, 44), cInf: 1.0, focus: A.p(42.2, 1.3, 15.4), shadowR: 8, stage(t, out) {
-      who(out, 1, KYLE, 42.2, 15.4, { expr: "grin", arms: { l: ["hold", 1], r: ["hold", 1] }, headTilt: 8 }, SW); globe(out, t, 42.2, 1.22, 15.4, 0.5, { d: 0.25 }); sparkle(out, t, 42.2, 1.3, 15.6, 0.25, 3);
-      wd(out, "...SNOW GLOBE?", "#4ab0ff", 42.2, 2.35, 15.4, (t - T("globe")) * 3, 1.2); } });
-  kick1(T("globe"));
-  // 32 His fans were furious.: drone descends on an angry crowd in the street waving signs, a phone of furious comments up front
-  const t32 = S("His fans");
-  shot({ at: t32, ...day2(), cam: tc([-4, 7.5, 18.5], [-2, 1.2, 9.5], [-3.2, 3.2, 15.5], [-2, 1.4, 9.5], 50, 1.9), cInf: 0.5, focus: A.p(-2, 1.4, 9.8), shadowR: 18, stage(t, out) {
-      const S1 = ["WHY?!", "NOOO!", "BOO!", "WHAT?!", "WHY?!", "NOOO!"]; for (let i = 0; i < 6; i++) { const x = -5 + i * 1.25, z = 9.2 + (i % 2) * 1.2, b = Math.abs(Math.sin(t * 7 + i)) * 0.1;
-        who(out, 20 + i, FOLK(i + 2), x, z, { expr: i % 2 ? "angry" : "annoyed", arms: { l: ["up", 1], r: ["low", 1] } }, RD + b); picket(out, S1[i], i % 2 ? "#c8202e" : "#2a2a36", x - 0.3, 2.35 + b, z, 0.55); }
-      A.fx(out, "angry" + Math.min(5, Math.floor((t - t32) * 3) + 1), (p) => K.drawAngry(p.g, Math.min(5, Math.floor((t - t32) * 3) + 1)), -1.2, 1.6, 13.2, 0.62, 1.13, { cw: 384, ch: 704, kind: "lit", bb: true }); } });
-  kick1(T("furious"));
-  // 33 But an actor who collects snow globes…: tracking alongside the actor strolling down the sidewalk with an armful of snow globes, sparkles
-  const t33 = S("But an");
-  shot({ at: t33, ...day2(), cam: (l) => ({ pos: A.p(-50 + 1.2 * l, 1.25, 1.6), look: A.p(-47.5 + 1.2 * l, 1.3, 4.6), fov: 48, roll: 0 }), cInf: 0.6, focus: A.p(-47, 1.3, 4.6), shadowR: 12, stage(t, out) { const l = t - t33, x = -47.4 + 1.2 * l;
-      walker(out, 11, ACTOR, x, 4.6, t, [1, 0], { expr: "proud", arms: { l: ["hold", 1], r: ["hold", 1] } }, SW);
-      for (let i = 0; i < 4; i++) globe(out, t + i, x + (i - 1.5) * 0.2, 1.0 + (i % 2) * 0.28, 4.6, 0.26, { d: 0.25 + i * 0.02 });
-      lab(out, "ACTOR", "#1d1b24", x, 2.4, 4.6, (t - T("actor")) * 3, 1.0); mk(out, "COLLECTOR!", x + 0.2, 2.9, 4.6, (t - T("collects")) * 3, 1.0, "#ffd23a"); } });
-  // 34 …paid with a movie role.: the clapperboard snaps shut in front of Kyle and the actor; crane up; ACTION!
-  const t34 = S("paid with");
-  shot({ at: t34, ...day2(), cam: tc([-43.4, 1.0, 0.6], [-43.6, 1.5, 4.6], [-43.5, 1.7, 1.2], [-43.6, 1.6, 4.6], 48, 1.6), cInf: 0.8, focus: A.p(-43.6, 1.5, 4.6), shadowR: 10, stage(t, out) { const c = T("role", t34), open = t < c ? 1 : clamp01(1 - (t - c) * 8);
-      who(out, 11, ACTOR, -44.4, 4.7, { expr: "smile", arms: { l: ["hold", 1], r: ["point", 1] } }, SW); globe(out, t, -44.75, 1.05, 4.7, 0.26, { d: 0.25 });
-      who(out, 1, KYLE, -42.8, 4.7, { expr: t > c ? "laugh" : "grin", arms: { l: ["out", 1], r: ["out", 1] } }, SW); clapper(out, open, -43.4, 1.35, 4.7, 0.6);
-      wd(out, "ACTION!", "#c8202e", -43.6, 2.4, 4.6, (t - c) * 3, 1.2); } });
-  kick1(T("role"));
-  // 35 And a tiny Canadian town…: drone fly-over of the whole prairie town: grain elevator, Main Street, townsfolk waving, maple leaves drift
-  const t35 = S("And a tiny");
-  shot({ at: t35, ...day2(), cam: tc([-120, 32, 60], [-20, 2, 0], [-70, 18, 34], [0, 2, -4], 52, 2.0), cInf: 0.3, focus: A.p(0, 2, 0), shadowR: 90, stage(t, out) {
-      for (let i = 0; i < 8; i++) who(out, 30 + i, FOLK(i), -12 + i * 3.2, 4.4 + (i % 2) * 11, { expr: "laugh", arms: { l: ["up", 1], r: ["up", 1] } }, SW + Math.abs(Math.sin(t * 6 + i)) * 0.15);
-      leaf(out, t, -40, 18, 10, 10, 30, 14); lab(out, "TINY TOWN", "#e0262e", -30, 30, 0, (t - T("tiny", t35)) * 3, 18); } });
-  // 36 …traded a whole house…: crane down onto THE HOUSE wearing a giant red bow, townsfolk wheel out a huge key; WHOLE HOUSE!
-  const t36 = S("traded a whole");
-  shot({ at: t36, ...day2(), cam: tc([-6, 9, 13], [0, 4, -8], [-4.5, 3.0, 8.5], [0, 3.8, -8], 50, 1.3), cInf: 0.5, focus: A.p(0, 4, -8), shadowR: 26, stage(t, out) {
-      bow(out, 0, 7.0 + Math.sin(t * 5) * 0.08, -5.8, 4.2, { normal: [0, 0, 1] }); for (let i = 0; i < 4; i++) who(out, 30 + i, FOLK(i), -3 + i * 2, 1.0 + (i % 2) * 0.6, { expr: "laugh", arms: { l: ["up", 1], r: ["up", 1] } }, GR + Math.abs(Math.sin(t * 6 + i)) * 0.12);
-      wd(out, "A WHOLE HOUSE!", "#e0262e", 0, 9.6, -6, (t - T("house", t36)) * 3, 4.6); } });
-  kick1(T("house", t36));
-  // 37 …for that role.: orbit around Kyle on the porch holding the clapperboard while the mayor hands over the key; confetti
-  const t37 = S("for that role");
-  shot({ at: t37, ...day2(), cam: orbit([0, 0, -4.6], 4.2, 1.6, -0.45, 0.6, 1.5, 48), cInf: 0.6, focus: A.p(0, 1.5, -4.6), shadowR: 12, stage(t, out) {
-      who(out, 1, KYLE, -0.7, -4.6, { expr: "laugh", arms: { l: ["out", 1], r: ["up", 1] } }, 0.5); clapper(out, 0, -0.35, 2.3, -4.6, 0.45);
-      who(out, 12, { ...FOLK(4), jacket: "#2a3a5a", hat: "hair", hair: "#9a9aa0", build: "stout" }, 0.8, -4.6, { expr: "smile", arms: { l: ["out", 1], r: ["low", 1] } }, 0.5); key(out, 0.3, 1.2, -4.5, 0.6, { d: 0.25 });
-      confetti(out, t, 0, 3.0, -4.0, 5, 5); } });
-  // 38 Fourteen trades.: low fast tracking along the sidewalk past all the trade items lined up in order, the 14 TRADES board
-  const t38 = S("Fourteen");
-  shot({ at: t38, ...day2(), cam: (l) => ({ pos: A.p(-5 + 4.0 * l, 1.1, 10.4), look: A.p(-2.5 + 4.0 * l, 0.9, 4.4), fov: 50, roll: 0 }), cInf: 0.6, focus: A.p(0, 0.7, 4.4), shadowR: 14, stage(t, out) {
-      const xs = [-5, -3.6, -2.2, -0.6, 1.2, 3.0, 5.2, 8.0]; clip(out, xs[0], 0.35, 4.4, 0.5, { d: 0 }); fish(out, t, xs[1], 0.35, 4.4, 0.5); knob(out, xs[2], 0.4, 4.4, 0.4, { d: 0 }); stove(out, t, xs[3], 0.45, 4.4, 0.8, { d: 0 }); gen(out, t, xs[4], 0.55, 4.4, 0.9, { d: 0 });
-      keg(out, xs[5], 0.55, 4.4, 0.55, { d: 0 }); sled(out, xs[6], 0.6, 4.4, 2.0, { d: 0 }); globe(out, t, xs[7], 0.5, 4.4, 0.45, { d: 0 });
-      bd(out, "b14", "14", "TRADES!", "#e0262e", -1.6 + 4.0 * (t - t38), 1.75, 4.0, (t - T("Fourteen")) * 3, 2.0); } });
-  kick1(T("trades"));
-  // 39 And it all started when…: loop: back at the garden table, Kyle picks up the tiny red paperclip; the camera pushes in to match the hook
+  // 37 Years later, they shear him again…: drone skimming the sea toward the iceberg; woolly again, the sheep and the shearer stand on top
+  const t37 = S("Years later");
+  shot({ at: t37, ...day(), cam: (l) => { const u = glide(clamp01(l / 1.7)); return { pos: A.p(IB[0] - 30 + 21 * u, 7.5 - 0.5 * u, IB[2] + 40 - 25 * u), look: A.p(IB[0], 4.5, IB[2]), fov: 50, roll: 0 }; }, cInf: 0.3, focus: A.p(IB[0], 4, IB[2]), shadowR: 30, stage(t, out) {
+      sheep(out, IB[0] + 0.8, IB[2] + 1.0, { wool: 0.85, face: "neutral" }, IC, 2.4); who(out, 2, SHEARER, IB[0] - 1.2, IB[2] + 1.2, { expr: "grin", arms: { l: ["low", 1], r: ["up", 1] }, extra: hClip }, IC);
+      for (let i = 0; i < 3; i++) gull(out, t, IB[0] - 8 + i * 6 + Math.sin(t + i) * 2, 9 + i, IB[2] + 6, i); } });
+  // 38 On an iceberg.: water-level angle up at the iceberg towering out of the sea: ICEBERG?!
+  const t38 = S("On an");
+  shot({ at: t38, ...day(), cam: tc([IB[0] + 8, 2.6, IB[2] + 20], [IB[0], 5.2, IB[2]], [IB[0] + 6.4, 2.4, IB[2] + 17], [IB[0], 5.4, IB[2]], 52, 1.3), cInf: 0.4, focus: A.p(IB[0], 4.5, IB[2]), shadowR: 22, stage(t, out) {
+      sheep(out, IB[0] + 0.8, IB[2] + 1.6, { wool: 0.85, face: "shock" }, IC, 2.4); who(out, 2, SHEARER, IB[0] - 1.2, IB[2] + 1.4, { expr: "grin", arms: { l: ["low", 1], r: ["up", 1] }, extra: hClip }, IC);
+      wd(out, "ICEBERG?!", "#2a7ac0", IB[0], 8.8, IB[2] + 1, (t - T("iceberg")) * 3, 4.0); } });
+  kick1(T("iceberg"));
+  // 39 Floating in the ocean.: wide orbit around the iceberg, gulls circling, waves glinting
+  const t39 = S("Floating");
+  shot({ at: t39, ...day(), cam: orbit([IB[0], 0, IB[2]], 19, 8, 0.5, -0.5, 4.2, 50), cInf: 0.3, focus: A.p(IB[0], 4, IB[2]), shadowR: 30, stage(t, out) {
+      sheep(out, IB[0] + 0.8, IB[2] + 1.6, { wool: 0.85, face: "sad" }, IC, 2.4); who(out, 2, SHEARER, IB[0] - 1.2, IB[2] + 1.4, { expr: "grin", arms: { l: ["low", 1], r: ["up", 1] }, extra: hClip }, IC);
+      for (let i = 0; i < 4; i++) gull(out, t, IB[0] + Math.cos(t * 0.8 + i * 1.6) * 9, 10 + i * 0.8, IB[2] + Math.sin(t * 0.8 + i * 1.6) * 9, i, 1.2); } });
+  // 40 Why an iceberg?: close on the sheep on the ice, head tilting, ? marks
+  const t40 = S("Why an");
+  shot({ at: t40, ...day(), cam: tc([IB[0] + 3.0, 5.4, IB[2] + 8.4], [IB[0] + 0.6, 5.2, IB[2] + 1.6], [IB[0] + 2.4, 5.3, IB[2] + 7.0], [IB[0] + 0.6, 5.2, IB[2] + 1.6], 44, 1.2), cInf: 0.8, focus: A.p(IB[0] + 0.8, 5, IB[2] + 1.6), shadowR: 8, stage(t, out) {
+      sheep(out, IB[0] + 0.8, IB[2] + 1.6, { wool: 0.85, face: "confused", rot: Math.sin(t * 3) * 0.06 }, IC, 2.4); mk(out, "?", IB[0] + 0.2, 6.4, IB[2] + 1.6, (t - T("Why")) * 3, 0.6, "#ffd23a"); mk(out, "?!", IB[0] + 1.6, 6.6, IB[2] + 1.6, (t - T("iceberg", T("Why"))) * 3, 0.7, "#ff8a3a"); } });
+  // 41 Honestly? No idea.: low angle on the ice: the shearer and the sheep both shrug; NO IDEA
+  const t41 = S("Honestly");
+  shot({ at: t41, ...day(), cam: tc([IB[0] - 0.5, 4.5, IB[2] + 7.0], [IB[0], 5.4, IB[2] + 1.4], [IB[0] - 0.2, 4.6, IB[2] + 6.0], [IB[0], 5.4, IB[2] + 1.4], 48, 1.5), cInf: 0.6, focus: A.p(IB[0], 5, IB[2] + 1.4), shadowR: 10, stage(t, out) {
+      sheep(out, IB[0] + 0.9, IB[2] + 1.6, { wool: 0.85, face: "sly", flip: true }, IC, 2.4); who(out, 2, SHEARER, IB[0] - 0.9, IB[2] + 1.4, { expr: "nervous", arms: { l: ["shrug", 1], r: ["shrug", 1] } }, IC);
+      wd(out, "NO IDEA!", "#5a5e66", IB[0], 7.4, IB[2] + 1.5, (t - T("No")) * 3, 2.2); } });
+  kick1(T("idea"));
+  // 42 And it all started because…: loop: back in front of the cave, the giant woolly sheep peeks out; ends on the hook framing
   const tL = S("And it all");
-  shot({ at: tL, ...day2(), cam: tc([TB[0] + 2.2, 1.0, TB[2] + 2.4], [TB[0], 1.2, TB[2] - 0.6], [TB[0] + 1.0, 1.35, TB[2] + 1.2], [TB[0], 1.45, TB[2] - 0.6], 48, END - tL), cInf: 0.8, focus: A.p(TB[0], 1.3, TB[2] - 0.6), shadowR: 10, stage(t, out) { const u = clamp01((t - tL) * 1.2);
-      who(out, 1, KYLE, TB[0], TB[2] - 0.75, { expr: u > 0.6 ? "sly" : "smile", arms: { l: ["low", 1], r: u > 0.5 ? ["up", 1] : ["out", 1] } }, GR);
-      clip(out, TB[0] + 0.32, lerp(TB[1] + 0.05, 2.15, smooth(u)), TB[2] - 0.6, lerp(0.14, 0.5, smooth(u)), { shine: u > 0.6, d: 0.3 }); sparkle(out, t, TB[0] + 0.35, 2.1, TB[2] - 0.4, 0.2, u > 0.6 ? 3 : 0); } });
+  shot({ at: tL, ...day(), cam: tc([-29.5, 2.2, -10.0], [-27.5, 1.5, -22.5], [-25.6, 0.75, -13.4], [-27.0, 1.7, -22.5], 54, END - tL), cInf: 0.6, focus: A.p(-26.5, 1.2, -21.6), shadowR: 16, stage(t, out) { const u = clamp01((t - tL) / (END - tL));
+      sheep(out, lerp(-25.6, -27.6, u), lerp(-23.2, -21.6, u), { wool: 1, dirt: true, face: "sly", k: t * 1.6 }, G);
+      walker(out, 2, SHEARER, lerp(-33, -30.0, u), -21.2, t, [1, 0], { stride: 1.2, expr: "sly", arms: { l: ["low", 1], r: ["out", 1] } }, G); } });
   SHOTS = D.map((s, i) => ({ ...s, a: s.a ?? s.at, b: i + 1 < D.length ? (D[i + 1].a ?? D[i + 1].at) : END + 0.01 }));
   SHOTS.forEach((s, i) => { const base = s.cam, ph = (s.loop ? 0 : (s.at ?? s.a ?? 0)) * 1.7, w = 0.004, dur = s.b - s.a; s.cam = (l0, ...r) => { const l = s.loop ? Math.max(0, dur - l0 - 1 / FPS) : l0, c = base(l, ...r);
     return { ...c, pos: [c.pos[0] + w * Math.sin(l * 1.1 + ph), c.pos[1] + w * 0.7 * Math.sin(l * 1.6 + ph * 2), c.pos[2] + w * Math.sin(l * 0.9 + ph * 3)] }; }; });

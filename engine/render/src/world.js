@@ -35,6 +35,7 @@ export const ZOO = [-11000, 0, 45000];   // 2026 Edinburgh Zoo, Sir Nils Olav (t
 export const DEX = [-11000, 0, 54000];   // 1790s Newburyport (Lord Timothy Dexter): High Street along x (cobbles z 6..14), yard of 40 statue columns x 24..56 z 17..32, mansion z 34..46, wharf z -14..1 + ship z -19, harbour to -z; ISLAND dock at x 600..820
 export const BLEN = [-11000, 0, 63000];   // 2019 Blenheim Palace (the gold toilet "America"): Great Court gravel x -32..32 z 0..62, main block z -24..0 with portico (steps top y 0.9), wings x +-32..42, drive + gate piers z 104; LOO bathroom at local x 200 (toilet x 200 z -2.9), COURT room at x -200, workshop at x -120
 export const CLIP = [-11000, 0, 72000];   // 2005-06 one red paperclip: prairie town Main Street along x (road z 6..14), THE HOUSE at the origin (porch z -6..-3.4), fire hall x 14..28 z 17+, box truck on the highway x 200..208 z 3.6..6
+export const SHREK = [-11000, 0, 90000];   // 2004-06 Shrek the sheep, New Zealand high country: CAVE x -25 z -24 (mouth faces +z), FARM woolshed x 28..52 z -22..-8, stage x 32..40 z 0..6 (top 0.5), screen x 12..24 z 16, table x 45..47.4 z 4 (top 0.8); PARLIAMENT Beehive at x 400; ICEBERG at z 3200 (top y 4.0)
 export const OCEAN = [8000, 0, 0];        // sea starts at x = 8000; New York skyline at x = 12500
 const RY = 2000;
 export const ROOM = { office: [0, RY, 0], bank: [200, RY, 0], living: [400, RY, 0], interro: [600, RY, 0], showroom: [800, RY, 0], oval: [1000, RY, 0], motel: [1200, RY, 0] };
@@ -1031,6 +1032,89 @@ export class World {
       // low far hills (prairie)
       for (let i = 0; i < 12; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); const a = (i / 12) * Math.PI * 2; m.scale(420 + (i % 3) * 90, 40 + (i % 4) * 16, 300); m.translate(sx + 300 + Math.cos(a) * 1300, -2, sz + Math.sin(a) * 1100); b.add(m, L("clHill" + (i % 3), ["#9aaa5a", "#b8b064", "#8a9a52"][i % 3])); }
     }
+    // ---- SHREK (Shrek the sheep, x -11000 z 90000, beyond the global grass): New Zealand high country (Bendigo Station, Otago style).
+    //      Golden tussock y 0.10 (x/z +-1500, to z +1600 under the sea edge). CAVE: rock outcrop around x -25 z -32 (cliff ~10 m), dark cave mouth
+    //      facing +z at x -25 z -23.9 (half-disc r 2.6 x 2.9), boulders either side. FARM: paddock lawn x 10..70 z -30..20 (y 0.12), gravel yard
+    //      x 24..56 z -6..10 (y 0.135), WOOLSHED x 28..52 z -22..-8 (walls 4.2, rust roof, open door x 37..43 at z -8), sheep pen x 54..66 z -8..6,
+    //      shearing STAGE x 32..40 z 0..6 (top y 0.5) with two light stands at x 31 / 41 z 6.6, big outdoor SCREEN frame x 12..24 (y 2..9) at z 16,
+    //      insert TABLE x 45..47.4 z 3.4..4.6 (top y 0.8), farmhouse x 60..72 z -36..-26, pine shelterbelt z -44. Snowy ranges at z -650..-900.
+    //      PARLIAMENT at local x 400: the Beehive (round, 10 floors, r 19.5, top y ~41) at x 400 z 0, steps z 19.5..24 (top y 0.9), forecourt paving
+    //      x 370..430 z 24..90 (y 0.12), lawn x 330..490 z -50..130 (y 0.11), stone Parliament House x 432..500 z -24..18 (h 18).
+    //      SEA to +z from z 1600 (water y -0.3, added to buildWater); ICEBERG at local [0, 0, 3200]: flat snow top x -6..6 z -4..4 at y 4.0.
+    {
+      const [sx, , sz] = SHREK, L = (k, c) => lam(k, () => ({ color: c }));
+      b.add(quadUp(sx - 1500, sx + 1500, sz - 1500, sz + 1600, 0.10, 60), lam("shTuss", () => ({ map: GT.fieldTex("shTuss", "#bfae62") })));
+      b.add(quadUp(sx + 10, sx + 70, sz - 30, sz + 20, 0.12, 8), lam("shLawn", () => ({ map: GT.fieldTex("shLawn", "#86ac4e") })));
+      b.add(quadUp(sx + 24, sx + 56, sz - 6, sz + 10, 0.135, 6), lam("shYard", () => ({ map: PT.gravelTex() })));
+      // tussock clumps (avoid the farm and the cave front)
+      const tus = [L("shTu0", "#c8b066"), L("shTu1", "#a8984e"), L("shTu2", "#d4bc74")];
+      for (let i = 0; i < 900; i++) { const x = (hh(i, 11) - 0.5) * 360, z = (hh(i, 12) - 0.5) * 300 - 20;
+        if (x > 6 && x < 74 && z > -34 && z < 24) continue; if (x > -36 && x < -14 && z > -26 && z < 4) continue; if (Math.abs(x) < 9 && z > -6) continue;
+        const s = 0.5 + hh(i, 13) * 0.7, c = new THREE.ConeGeometry(0.45 * s, 0.9 * s, 6); c.translate(sx + x, 0.1 + 0.45 * s, sz + z); b.add(c, tus[i % 3]); }
+      // CAVE outcrop
+      const rock = [L("shRock0", "#8c8678"), L("shRock1", "#7a7468"), L("shRock2", "#9a9486")];
+      const boulder = (x, y, z, ax, ay, az, k) => { const g = new THREE.IcosahedronGeometry(1, 1); g.scale(ax, ay, az); g.rotateY(k * 1.3); g.translate(sx + x, y, sz + z); b.add(g, rock[k % 3]); };
+      boulder(-25, 4, -32, 14, 9.5, 8.1, 0); boulder(-36, 2.5, -30, 7, 5.5, 6, 1); boulder(-14, 2.2, -30, 6.5, 5, 6, 2); boulder(-25, 10, -36, 10, 6, 7, 1);
+      boulder(-30.4, 0.9, -24.2, 2.0, 1.7, 1.6, 2); boulder(-19.8, 0.8, -24.3, 1.8, 1.5, 1.5, 0); boulder(-40, 1.0, -22, 2.4, 1.6, 2.0, 0); boulder(-9, 0.7, -23, 1.6, 1.1, 1.4, 1);
+      for (let i = 0; i < 14; i++) boulder(-60 + i * 9 + hh(i, 2) * 4, 0.3, -20 - hh(i, 3) * 30, 0.8 + hh(i, 4), 0.6 + hh(i, 5) * 0.6, 0.8 + hh(i, 6), i);
+      { const m = new THREE.CircleGeometry(1, 28, 0, Math.PI); m.scale(2.6, 2.9, 1); m.translate(sx - 25, 0.1, sz - 23.9); b.add(m, L("shCave", "#141218"));
+        const m2 = new THREE.CircleGeometry(1, 28, 0, Math.PI); m2.scale(2.2, 2.5, 1); m2.translate(sx - 25, 0.1, sz - 23.85); b.add(m2, L("shCave2", "#08070a")); }
+      // hills behind the cave + snowy ranges
+      for (let i = 0; i < 7; i++) { const m = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(70 + (i % 3) * 30, 18 + (i % 4) * 8, 50); m.translate(sx - 220 + i * 75, -1, sz - 120 - (i % 2) * 40); b.add(m, L("shHill" + (i % 3), ["#b0a05a", "#9e9050", "#c2b068"][i % 3])); }
+      for (let i = 0; i < 11; i++) { const x = -900 + i * 180 + hh(i, 7) * 60, z = -760 - hh(i, 8) * 220, r = 260 + hh(i, 9) * 120, h = 170 + hh(i, 10) * 110;
+        const c = new THREE.ConeGeometry(r, h, 9); c.translate(sx + x, h / 2 - 2, sz + z); b.add(c, L("shMtn" + (i % 2), ["#7a7688", "#6a6878"][i % 2]));
+        const s = new THREE.ConeGeometry(r * 0.36, h * 0.36, 9); s.translate(sx + x, h - h * 0.18 - 1.5, sz + z); b.add(s, L("shSnow", "#f4f6fa")); }
+      for (let i = 0; i < 8; i++) { const a = -0.6 + i * 0.45, d = 1100; const c = new THREE.ConeGeometry(320, 160, 9); c.translate(sx + (i % 2 ? 1 : -1) * (1150 + hh(i, 3) * 200), 78, sz - 300 + i * 120); b.add(c, L("shMtn1", "#6a6878")); }
+      // WOOLSHED
+      const wood = lam("shWood", () => ({ map: GT.plasterTex("shWood", "#a88a64") })), rust = L("shRust", "#a8482e"), trim = L("shTrim", "#f2ede2"), dark = L("shDark", "#2a2218");
+      b.add(boxGeo(sx + 28, 0, sz - 22, sx + 52, 4.2, sz - 8, 3), wood);
+      { const r = new THREE.CylinderGeometry(8.4, 8.4, 25.2, 3); r.rotateZ(Math.PI / 2); r.rotateX(-Math.PI / 2); r.scale(1, 0.34, 1.0); r.translate(sx + 40, 4.2 + 8.4 * 0.17, sz - 15); b.add(r, rust); }
+      b.add(boxGeo(sx + 37, 0.12, sz - 8.06, sx + 43, 3.4, sz - 7.95, 1), dark); b.add(boxGeo(sx + 36.7, 3.4, sz - 8.1, sx + 43.3, 3.6, sz - 7.9, 1), trim);
+      for (const wx of [30, 46.5]) b.add(boxGeo(sx + wx, 1.6, sz - 8.05, sx + wx + 3, 3.0, sz - 7.95, 1), L("shWin", "#2e3a46"));
+      b.add(boxGeo(sx + 28, 0.12, sz - 8.2, sx + 52, 0.4, sz - 7.9, 2), trim);
+      // sheep pen (post + 2 rails), gate gap at x 54 z -2..1
+      const post = L("shPost", "#6a4e32"), rail = L("shRail", "#9a7a52");
+      const fence = (x0, z0, x1, z1) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 2)); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, z = z0 + (z1 - z0) * i / n; b.add(boxGeo(sx + x - 0.07, 0.1, sz + z - 0.07, sx + x + 0.07, 1.2, sz + z + 0.07, 1), post); }
+        for (const y of [0.55, 1.0]) { if (x0 === x1) b.add(boxGeo(sx + x0 - 0.03, y, sz + Math.min(z0, z1), sx + x0 + 0.03, y + 0.1, sz + Math.max(z0, z1), 2), rail); else b.add(boxGeo(sx + Math.min(x0, x1), y, sz + z0 - 0.03, sx + Math.max(x0, x1), y + 0.1, sz + z0 + 0.03, 2), rail); } };
+      fence(54, -8, 66, -8); fence(54, 6, 66, 6); fence(66, -8, 66, 6); fence(54, -8, 54, -2); fence(54, 1, 54, 6);
+      // shearing stage + light stands
+      b.add(boxGeo(sx + 32, 0, sz + 0, sx + 40, 0.5, sz + 6, 2), lam("shStage", () => ({ map: planksHD() })));
+      b.add(boxGeo(sx + 31.9, 0.44, sz - 0.1, sx + 40.1, 0.52, sz + 6.1, 2), L("shStageT", "#8a6a44"));
+      for (const lx of [31, 41]) { b.add(cyl(0.05, 0.05, 3.2, 6, sx + lx, 1.6, sz + 6.6), L("shStand", "#2a2a30")); for (let k = 0; k < 3; k++) { const a = k * 2.1; b.add(beam(V(sx + lx, 0.9, sz + 6.6), V(sx + lx + Math.cos(a) * 0.6, 0.1, sz + 6.6 + Math.sin(a) * 0.6), 0.03, 0.03), L("shStand", "#2a2a30")); }
+        b.add(boxGeo(sx + lx - 0.35, 3.0, sz + 6.3, sx + lx + 0.35, 3.6, sz + 6.9, 1), L("shStand", "#2a2a30")); b.add(boxGeo(sx + lx - 0.28, 3.06, sz + 6.26, sx + lx + 0.28, 3.54, sz + 6.3, 1), L("shLampF", "#fff6d0")); }
+      // big outdoor screen frame (screen card in the story at z 16.25, normal +z)
+      b.add(boxGeo(sx + 11.6, 1.6, sz + 15.6, sx + 24.4, 9.4, sz + 16.2, 1), L("shScr", "#1a1a20")); for (const px of [13, 23]) b.add(boxGeo(sx + px - 0.2, 0, sz + 15.7, sx + px + 0.2, 1.7, sz + 16.1, 1), L("shScr", "#1a1a20"));
+      // insert table
+      { const t = L("shTbl", "#a8784a"); b.add(boxGeo(sx + 45, 0.74, sz + 3.4, sx + 47.4, 0.8, sz + 4.6, 1), t); for (const dx of [45.15, 47.25]) for (const dz of [3.55, 4.45]) b.add(boxGeo(sx + dx - 0.04, 0.12, sz + dz - 0.04, sx + dx + 0.04, 0.74, sz + dz + 0.04, 1), t); }
+      // farmhouse
+      b.add(boxGeo(sx + 60, 0, sz - 36, sx + 72, 3.4, sz - 26, 2), L("shHouse", "#f2efe6"));
+      { const r = new THREE.CylinderGeometry(6.0, 6.0, 12.6, 3); r.rotateZ(Math.PI / 2); r.rotateX(-Math.PI / 2); r.scale(1, 0.4, 1.0); r.translate(sx + 66, 3.4 + 1.2, sz - 31); b.add(r, L("shHRoof", "#b83a2e")); }
+      for (const wx of [61.5, 68.5]) b.add(boxGeo(sx + wx, 1.2, sz - 26.05, sx + wx + 1.6, 2.4, sz - 25.95, 1), L("shWin", "#2e3a46"));
+      // pine shelterbelt + a few willows
+      const pine = [L("shPine0", "#2f4f36"), L("shPine1", "#3a5a3e")], bark = L("shBark", "#5a4232");
+      for (let x = 0; x < 110; x += 4.5) { const s = 0.9 + hh(x, 3) * 0.5; b.add(cyl(0.2, 0.3, 2 * s, 6, sx + x, s, sz - 46), bark); for (let q = 0; q < 3; q++) { const c = new THREE.ConeGeometry((2.4 - q * 0.6) * s, 3.2 * s, 8); c.translate(sx + x, (2.6 + q * 1.8) * s, sz - 46 + hh(x, 4)); b.add(c, pine[q % 2]); } }
+      // PARLIAMENT (local x 400)
+      { const X = sx + 400, Z = sz;
+        b.add(quadUp(X - 70, X + 90, Z - 50, Z + 130, 0.11, 8), lam("shPLawn", () => ({ map: GT.fieldTex("shPLawn", "#6fa848") })));
+        b.add(quadUp(X - 30, X + 30, Z + 24, Z + 90, 0.12, 6), L("shPave", "#c8c2b4"));
+        const conc = L("shConc", "#ece6da"), glass = L("shGlass", "#3a4654"), bronze = L("shBronze", "#8a6a48");
+        b.add(cyl(21, 21, 3, 40, X, 1.5, Z), conc);
+        for (let f = 0; f < 10; f++) { const y = 3 + f * 3.6, r = 19.5 - f * 0.25; b.add(cyl(r - 0.6, r - 0.6, 3.6, 40, X, y + 1.8, Z), glass); b.add(cyl(r + 0.2, r + 0.2, 0.5, 40, X, y + 3.35, Z), conc);
+          for (let k = 0; k < 48; k++) { const a = (k / 48) * Math.PI * 2; b.add(boxGeo(X + Math.cos(a) * r - 0.12, y, Z + Math.sin(a) * r - 0.12, X + Math.cos(a) * r + 0.12, y + 3.2, Z + Math.sin(a) * r + 0.12, 1), conc); } }
+        { const c = new THREE.CylinderGeometry(6, 17.4, 5, 40); c.translate(X, 3 + 36 + 2.5, Z); b.add(c, bronze); b.add(cyl(5, 5, 1, 30, X, 44.5, Z), conc); }
+        for (let i = 0; i < 4; i++) b.add(boxGeo(X - 14 - i * 0.2, 0, Z + 20.5 + i * 0.9, X + 14 + i * 0.2, 0.9 - i * 0.225, Z + 21.4 + i * 0.9, 2), L("shStep", "#d8d2c4"));
+        const stone = lam("shPStone", () => ({ map: GT.plasterTex("shPStone", "#d8ccb0") }));
+        b.add(boxGeo(X + 32, 0, Z - 24, X + 100, 18, Z + 18, 4), stone); b.add(boxGeo(X + 31.6, 17.6, Z - 24.4, X + 100.4, 19, Z + 18.4, 4), L("shPStoneD", "#c4b494"));
+        for (let x = 36; x < 98; x += 4) for (const y of [3, 9.5]) b.add(boxGeo(X + x, y, Z + 17.95, X + x + 1.8, y + 4, Z + 18.05, 1), glass);
+        for (const s of [-1, 1]) { b.add(cyl(0.08, 0.1, 14, 8, X + s * 26, 7, Z + 30), L("shPole", "#e8e8ea")); }
+        for (let i = 0; i < 10; i++) { const tx = X - 60 + i * 13, tz = Z + 110 + (i % 2) * 6; b.add(cyl(0.3, 0.4, 3, 7, tx, 1.5, tz), bark); const c = new THREE.IcosahedronGeometry(2.6, 1); c.scale(1.2, 1, 1.2); c.translate(tx, 4.6, tz); b.add(c, L("shTree", "#4a7a3a")); } }
+      // ICEBERG (local [0, 0, 3200]) in the sea
+      { const X = sx, Z = sz + 3200, ice = [L("shIce0", "#eef7fc"), L("shIce1", "#d2e8f4"), L("shIce2", "#bcdcee")];
+        const berg = (x, y, z, ax, ay, az, k) => { const g = new THREE.IcosahedronGeometry(1, 1); g.scale(ax, ay, az); g.rotateY(k * 0.9); g.translate(X + x, y, Z + z); b.add(g, ice[k % 3]); };
+        b.add(boxGeo(X - 6.5, -1, Z - 4.5, X + 6.5, 4.0, Z + 4.5, 2), ice[0]);
+        berg(0, 0.8, 0, 9.5, 3.2, 7.2, 1); berg(-8, 2.5, -2, 4, 3.6, 4.5, 2); berg(8.5, 2.2, 1, 3.8, 3.0, 4, 0); berg(-3, 4.0, -6.5, 4.5, 4.2, 2.4, 1); berg(5, 5.5, -5.5, 3, 6.5, 2.2, 2); berg(-6.5, 1.5, 5, 3, 2, 2.4, 0); berg(5.5, 1.2, 5.2, 3.2, 1.8, 2.2, 1);
+        for (let i = 0; i < 6; i++) berg(-30 + i * 12 + hh(i, 1) * 6, 0, 18 + hh(i, 2) * 20, 1 + hh(i, 3), 0.6, 1 + hh(i, 4), i); }
+    }
     // ---- BLEN (gold toilet "America", x -11000 z 63000, beyond the global grass): an English baroque palace + its Great Court.
     //      Grass y 0.10. Great Court gravel x -32..32 z 0..62 (y 0.12); drive x -5..5 z 62..140 (y 0.12); gate piers at x +-6.5 z 104
     //      (gate leaves are story cards), iron railings z 104 x +-7..+-60. Main block x -32..32 z -24..0 (h 16), portico steps x -12..12 z 0..3.4
@@ -1171,7 +1255,8 @@ export class World {
     const strait = new THREE.PlaneGeometry(6000, 3000); strait.rotateX(-Math.PI / 2); strait.translate(PIG[0], 0.07, PIG[2] + 38 + 1500);
     const bsea = new THREE.PlaneGeometry(6000, 3000); bsea.rotateX(-Math.PI / 2); bsea.translate(BEACH[0], 0.08, BEACH[2] - 8 - 1500);
     const dsea = new THREE.PlaneGeometry(6000, 3000); dsea.rotateX(-Math.PI / 2); dsea.translate(DEX[0], -0.5, DEX[2] + 1 - 1500);
-    for (const g of [river, sea, strait, bsea, dsea]) { const w = new THREE.Mesh(g, m); w.receiveShadow = true; this.root.add(w); }
+    const ssea = new THREE.PlaneGeometry(8000, 3200); ssea.rotateX(-Math.PI / 2); ssea.translate(SHREK[0], -0.3, SHREK[2] + 1500 + 1600);
+    for (const g of [river, sea, strait, bsea, dsea, ssea]) { const w = new THREE.Mesh(g, m); w.receiveShadow = true; this.root.add(w); }
   }
 
   // the gold toilet "America" (shown with props: { goldloo: true }), faces +z at LOO; a plain white one with props: { whiteloo: true }

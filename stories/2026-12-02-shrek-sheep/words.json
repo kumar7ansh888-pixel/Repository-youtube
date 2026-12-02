@@ -1,0 +1,896 @@
+[
+{
+"word": "This",
+"raw": "This",
+"start": 0.389,
+"end": 0.624
+},
+{
+"word": "sheep",
+"raw": "sheep",
+"start": 0.624,
+"end": 0.858
+},
+{
+"word": "dodged",
+"raw": "dodged",
+"start": 0.858,
+"end": 1.326
+},
+{
+"word": "a",
+"raw": "a",
+"start": 1.326,
+"end": 1.561
+},
+{
+"word": "haircut",
+"raw": "haircut",
+"start": 1.561,
+"end": 2.029
+},
+{
+"word": "for",
+"raw": "for",
+"start": 2.029,
+"end": 2.263
+},
+{
+"word": "six",
+"raw": "six",
+"start": 2.263,
+"end": 2.498
+},
+{
+"word": "years",
+"raw": "years.",
+"start": 2.498,
+"end": 2.732
+},
+{
+"word": "Every",
+"raw": "Every",
+"start": 3.155,
+"end": 3.772
+},
+{
+"word": "spring",
+"raw": "spring,",
+"start": 3.772,
+"end": 3.977
+},
+{
+"word": "shearing",
+"raw": "shearing",
+"start": 3.977,
+"end": 4.389
+},
+{
+"word": "day",
+"raw": "day",
+"start": 4.389,
+"end": 4.595
+},
+{
+"word": "came",
+"raw": "came\u2026",
+"start": 4.595,
+"end": 4.8
+},
+{
+"word": "and",
+"raw": "and",
+"start": 4.8,
+"end": 5.006
+},
+{
+"word": "he",
+"raw": "he",
+"start": 5.006,
+"end": 5.212
+},
+{
+"word": "vanished",
+"raw": "vanished.",
+"start": 5.212,
+"end": 5.829
+},
+{
+"word": "Up",
+"raw": "Up",
+"start": 6.05,
+"end": 6.238
+},
+{
+"word": "the",
+"raw": "the",
+"start": 6.238,
+"end": 6.425
+},
+{
+"word": "mountain",
+"raw": "mountain.",
+"start": 6.425,
+"end": 6.801
+},
+{
+"word": "Into",
+"raw": "Into",
+"start": 7.217,
+"end": 7.676
+},
+{
+"word": "a",
+"raw": "a",
+"start": 7.676,
+"end": 7.906
+},
+{
+"word": "cave",
+"raw": "cave.",
+"start": 7.906,
+"end": 8.136
+},
+{
+"word": "Gone",
+"raw": "Gone.",
+"start": 8.136,
+"end": 8.365
+},
+{
+"word": "Like",
+"raw": "Like",
+"start": 8.365,
+"end": 8.595
+},
+{
+"word": "a",
+"raw": "a",
+"start": 8.595,
+"end": 8.825
+},
+{
+"word": "woolly",
+"raw": "woolly",
+"start": 8.825,
+"end": 9.284
+},
+{
+"word": "hermit",
+"raw": "hermit.",
+"start": 9.284,
+"end": 9.743
+},
+{
+"word": "Then",
+"raw": "Then",
+"start": 10.191,
+"end": 10.462
+},
+{
+"word": "one",
+"raw": "one",
+"start": 10.462,
+"end": 10.732
+},
+{
+"word": "day",
+"raw": "day,",
+"start": 10.732,
+"end": 11.002
+},
+{
+"word": "a",
+"raw": "a",
+"start": 11.002,
+"end": 11.272
+},
+{
+"word": "farmer",
+"raw": "farmer",
+"start": 11.272,
+"end": 11.813
+},
+{
+"word": "spots",
+"raw": "spots\u2026",
+"start": 11.813,
+"end": 12.083
+},
+{
+"word": "a",
+"raw": "a",
+"start": 12.083,
+"end": 12.353
+},
+{
+"word": "cloud",
+"raw": "cloud.",
+"start": 12.353,
+"end": 12.623
+},
+{
+"word": "With",
+"raw": "With",
+"start": 13.011,
+"end": 13.338
+},
+{
+"word": "legs",
+"raw": "legs.",
+"start": 13.338,
+"end": 13.666
+},
+{
+"word": "It's",
+"raw": "It's",
+"start": 13.825,
+"end": 14.025
+},
+{
+"word": "him",
+"raw": "him.",
+"start": 14.025,
+"end": 14.224
+},
+{
+"word": "He",
+"raw": "He",
+"start": 14.629,
+"end": 14.807
+},
+{
+"word": "barely",
+"raw": "barely",
+"start": 14.807,
+"end": 15.341
+},
+{
+"word": "looks",
+"raw": "looks",
+"start": 15.341,
+"end": 15.519
+},
+{
+"word": "like",
+"raw": "like",
+"start": 15.519,
+"end": 15.697
+},
+{
+"word": "a",
+"raw": "a",
+"start": 15.697,
+"end": 15.875
+},
+{
+"word": "sheep",
+"raw": "sheep",
+"start": 15.875,
+"end": 16.053
+},
+{
+"word": "anymore",
+"raw": "anymore.",
+"start": 16.053,
+"end": 16.587
+},
+{
+"word": "He",
+"raw": "He",
+"start": 16.587,
+"end": 16.764
+},
+{
+"word": "looks",
+"raw": "looks",
+"start": 16.764,
+"end": 16.942
+},
+{
+"word": "like",
+"raw": "like",
+"start": 16.942,
+"end": 17.12
+},
+{
+"word": "a",
+"raw": "a",
+"start": 17.12,
+"end": 17.298
+},
+{
+"word": "walking",
+"raw": "walking",
+"start": 17.298,
+"end": 17.654
+},
+{
+"word": "sofa",
+"raw": "sofa.",
+"start": 17.654,
+"end": 18.01
+},
+{
+"word": "His",
+"raw": "His",
+"start": 18.369,
+"end": 18.634
+},
+{
+"word": "wool",
+"raw": "wool?",
+"start": 18.634,
+"end": 18.899
+},
+{
+"word": "Enough",
+"raw": "Enough",
+"start": 19.091,
+"end": 19.527
+},
+{
+"word": "for",
+"raw": "for",
+"start": 19.527,
+"end": 19.746
+},
+{
+"word": "twenty",
+"raw": "twenty",
+"start": 19.746,
+"end": 20.182
+},
+{
+"word": "men's",
+"raw": "men's",
+"start": 20.182,
+"end": 20.4
+},
+{
+"word": "suits",
+"raw": "suits.",
+"start": 20.4,
+"end": 20.618
+},
+{
+"word": "The",
+"raw": "The",
+"start": 21.012,
+"end": 21.243
+},
+{
+"word": "whole",
+"raw": "whole",
+"start": 21.243,
+"end": 21.474
+},
+{
+"word": "country",
+"raw": "country",
+"start": 21.474,
+"end": 21.937
+},
+{
+"word": "loses",
+"raw": "loses",
+"start": 21.937,
+"end": 22.4
+},
+{
+"word": "its",
+"raw": "its",
+"start": 22.4,
+"end": 22.632
+},
+{
+"word": "mind",
+"raw": "mind.",
+"start": 22.632,
+"end": 22.863
+},
+{
+"word": "His",
+"raw": "His",
+"start": 23.872,
+"end": 24.163
+},
+{
+"word": "name",
+"raw": "name?",
+"start": 24.163,
+"end": 24.453
+},
+{
+"word": "Shrek",
+"raw": "Shrek.",
+"start": 24.643,
+"end": 25.073
+},
+{
+"word": "So",
+"raw": "So",
+"start": 25.38,
+"end": 25.625
+},
+{
+"word": "they",
+"raw": "they",
+"start": 25.625,
+"end": 25.87
+},
+{
+"word": "shear",
+"raw": "shear",
+"start": 25.87,
+"end": 26.115
+},
+{
+"word": "him",
+"raw": "him\u2026",
+"start": 26.115,
+"end": 26.33
+},
+{
+"word": "live",
+"raw": "live",
+"start": 26.65,
+"end": 26.895
+},
+{
+"word": "on",
+"raw": "on",
+"start": 26.895,
+"end": 27.14
+},
+{
+"word": "national",
+"raw": "national",
+"start": 27.14,
+"end": 27.876
+},
+{
+"word": "TV",
+"raw": "TV.",
+"start": 27.876,
+"end": 28.121
+},
+{
+"word": "A",
+"raw": "A",
+"start": 28.451,
+"end": 28.693
+},
+{
+"word": "whole",
+"raw": "whole",
+"start": 28.693,
+"end": 28.934
+},
+{
+"word": "nation",
+"raw": "nation",
+"start": 28.934,
+"end": 29.417
+},
+{
+"word": "watches",
+"raw": "watches\u2026",
+"start": 29.417,
+"end": 29.9
+},
+{
+"word": "a",
+"raw": "a",
+"start": 29.9,
+"end": 30.142
+},
+{
+"word": "sheep's",
+"raw": "sheep's",
+"start": 30.142,
+"end": 30.383
+},
+{
+"word": "haircut",
+"raw": "haircut.",
+"start": 30.383,
+"end": 30.866
+},
+{
+"word": "Snip",
+"raw": "Snip,",
+"start": 31.172,
+"end": 31.448
+},
+{
+"word": "snip",
+"raw": "snip\u2026",
+"start": 31.448,
+"end": 31.725
+},
+{
+"word": "the",
+"raw": "the",
+"start": 31.725,
+"end": 32.001
+},
+{
+"word": "giant",
+"raw": "giant",
+"start": 32.255,
+"end": 32.506
+},
+{
+"word": "cloud",
+"raw": "cloud",
+"start": 32.506,
+"end": 32.783
+},
+{
+"word": "shrinks",
+"raw": "shrinks\u2026",
+"start": 32.783,
+"end": 33.059
+},
+{
+"word": "into",
+"raw": "into",
+"start": 33.059,
+"end": 33.612
+},
+{
+"word": "a",
+"raw": "a",
+"start": 33.612,
+"end": 33.889
+},
+{
+"word": "tiny",
+"raw": "tiny,",
+"start": 33.889,
+"end": 34.442
+},
+{
+"word": "shivering",
+"raw": "shivering",
+"start": 34.442,
+"end": 35.271
+},
+{
+"word": "sheep",
+"raw": "sheep.",
+"start": 35.271,
+"end": 35.548
+},
+{
+"word": "His",
+"raw": "His",
+"start": 35.848,
+"end": 36.058
+},
+{
+"word": "wool",
+"raw": "wool",
+"start": 36.058,
+"end": 36.268
+},
+{
+"word": "gets",
+"raw": "gets",
+"start": 36.268,
+"end": 36.478
+},
+{
+"word": "auctioned",
+"raw": "auctioned",
+"start": 36.478,
+"end": 37.108
+},
+{
+"word": "for",
+"raw": "for",
+"start": 37.108,
+"end": 37.318
+},
+{
+"word": "children's",
+"raw": "children's",
+"start": 37.318,
+"end": 37.738
+},
+{
+"word": "charities",
+"raw": "charities.",
+"start": 37.738,
+"end": 38.367
+},
+{
+"word": "Then",
+"raw": "Then",
+"start": 38.732,
+"end": 38.883
+},
+{
+"word": "he",
+"raw": "he",
+"start": 38.883,
+"end": 39.034
+},
+{
+"word": "visits",
+"raw": "visits",
+"start": 39.034,
+"end": 39.337
+},
+{
+"word": "parliament",
+"raw": "parliament.",
+"start": 39.337,
+"end": 39.791
+},
+{
+"word": "To",
+"raw": "To",
+"start": 40.246,
+"end": 40.452
+},
+{
+"word": "meet",
+"raw": "meet",
+"start": 40.452,
+"end": 40.659
+},
+{
+"word": "the",
+"raw": "the",
+"start": 40.659,
+"end": 40.866
+},
+{
+"word": "Prime",
+"raw": "Prime",
+"start": 40.866,
+"end": 41.072
+},
+{
+"word": "Minister",
+"raw": "Minister.",
+"start": 41.072,
+"end": 41.692
+},
+{
+"word": "A",
+"raw": "A",
+"start": 41.692,
+"end": 41.899
+},
+{
+"word": "sheep",
+"raw": "sheep.",
+"start": 41.899,
+"end": 42.105
+},
+{
+"word": "In",
+"raw": "In",
+"start": 42.282,
+"end": 42.441
+},
+{
+"word": "parliament",
+"raw": "parliament.",
+"start": 42.441,
+"end": 42.918
+},
+{
+"word": "He",
+"raw": "He",
+"start": 43.23,
+"end": 43.434
+},
+{
+"word": "even",
+"raw": "even",
+"start": 43.434,
+"end": 43.844
+},
+{
+"word": "gets",
+"raw": "gets",
+"start": 43.844,
+"end": 44.049
+},
+{
+"word": "his",
+"raw": "his",
+"start": 44.049,
+"end": 44.253
+},
+{
+"word": "own",
+"raw": "own",
+"start": 44.253,
+"end": 44.458
+},
+{
+"word": "books",
+"raw": "books.",
+"start": 44.458,
+"end": 44.663
+},
+{
+"word": "But",
+"raw": "But",
+"start": 44.986,
+"end": 45.189
+},
+{
+"word": "wait",
+"raw": "wait\u2026",
+"start": 45.189,
+"end": 45.391
+},
+{
+"word": "it",
+"raw": "it",
+"start": 45.657,
+"end": 45.833
+},
+{
+"word": "gets",
+"raw": "gets",
+"start": 45.833,
+"end": 46.036
+},
+{
+"word": "weirder",
+"raw": "weirder.",
+"start": 46.036,
+"end": 46.44
+},
+{
+"word": "Years",
+"raw": "Years",
+"start": 47.559,
+"end": 47.763
+},
+{
+"word": "later",
+"raw": "later,",
+"start": 47.763,
+"end": 48.171
+},
+{
+"word": "they",
+"raw": "they",
+"start": 48.171,
+"end": 48.375
+},
+{
+"word": "shear",
+"raw": "shear",
+"start": 48.375,
+"end": 48.579
+},
+{
+"word": "him",
+"raw": "him",
+"start": 48.579,
+"end": 48.783
+},
+{
+"word": "again",
+"raw": "again\u2026",
+"start": 48.783,
+"end": 49.191
+},
+{
+"word": "On",
+"raw": "On",
+"start": 49.191,
+"end": 49.395
+},
+{
+"word": "an",
+"raw": "an",
+"start": 49.395,
+"end": 49.599
+},
+{
+"word": "iceberg",
+"raw": "iceberg.",
+"start": 49.599,
+"end": 50.211
+},
+{
+"word": "Floating",
+"raw": "Floating",
+"start": 50.54,
+"end": 50.882
+},
+{
+"word": "in",
+"raw": "in",
+"start": 50.882,
+"end": 51.053
+},
+{
+"word": "the",
+"raw": "the",
+"start": 51.053,
+"end": 51.224
+},
+{
+"word": "ocean",
+"raw": "ocean.",
+"start": 51.224,
+"end": 51.566
+},
+{
+"word": "Why",
+"raw": "Why",
+"start": 52.004,
+"end": 52.227
+},
+{
+"word": "an",
+"raw": "an",
+"start": 52.227,
+"end": 52.449
+},
+{
+"word": "iceberg",
+"raw": "iceberg?",
+"start": 52.449,
+"end": 53.118
+},
+{
+"word": "Honestly",
+"raw": "Honestly?",
+"start": 53.118,
+"end": 53.786
+},
+{
+"word": "No",
+"raw": "No",
+"start": 53.786,
+"end": 54.009
+},
+{
+"word": "idea",
+"raw": "idea.",
+"start": 54.009,
+"end": 54.454
+},
+{
+"word": "And",
+"raw": "And",
+"start": 54.793,
+"end": 54.985
+},
+{
+"word": "it",
+"raw": "it",
+"start": 54.985,
+"end": 55.176
+},
+{
+"word": "all",
+"raw": "all",
+"start": 55.176,
+"end": 55.367
+},
+{
+"word": "started",
+"raw": "started",
+"start": 55.367,
+"end": 55.75
+},
+{
+"word": "because",
+"raw": "because\u2026",
+"start": 55.75,
+"end": 56.133
+}
+]
