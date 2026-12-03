@@ -1,0 +1,842 @@
+[
+{
+"word": "A",
+"raw": "A",
+"start": 0.391,
+"end": 0.596
+},
+{
+"word": "monkey",
+"raw": "monkey",
+"start": 0.596,
+"end": 1.005
+},
+{
+"word": "sued",
+"raw": "sued",
+"start": 1.005,
+"end": 1.21
+},
+{
+"word": "a",
+"raw": "a",
+"start": 1.21,
+"end": 1.415
+},
+{
+"word": "man",
+"raw": "man\u2026",
+"start": 1.415,
+"end": 1.619
+},
+{
+"word": "over",
+"raw": "over",
+"start": 1.619,
+"end": 2.029
+},
+{
+"word": "a",
+"raw": "a",
+"start": 2.029,
+"end": 2.234
+},
+{
+"word": "selfie",
+"raw": "selfie.",
+"start": 2.234,
+"end": 2.643
+},
+{
+"word": "Technically",
+"raw": "Technically\u2026",
+"start": 3.059,
+"end": 3.804
+},
+{
+"word": "the",
+"raw": "the",
+"start": 3.804,
+"end": 3.991
+},
+{
+"word": "monkey",
+"raw": "monkey",
+"start": 3.991,
+"end": 4.363
+},
+{
+"word": "had",
+"raw": "had",
+"start": 4.363,
+"end": 4.55
+},
+{
+"word": "lawyers",
+"raw": "lawyers.",
+"start": 4.55,
+"end": 4.923
+},
+{
+"word": "A",
+"raw": "A",
+"start": 5.313,
+"end": 5.495
+},
+{
+"word": "photographer",
+"raw": "photographer",
+"start": 5.495,
+"end": 6.222
+},
+{
+"word": "goes",
+"raw": "goes",
+"start": 6.222,
+"end": 6.403
+},
+{
+"word": "into",
+"raw": "into",
+"start": 6.403,
+"end": 6.767
+},
+{
+"word": "the",
+"raw": "the",
+"start": 6.767,
+"end": 6.948
+},
+{
+"word": "jungle",
+"raw": "jungle",
+"start": 6.948,
+"end": 7.13
+},
+{
+"word": "in",
+"raw": "in",
+"start": 7.13,
+"end": 7.312
+},
+{
+"word": "Indonesia",
+"raw": "Indonesia.",
+"start": 7.312,
+"end": 8.038
+},
+{
+"word": "A",
+"raw": "A",
+"start": 8.35,
+"end": 8.533
+},
+{
+"word": "crested",
+"raw": "crested",
+"start": 8.533,
+"end": 8.901
+},
+{
+"word": "macaque",
+"raw": "macaque",
+"start": 8.901,
+"end": 9.453
+},
+{
+"word": "gets",
+"raw": "gets",
+"start": 9.453,
+"end": 9.637
+},
+{
+"word": "hold",
+"raw": "hold",
+"start": 9.637,
+"end": 9.821
+},
+{
+"word": "of",
+"raw": "of",
+"start": 9.821,
+"end": 10.005
+},
+{
+"word": "his",
+"raw": "his",
+"start": 10.005,
+"end": 10.189
+},
+{
+"word": "camera",
+"raw": "camera\u2026",
+"start": 10.189,
+"end": 10.741
+},
+{
+"word": "and",
+"raw": "and",
+"start": 10.741,
+"end": 10.925
+},
+{
+"word": "starts",
+"raw": "starts",
+"start": 10.925,
+"end": 11.109
+},
+{
+"word": "pressing",
+"raw": "pressing",
+"start": 11.109,
+"end": 11.477
+},
+{
+"word": "the",
+"raw": "the",
+"start": 11.477,
+"end": 11.661
+},
+{
+"word": "button",
+"raw": "button.",
+"start": 11.661,
+"end": 12.029
+},
+{
+"word": "Again",
+"raw": "Again.",
+"start": 12.233,
+"end": 12.843
+},
+{
+"word": "And",
+"raw": "And",
+"start": 13.087,
+"end": 13.268
+},
+{
+"word": "again",
+"raw": "again.",
+"start": 13.268,
+"end": 13.629
+},
+{
+"word": "Click",
+"raw": "Click.",
+"start": 13.98,
+"end": 14.227
+},
+{
+"word": "Click",
+"raw": "Click.",
+"start": 14.454,
+"end": 14.68
+},
+{
+"word": "Click",
+"raw": "Click.",
+"start": 14.68,
+"end": 14.907
+},
+{
+"word": "Out",
+"raw": "Out",
+"start": 14.907,
+"end": 15.133
+},
+{
+"word": "comes",
+"raw": "comes",
+"start": 15.133,
+"end": 15.586
+},
+{
+"word": "a",
+"raw": "a",
+"start": 15.586,
+"end": 15.812
+},
+{
+"word": "perfect",
+"raw": "perfect",
+"start": 15.812,
+"end": 16.265
+},
+{
+"word": "selfie",
+"raw": "selfie.",
+"start": 16.265,
+"end": 16.718
+},
+{
+"word": "Giant",
+"raw": "Giant",
+"start": 17.036,
+"end": 17.322
+},
+{
+"word": "toothy",
+"raw": "toothy",
+"start": 17.322,
+"end": 17.894
+},
+{
+"word": "grin",
+"raw": "grin.",
+"start": 17.894,
+"end": 18.18
+},
+{
+"word": "Then",
+"raw": "Then",
+"start": 18.641,
+"end": 18.856
+},
+{
+"word": "Wikipedia",
+"raw": "Wikipedia",
+"start": 18.856,
+"end": 19.718
+},
+{
+"word": "posts",
+"raw": "posts",
+"start": 19.718,
+"end": 19.934
+},
+{
+"word": "it",
+"raw": "it\u2026",
+"start": 19.934,
+"end": 20.15
+},
+{
+"word": "for",
+"raw": "for",
+"start": 20.15,
+"end": 20.365
+},
+{
+"word": "free",
+"raw": "free.",
+"start": 20.365,
+"end": 20.581
+},
+{
+"word": "The",
+"raw": "The",
+"start": 21.58,
+"end": 21.812
+},
+{
+"word": "photographer",
+"raw": "photographer",
+"start": 21.812,
+"end": 22.739
+},
+{
+"word": "says",
+"raw": "says,",
+"start": 22.739,
+"end": 22.971
+},
+{
+"word": "Hey",
+"raw": "\"Hey,",
+"start": 22.971,
+"end": 23.203
+},
+{
+"word": "that's",
+"raw": "that's",
+"start": 23.203,
+"end": 23.435
+},
+{
+"word": "my",
+"raw": "my",
+"start": 23.435,
+"end": 23.666
+},
+{
+"word": "photo",
+"raw": "photo!\"",
+"start": 23.666,
+"end": 24.13
+},
+{
+"word": "Wikipedia",
+"raw": "Wikipedia",
+"start": 24.4,
+"end": 25.097
+},
+{
+"word": "says",
+"raw": "says,",
+"start": 25.097,
+"end": 25.271
+},
+{
+"word": "Nope",
+"raw": "\"Nope.",
+"start": 25.271,
+"end": 25.62
+},
+{
+"word": "The",
+"raw": "The",
+"start": 25.89,
+"end": 26.038
+},
+{
+"word": "monkey",
+"raw": "monkey",
+"start": 26.038,
+"end": 26.334
+},
+{
+"word": "took",
+"raw": "took",
+"start": 26.334,
+"end": 26.482
+},
+{
+"word": "it",
+"raw": "it.\"",
+"start": 26.482,
+"end": 26.63
+},
+{
+"word": "The",
+"raw": "The",
+"start": 27.18,
+"end": 27.362
+},
+{
+"word": "US",
+"raw": "US",
+"start": 27.362,
+"end": 27.544
+},
+{
+"word": "Copyright",
+"raw": "Copyright",
+"start": 27.544,
+"end": 28.09
+},
+{
+"word": "Office",
+"raw": "Office",
+"start": 28.09,
+"end": 28.636
+},
+{
+"word": "agrees",
+"raw": "agrees:",
+"start": 28.636,
+"end": 29.0
+},
+{
+"word": "a",
+"raw": "a",
+"start": 29.288,
+"end": 29.483
+},
+{
+"word": "photo",
+"raw": "photo",
+"start": 29.483,
+"end": 29.873
+},
+{
+"word": "taken",
+"raw": "taken",
+"start": 29.873,
+"end": 30.263
+},
+{
+"word": "by",
+"raw": "by",
+"start": 30.263,
+"end": 30.459
+},
+{
+"word": "a",
+"raw": "a",
+"start": 30.459,
+"end": 30.654
+},
+{
+"word": "monkey",
+"raw": "monkey",
+"start": 30.654,
+"end": 31.044
+},
+{
+"word": "can't",
+"raw": "can't",
+"start": 31.044,
+"end": 31.239
+},
+{
+"word": "be",
+"raw": "be",
+"start": 31.239,
+"end": 31.434
+},
+{
+"word": "copyrighted",
+"raw": "copyrighted.",
+"start": 31.434,
+"end": 32.215
+},
+{
+"word": "But",
+"raw": "But",
+"start": 32.449,
+"end": 32.736
+},
+{
+"word": "wait",
+"raw": "wait\u2026",
+"start": 32.736,
+"end": 33.023
+},
+{
+"word": "it",
+"raw": "it",
+"start": 33.023,
+"end": 33.31
+},
+{
+"word": "gets",
+"raw": "gets",
+"start": 33.31,
+"end": 33.597
+},
+{
+"word": "worse",
+"raw": "worse.",
+"start": 33.597,
+"end": 33.884
+},
+{
+"word": "PETA",
+"raw": "PETA",
+"start": 34.286,
+"end": 34.638
+},
+{
+"word": "sues",
+"raw": "sues",
+"start": 34.638,
+"end": 34.813
+},
+{
+"word": "the",
+"raw": "the",
+"start": 34.813,
+"end": 34.989
+},
+{
+"word": "photographer",
+"raw": "photographer\u2026",
+"start": 34.989,
+"end": 35.692
+},
+{
+"word": "on",
+"raw": "on",
+"start": 35.692,
+"end": 35.868
+},
+{
+"word": "behalf",
+"raw": "behalf",
+"start": 35.868,
+"end": 36.22
+},
+{
+"word": "of",
+"raw": "of",
+"start": 36.22,
+"end": 36.396
+},
+{
+"word": "the",
+"raw": "the",
+"start": 36.396,
+"end": 36.572
+},
+{
+"word": "monkey",
+"raw": "monkey.",
+"start": 36.572,
+"end": 36.923
+},
+{
+"word": "The",
+"raw": "The",
+"start": 37.174,
+"end": 37.447
+},
+{
+"word": "monkey's",
+"raw": "monkey's",
+"start": 37.447,
+"end": 37.993
+},
+{
+"word": "name",
+"raw": "name?",
+"start": 37.993,
+"end": 38.266
+},
+{
+"word": "Naruto",
+"raw": "Naruto.",
+"start": 38.266,
+"end": 39.085
+},
+{
+"word": "A",
+"raw": "A",
+"start": 39.475,
+"end": 39.728
+},
+{
+"word": "judge",
+"raw": "judge",
+"start": 39.728,
+"end": 39.982
+},
+{
+"word": "rules",
+"raw": "rules:",
+"start": 39.982,
+"end": 40.488
+},
+{
+"word": "animals",
+"raw": "animals",
+"start": 40.857,
+"end": 41.475
+},
+{
+"word": "can't",
+"raw": "can't",
+"start": 41.475,
+"end": 41.681
+},
+{
+"word": "own",
+"raw": "own",
+"start": 41.681,
+"end": 41.887
+},
+{
+"word": "copyright",
+"raw": "copyright.",
+"start": 41.887,
+"end": 42.505
+},
+{
+"word": "PETA",
+"raw": "PETA",
+"start": 42.857,
+"end": 43.312
+},
+{
+"word": "appeals",
+"raw": "appeals.",
+"start": 43.312,
+"end": 43.768
+},
+{
+"word": "Then",
+"raw": "Then",
+"start": 44.777,
+"end": 44.979
+},
+{
+"word": "everyone",
+"raw": "everyone",
+"start": 44.979,
+"end": 45.584
+},
+{
+"word": "settles",
+"raw": "settles:",
+"start": 45.584,
+"end": 45.988
+},
+{
+"word": "a",
+"raw": "a",
+"start": 46.404,
+"end": 46.602
+},
+{
+"word": "quarter",
+"raw": "quarter",
+"start": 46.602,
+"end": 46.998
+},
+{
+"word": "of",
+"raw": "of",
+"start": 46.998,
+"end": 47.196
+},
+{
+"word": "the",
+"raw": "the",
+"start": 47.196,
+"end": 47.394
+},
+{
+"word": "photo",
+"raw": "photo",
+"start": 47.394,
+"end": 47.789
+},
+{
+"word": "money",
+"raw": "money",
+"start": 47.789,
+"end": 48.185
+},
+{
+"word": "goes",
+"raw": "goes",
+"start": 48.185,
+"end": 48.383
+},
+{
+"word": "to",
+"raw": "to",
+"start": 48.383,
+"end": 48.581
+},
+{
+"word": "protect",
+"raw": "protect",
+"start": 48.581,
+"end": 48.977
+},
+{
+"word": "the",
+"raw": "the",
+"start": 48.977,
+"end": 49.175
+},
+{
+"word": "monkeys",
+"raw": "monkeys.",
+"start": 49.175,
+"end": 49.57
+},
+{
+"word": "And",
+"raw": "And",
+"start": 49.867,
+"end": 50.11
+},
+{
+"word": "the",
+"raw": "the",
+"start": 50.11,
+"end": 50.353
+},
+{
+"word": "court",
+"raw": "court",
+"start": 50.353,
+"end": 50.596
+},
+{
+"word": "rules",
+"raw": "rules",
+"start": 50.596,
+"end": 51.082
+},
+{
+"word": "anyway",
+"raw": "anyway\u2026",
+"start": 51.082,
+"end": 51.811
+},
+{
+"word": "monkeys",
+"raw": "monkeys",
+"start": 51.811,
+"end": 52.297
+},
+{
+"word": "can't",
+"raw": "can't",
+"start": 52.297,
+"end": 52.54
+},
+{
+"word": "sue",
+"raw": "sue.",
+"start": 52.54,
+"end": 52.783
+},
+{
+"word": "Naruto",
+"raw": "Naruto",
+"start": 53.255,
+"end": 53.822
+},
+{
+"word": "was",
+"raw": "was",
+"start": 53.822,
+"end": 54.012
+},
+{
+"word": "not",
+"raw": "not",
+"start": 54.012,
+"end": 54.201
+},
+{
+"word": "available",
+"raw": "available",
+"start": 54.201,
+"end": 54.769
+},
+{
+"word": "for",
+"raw": "for",
+"start": 54.769,
+"end": 54.958
+},
+{
+"word": "comment",
+"raw": "comment.",
+"start": 54.958,
+"end": 55.336
+},
+{
+"word": "And",
+"raw": "And",
+"start": 55.645,
+"end": 55.907
+},
+{
+"word": "that's",
+"raw": "that's",
+"start": 55.907,
+"end": 56.168
+},
+{
+"word": "how",
+"raw": "how\u2026",
+"start": 56.168,
+"end": 56.43
+}
+]

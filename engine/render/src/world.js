@@ -36,6 +36,7 @@ export const DEX = [-11000, 0, 54000];   // 1790s Newburyport (Lord Timothy Dext
 export const BLEN = [-11000, 0, 63000];   // 2019 Blenheim Palace (the gold toilet "America"): Great Court gravel x -32..32 z 0..62, main block z -24..0 with portico (steps top y 0.9), wings x +-32..42, drive + gate piers z 104; LOO bathroom at local x 200 (toilet x 200 z -2.9), COURT room at x -200, workshop at x -120
 export const CLIP = [-11000, 0, 72000];   // 2005-06 one red paperclip: prairie town Main Street along x (road z 6..14), THE HOUSE at the origin (porch z -6..-3.4), fire hall x 14..28 z 17+, box truck on the highway x 200..208 z 3.6..6
 export const SHREK = [-11000, 0, 90000];   // 2004-06 Shrek the sheep, New Zealand high country: CAVE x -25 z -24 (mouth faces +z), FARM woolshed x 28..52 z -22..-8, stage x 32..40 z 0..6 (top 0.5), screen x 12..24 z 16, table x 45..47.4 z 4 (top 0.8); PARLIAMENT Beehive at x 400; ICEBERG at z 3200 (top y 4.0)
+export const MONK = [-11000, 0, 108000];   // 2011-18 the monkey selfie: JUNGLE camp at the origin (trail along x z -1.5..1.5 y 0.14, clearing y 0.12, log x -3..2 z -4 top y 0.9, tripod x 1 z -2.2, camp table x 3.3..4.7 z 2.75..3.65 top y 0.8, tent x -9 z 4, mossy boulder x 7 z -5); CITY street at local x 400 (road z 10..20, sidewalks z 4..10 / 20..26 y 0.17, COURTHOUSE x 380..420 z -30..-2 with podium y 1.5 + steps z -2..3, OFFICE x 432..462 z -24..4); COURTROOM at local x 600
 export const OCEAN = [8000, 0, 0];        // sea starts at x = 8000; New York skyline at x = 12500
 const RY = 2000;
 export const ROOM = { office: [0, RY, 0], bank: [200, RY, 0], living: [400, RY, 0], interro: [600, RY, 0], showroom: [800, RY, 0], oval: [1000, RY, 0], motel: [1200, RY, 0] };
@@ -1114,6 +1115,88 @@ export class World {
         b.add(boxGeo(X - 6.5, -1, Z - 4.5, X + 6.5, 4.0, Z + 4.5, 2), ice[0]);
         berg(0, 0.8, 0, 9.5, 3.2, 7.2, 1); berg(-8, 2.5, -2, 4, 3.6, 4.5, 2); berg(8.5, 2.2, 1, 3.8, 3.0, 4, 0); berg(-3, 4.0, -6.5, 4.5, 4.2, 2.4, 1); berg(5, 5.5, -5.5, 3, 6.5, 2.2, 2); berg(-6.5, 1.5, 5, 3, 2, 2.4, 0); berg(5.5, 1.2, 5.2, 3.2, 1.8, 2.2, 1);
         for (let i = 0; i < 6; i++) berg(-30 + i * 12 + hh(i, 1) * 6, 0, 18 + hh(i, 2) * 20, 1 + hh(i, 3), 0.6, 1 + hh(i, 4), i); }
+    }
+
+    // ---- MONK (the monkey selfie, x -11000 z 108000, beyond the global grass): Sulawesi rainforest camp + a city street with a courthouse.
+    //      JUNGLE: floor y 0.10 (x/z +-1500), trail along x (z -1.5..1.5, y 0.14), clearing x -12..12 z -8..7 (y 0.12), fallen log along x (x -3..2, z -4,
+    //      top y 0.9), tripod at x 1 z -2.2 (head y 1.32), camp table x 3.3..4.7 z 2.75..3.65 (top y 0.8), khaki tent x -9 z 4, mossy boulder x 7 z -5,
+    //      tall rainforest trees + palms + ferns outside the clearing, green volcanic hills far to -z.
+    //      CITY at local x 400: paving y 0.11 x 330..480 z -40..60, road z 10..20 (y 0.14), sidewalks z 4..10 / 20..26 (y 0.17); COURTHOUSE x 380..420
+    //      z -30..-2 (h 18) on a podium top y 1.5 (z -6..-2), steps z -2..3, six columns at z -3.2 (x 385..415), door x 397..403; OFFICE x 432..462
+    //      z -24..4 (h 26, glass bands); north row of buildings z 26..50. COURTROOM at local x 600 (BLEN-style: bench, dock, lectern).
+    {
+      const [sx, , sz] = MONK, L = (k, c) => lam(k, () => ({ color: c })), b2 = new Batch();
+      b.add(quadUp(sx - 1500, sx + 1500, sz - 1500, sz + 1500, 0.10, 60), lam("mkFloor", () => ({ map: GT.fieldTex("mkFloor", "#4f7a34") })));
+      b.add(quadUp(sx - 12, sx + 12, sz - 8, sz + 7, 0.12, 6), lam("mkClear", () => ({ map: GT.fieldTex("mkClear", "#8a7a4a") })));
+      b.add(quadUp(sx - 90, sx + 90, sz - 1.5, sz + 1.5, 0.14, 30), lam("mkTrail", () => ({ map: GT.fieldTex("mkTrail", "#9a7a50") })));
+      const bark = [L("mkBark0", "#5a4432"), L("mkBark1", "#6a5a46"), L("mkBark2", "#4a3a2c")], leaf = [L("mkLeaf0", "#2f6a2e"), L("mkLeaf1", "#3f7f34"), L("mkLeaf2", "#24562a"), L("mkLeaf3", "#4c8a3a")];
+      const giant = (x, z, s, k) => { const h = (14 + hh(k, 1) * 8) * s; b.add(cyl(0.45 * s, 0.8 * s, h, 9, x, h / 2, z), bark[k % 3]);
+        for (let q = 0; q < 3; q++) { const a = q * 2.1 + k; b.add(beam(V(x + Math.cos(a) * 1.6 * s, 0.1, z + Math.sin(a) * 1.6 * s), V(x, 2.6 * s, z), 0.35 * s, 0.35 * s), bark[k % 3]); }
+        for (let q = 0; q < 6; q++) { const c = new THREE.IcosahedronGeometry(3.2 * s, 1); c.scale(1.3, 0.7, 1.3); c.translate(x + Math.cos(q * 1.7 + k) * 3.2 * s, h + (q % 3) * 1.1 * s - 0.5, z + Math.sin(q * 1.7 + k) * 3.0 * s); b.add(c, leaf[(k + q) % 4]); } };
+      const palm = (x, z, s, k) => { const h = (5 + hh(k, 2) * 3) * s; b.add(beam(V(x, 0.1, z), V(x + 0.5 * s, h, z + 0.3 * s), 0.22 * s, 0.22 * s), bark[1]);
+        for (let q = 0; q < 7; q++) { const a = (q / 7) * Math.PI * 2 + k; const c = new THREE.ConeGeometry(0.5 * s, 3.4 * s, 4); c.rotateZ(Math.PI / 2 + 0.5); c.rotateY(a); c.translate(x + 0.5 * s + Math.cos(a) * 1.5 * s, h - 0.4 * s, z + 0.3 * s - Math.sin(a) * 1.5 * s); b.add(c, leaf[(q + k) % 4]); } };
+      const fern = (x, z, s, k) => { for (let q = 0; q < 5; q++) { const a = (q / 5) * Math.PI * 2 + k; const c = new THREE.ConeGeometry(0.28 * s, 1.6 * s, 4); c.rotateZ(Math.PI / 2 - 0.7); c.rotateY(a); c.translate(x + Math.cos(a) * 0.6 * s, 0.1 + 0.55 * s, z - Math.sin(a) * 0.6 * s); b.add(c, leaf[(q + k + 1) % 4]); } };
+      const inC = (x, z, m = 0) => (x > -14 - m && x < 14 + m && z > -9 - m && z < 8 + m) || (Math.abs(z) < 3.2 + m && Math.abs(x) < 95);
+      // ring of giants framing the clearing + deep forest
+      for (const [x, z, s] of [[-16, -12, 1.1], [-5, -15, 1.0], [9, -14, 1.2], [18, -9, 1.0], [-19, 9, 0.9], [17, 10, 1.0], [2, 13, 1.1], [-8, 12, 0.9], [26, -4, 1.1], [-27, -5, 1.0], [30, 6, 0.9], [-30, 7, 1.1]]) giant(sx + x, sz + z, s, Math.round(x * 3 + z));
+      let n = 0; for (let i = 0; n < 260 && i < 3000; i++) { const x = (hh(i, 41) - 0.5) * 260, z = (hh(i, 42) - 0.5) * 220; if (inC(x, z, 6)) continue; n++; giant(sx + x, sz + z, 0.8 + hh(i, 43) * 0.5, i); }
+      n = 0; for (let i = 0; n < 90 && i < 3000; i++) { const x = (hh(i, 51) - 0.5) * 120, z = (hh(i, 52) - 0.5) * 90; if (inC(x, z, 1)) continue; n++; palm(sx + x, sz + z, 0.8 + hh(i, 53) * 0.5, i); }
+      n = 0; for (let i = 0; n < 260 && i < 4000; i++) { const x = (hh(i, 61) - 0.5) * 120, z = (hh(i, 62) - 0.5) * 90; if (inC(x, z, -0.5)) continue; n++; fern(sx + x, sz + z, 0.7 + hh(i, 63) * 0.7, i); }
+      for (const [x, z] of [[-11.5, -6.5], [11.5, -7], [-12, 5.5], [12.5, 6], [-6, -8], [8, -8.2], [-1, 7.2], [6, 7], [-13, 0], [13.5, -0.5]]) fern(sx + x, sz + z, 1.1, Math.round(x));
+      // vines hanging from the giants near the clearing
+      for (const [x, z] of [[-14, -10], [-4, -13.5], [8, -12.5], [16, -8], [-17, 8], [15, 9]]) for (let q = 0; q < 3; q++) b.add(cyl(0.04, 0.04, 9 - q * 2, 5, sx + x + q * 0.7, 9 + q, sz + z + 0.8), leaf[2]);
+      // fallen log (top y 0.9) + mossy boulders
+      b.add(cyl(0.4, 0.42, 5.2, 14, sx - 0.5, 0.5, sz - 4, 0, Math.PI / 2), bark[1]); for (const x of [-3.1, 2.1]) b.add(cyl(0.38, 0.38, 0.04, 14, sx + x, 0.5, sz - 4, 0, Math.PI / 2), L("mkWood", "#c8a070"));
+      const moss = [L("mkRock0", "#6a7a5a"), L("mkRock1", "#5a6a4e")];
+      const rock = (x, y, z, ax, ay, az, k) => { const g = new THREE.IcosahedronGeometry(1, 1); g.scale(ax, ay, az); g.rotateY(k); g.translate(sx + x, y, sz + z); b.add(g, moss[k % 2]); };
+      rock(7, 0.5, -5, 1.8, 1.1, 1.5, 0); rock(-7.5, 0.3, -6, 1.2, 0.7, 1, 1); rock(10, 0.3, 4.5, 0.9, 0.6, 0.8, 1); rock(-11, 0.4, 2, 1.0, 0.8, 0.9, 0);
+      // tripod (head at y 1.32) + camp table + tent
+      const blk = L("mkTri", "#24242a"); for (let q = 0; q < 3; q++) { const a = q * 2.09 + 0.4; b.add(beam(V(sx + 1 + Math.cos(a) * 0.5, 0.12, sz - 2.2 + Math.sin(a) * 0.5), V(sx + 1, 1.25, sz - 2.2), 0.035, 0.035), blk); } b.add(cyl(0.06, 0.06, 0.08, 10, sx + 1, 1.28, sz - 2.2), blk);
+      { const t = L("mkTbl", "#a8784a"); b.add(boxGeo(sx + 3.3, 0.74, sz + 2.75, sx + 4.7, 0.8, sz + 3.65, 1), t); for (const dx of [3.4, 4.6]) for (const dz of [2.85, 3.55]) b.add(boxGeo(sx + dx - 0.03, 0.12, sz + dz - 0.03, sx + dx + 0.03, 0.74, sz + dz + 0.03, 1), t); }
+      { const c = new THREE.ConeGeometry(2.4, 2.4, 4); c.rotateY(Math.PI / 4); c.translate(sx - 9, 0.12 + 1.2, sz + 4); b.add(c, L("mkTent", "#b8a46a")); const d = new THREE.CircleGeometry(0.6, 3); d.translate(sx - 9, 0.12 + 0.6, sz + 4 + 1.72); b.add(d, L("mkTentD", "#3a3222")); }
+      { const g = new THREE.BoxGeometry(0.6, 0.4, 0.4); g.translate(sx - 6.4, 0.32, sz + 3.2); b.add(g, L("mkBag", "#3a4a6a")); }
+      // far volcanic hills
+      for (let i = 0; i < 9; i++) { const x = -1000 + i * 250 + hh(i, 7) * 80, z = -600 - hh(i, 8) * 300, r = 220 + hh(i, 9) * 120, h = 120 + hh(i, 10) * 140; const c = new THREE.ConeGeometry(r, h, 10); c.translate(sx + x, h / 2 - 2, sz + z); b.add(c, L("mkVol" + (i % 2), ["#3e6a40", "#4a7a46"][i % 2])); }
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(300, 50 + (i % 3) * 20, 260); m.translate(sx + 200 + Math.cos(a) * 1100, -2, sz + Math.sin(a) * 1000); b.add(m, L("mkHill" + (i % 3), ["#3f6e3a", "#4c7e42", "#355e34"][i % 3])); }
+      // ---- CITY at local x 400 (clear of the forest: inC only covers |x| < 95)
+      { const X = sx + 400, Z = sz;
+        b.add(quadUp(X - 70, X + 80, Z - 40, Z + 60, 0.11, 10), L("mkPave", "#c8c2b4"));
+        b.add(quadUp(X - 70, X + 80, Z + 10, Z + 20, 0.14, 10), lam("mkRoad", () => ({ map: GT.plasterTex("mkRoad", "#4a4a50") })));
+        for (let x = -66; x < 80; x += 6) b.add(boxGeo(X + x, 0.14, Z + 14.9, X + x + 3, 0.15, Z + 15.1, 1), L("mkLine", "#f2e6a0"));
+        for (const [z0, z1] of [[4, 10], [20, 26]]) b.add(boxGeo(X - 70, 0, Z + z0, X + 80, 0.17, Z + z1, 4), L("mkSide", "#d8d2c6"));
+        const stone = lam("mkStone", () => ({ map: GT.plasterTex("mkStone", "#e2d8c2") })), stoneD = L("mkStoneD", "#c8bca2"), glass = L("mkGlass", "#3a4e62"), door = L("mkDoor", "#3a2a1e");
+        // courthouse
+        b.add(boxGeo(X - 20, 0, Z - 30, X + 20, 18, Z - 6, 4), stone); b.add(boxGeo(X - 20.3, 17.6, Z - 30.3, X + 20.3, 18.6, Z - 5.7, 4), stoneD);
+        b.add(boxGeo(X - 18, 0, Z - 6, X + 18, 1.5, Z - 2, 2), stoneD);
+        for (let i = 0; i < 5; i++) b.add(boxGeo(X - 14 - i * 0.2, 0, Z - 2 + i * 1.0, X + 14 + i * 0.2, 1.5 - i * 0.3, Z - 1 + i * 1.0, 2), L("mkStep", "#ddd4c0"));
+        for (let x = -15; x <= 15; x += 6) { b.add(cyl(0.7, 0.8, 11, 14, X + x, 1.5 + 5.5, Z - 3.2), stone); b.add(boxGeo(X + x - 0.95, 12.5, Z - 4.15, X + x + 0.95, 13, Z - 2.25, 1), stoneD); }
+        b.add(boxGeo(X - 17.5, 13, Z - 6, X + 17.5, 14.6, Z - 2, 2), stoneD);
+        { const s = new THREE.Shape([[-17.8, 0], [17.8, 0], [0, 4.4]].map(([x, y]) => new THREE.Vector2(x, y))); const g = new THREE.ExtrudeGeometry(s, { depth: 4.2, bevelEnabled: false }); g.translate(X, 14.6, Z - 6.1); b.add(g, stone); }
+        b.add(boxGeo(X - 3, 1.5, Z - 6.07, X + 3, 7.5, Z - 5.95, 1), door);
+        for (let x = -19; x <= 17; x += 3.2) { if (Math.abs(x + 0.8) < 16.5) continue; for (const y of [3, 9]) b.add(boxGeo(X + x, y, Z - 5.95, X + x + 1.6, y + 3.2, Z - 5.85, 1), glass); }
+        for (const s of [-1, 1]) { b.add(cyl(0.08, 0.1, 12, 8, X + s * 22, 6, Z + 1.5), L("mkPole", "#e8e8ea")); b.add(boxGeo(X + s * 22, 9.4, Z + 1.48, X + s * 22 + 2.4, 11, Z + 1.52, 1), L("mkFlag", s > 0 ? "#2a4a8a" : "#c8303a")); }
+        // office block
+        b.add(boxGeo(X + 32, 0, Z - 24, X + 62, 26, Z + 4, 4), L("mkOff", "#b8c4cc")); for (let y = 2; y < 25; y += 3.2) b.add(boxGeo(X + 31.9, y, Z + 3.95, X + 62.1, y + 2, Z + 4.08, 1), glass);
+        b.add(boxGeo(X + 44, 0.17, Z + 4.05, X + 50, 2.0, Z + 4.25, 1), L("mkOffD", "#2a3440"));
+        b.add(boxGeo(X - 64, 0, Z - 26, X - 26, 14, Z - 4, 4), lam("mkBrick", () => ({ map: GT.plasterTex("mkBrick", "#b06a4a") }))); for (let x = -62; x < -28; x += 3) for (const y of [2.5, 6.5, 10.5]) b.add(boxGeo(X + x, y, Z - 3.95, X + x + 1.6, y + 2.4, Z - 3.85, 1), glass);
+        // north row
+        const cols = ["#d8b070", "#8aa8c0", "#c87a5a", "#e8e0d0", "#9a8ab0", "#7aa08a"];
+        for (let i = 0; i < 9; i++) { const x0 = -68 + i * 16.5, h = 10 + hh(i, 3) * 22; b.add(boxGeo(X + x0, 0, Z + 26, X + x0 + 15.5, h, Z + 48, 4), L("mkRow" + (i % 6), cols[i % 6])); for (let y = 2.2; y < h - 2; y += 3.4) for (let x = 1.4; x < 14; x += 3) b.add(boxGeo(X + x0 + x, y, Z + 25.9, X + x0 + x + 1.4, y + 2.2, Z + 26.02, 1), glass); }
+        // street trees + lamp posts on the south sidewalk (z 8.5)
+        for (let x = -60; x <= 76; x += 14) { if (Math.abs(x) < 24) continue; b.add(cyl(0.18, 0.24, 3.4, 7, X + x, 1.8, Z + 8.5), bark[0]); const c = new THREE.IcosahedronGeometry(1.8, 1); c.translate(X + x, 4.6, Z + 8.5); b.add(c, leaf[1]); }
+        for (let x = -50; x <= 70; x += 14) { b.add(cyl(0.07, 0.09, 5, 8, X + x + 7, 2.6, Z + 9.2), L("mkLamp", "#2a2c34")); b.add(boxGeo(X + x + 6.7, 5.0, Z + 8.9, X + x + 7.3, 5.4, Z + 9.5, 1), L("mkLampH", "#f2ecd0")); }
+        for (let i = 0; i < 6; i++) { const m = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); m.scale(260, 70 + (i % 3) * 30, 200); m.translate(X - 700 + i * 280, -2, Z - 700 - (i % 2) * 150); b.add(m, L("mkHill" + (i % 3), ["#3f6e3a", "#4c7e42", "#355e34"][i % 3])); } }
+      // ---- COURTROOM at local x 600
+      { const X = sx + 600, Z = sz, y = 0.12, panel = lam("blPanel", () => ({ map: PT.panelTex() })), wood = L("mkCWood", "#6a4228"), green = L("mkCGreen", "#2f4a6a"), planks = lam("blPlanks", () => ({ map: planksHD() }));
+        b.add(quadUp(X - 7, X + 7, Z - 6, Z + 8, y, 3), planks);
+        b2.add(boxGeo(X - 7.3, 0, Z - 6.3, X + 7.3, 5, Z - 6, 2), panel); b2.add(boxGeo(X - 7.3, 0, Z - 6, X - 7, 5, Z + 8, 2), panel); b2.add(boxGeo(X + 7, 0, Z - 6, X + 7.3, 5, Z + 8, 2), panel);
+        b2.add(boxGeo(X - 0.9, 3.0, Z - 5.99, X + 0.9, 4.3, Z - 5.95, 1), L("mkSeal", "#6a5232")); b2.add(boxGeo(X - 4, 2.2, Z - 5.99, X + 4, 2.3, Z - 5.95, 1), L("mkSeal", "#6a5232"));
+        b.add(boxGeo(X - 4, y, Z - 6, X + 4, y + 0.7, Z - 3.2, 1), wood); b.add(boxGeo(X - 3.5, y + 0.7, Z - 3.6, X + 3.5, y + 1.9, Z - 3.2, 1), wood); b.add(boxGeo(X - 3.6, y + 1.9, Z - 3.7, X + 3.6, y + 2.0, Z - 3.1, 1), green);
+        b.add(boxGeo(X - 0.5, y + 0.7, Z - 5.2, X + 0.5, y + 2.6, Z - 4.7, 1), L("mkThrone", "#3a1a22"));
+        b.add(boxGeo(X + 3.2, y, Z - 0.6, X + 6.2, y + 0.4, Z + 1.8, 1), wood); for (const [a, c] of [[[3.2, -0.6], [6.2, -0.5]], [[3.2, 1.7], [6.2, 1.8]], [[3.2, -0.6], [3.3, 1.8]]]) b.add(boxGeo(X + a[0], y + 0.4, Z + a[1], X + c[0], y + 1.3, Z + c[1], 1), wood);
+        b.add(boxGeo(X - 4.0, y, Z + 0.4, X - 3.0, y + 1.15, Z + 1.0, 1), wood); b.add(boxGeo(X - 4.1, y + 1.15, Z + 0.3, X - 2.9, y + 1.22, Z + 1.1, 1), green);
+        for (let i = 0; i < 3; i++) b.add(boxGeo(X - 5, y, Z + 3.2 + i * 1.3, X + 2, y + 0.45, Z + 3.6 + i * 1.3, 1), wood); }
+      b2.build(R, false, true);
     }
     // ---- BLEN (gold toilet "America", x -11000 z 63000, beyond the global grass): an English baroque palace + its Great Court.
     //      Grass y 0.10. Great Court gravel x -32..32 z 0..62 (y 0.12); drive x -5..5 z 62..140 (y 0.12); gate piers at x +-6.5 z 104
